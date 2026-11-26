@@ -1,0 +1,47 @@
+---
+name: "tidy-brain"
+description: "Check this brain for broken frontmatter, notes in the wrong section, dead [[links]], duplicates and an out-of-date INDEX.md, then fix what can be fixed. Use when the user says tidy, check or clean up the brain, or once a week."
+metadata:
+  version: "1"
+---
+
+# tidy-brain
+
+## Purpose
+
+Keep the brain readable by any agent: valid frontmatter, every note in a known section, links that work, an index that matches the files.
+
+## Triggers
+
+- The user says tidy the brain, check the brain, clean up, fix the index.
+- Another skill finds INDEX.md out of date.
+
+## Inputs
+
+- None.
+
+## Procedure
+
+1. Run `node scripts/validate.mjs` and read what it reports.
+2. Fix each error: add missing frontmatter keys, set `section` to the folder the note is in, use dates like 2026-01-31, and move a note out of an unknown folder into the section that fits.
+3. For each warning: write a missing summary from the note's first lines; fix a dead [[link]] to the right title or remove the brackets.
+4. Look in INDEX.md for two notes about the same thing. Merge them only if the user agrees.
+5. Run `node scripts/index.mjs`, then `node scripts/validate.mjs` again until it reports no errors.
+6. Tell the user in one or two lines what you fixed.
+
+## Output contract
+
+- The check reports no errors and INDEX.md is current.
+
+## Failure modes
+
+- A fix would change what a note says (not just its shape): ask the user first.
+- If `node` will not run on this machine, do the same step by hand: read or edit the files directly, following the note shape in AGENTS.md.
+
+## Tools
+
+- `search_notes` → `node scripts/search.mjs`
+- `new_note` → `node scripts/new-note.mjs`
+- `rebuild_index` → `node scripts/index.mjs`
+- `check_brain` → `node scripts/validate.mjs`
+- `start_day` → `node scripts/start-day.mjs`

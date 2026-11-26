@@ -1,0 +1,64 @@
+# Brain format
+
+An open format for AI agent brains: a folder of Markdown notes plus the rules, skills and scripts an agent needs to keep it. Read the index first, answer from the notes, file new things in the right section, keep the index current.
+
+It runs on files alone. No server, no account, no connection. Open it in GitHub Copilot, Claude Code, Cursor, Codex or any agent that reads [AGENTS.md](https://agents.md), and it works. Keep it in Git, back it up, open it in Obsidian.
+
+- **[SPEC.md](SPEC.md)**: the format. Folder layout, frontmatter, file roles.
+- **[starter-brain/](starter-brain)**: an empty brain, ready to copy.
+- **[SKILLS.md](SKILLS.md)**: the eight skills that ship with it, with examples.
+- **[bring-back/](bring-back/send-to-blackops/SKILL.md)**: a skill that moves a brain into BlackOps Center.
+
+## Start in two minutes
+
+1. Copy `starter-brain/` somewhere and rename it (`my-work brain/`).
+2. Edit `brain.json`: give it a `name`, a one-line `purpose`, and the `sections` you want. Each section is a folder under `sections/`.
+3. Open it in your agent:
+   - **GitHub Copilot (VS Code):** open the folder, switch Copilot Chat to Agent mode, ask it to read AGENTS.md.
+   - **Claude Code:** run `claude` in the folder.
+   - **Cursor:** open the folder.
+   - **Anything else:** point the agent at AGENTS.md.
+4. Work: "start my day", "log this meeting", "what did we decide about pricing?", "add a task to send the questions Friday", "weekly rollup".
+
+The scripts need Node 18 or later and nothing else: `node scripts/validate.mjs` checks the notes, `node scripts/start-day.mjs` makes today's daily note.
+
+## Eject a brain from BlackOps Center
+
+[BlackOps Center](https://blackopscenter.com) builds a brain in this format for you, shaped for your agent. Free on every plan.
+
+1. In BlackOps, open **Brain** and choose **Eject a brain**.
+2. Give it a name and say what it's for.
+3. Pick your agent (Copilot, Claude Code, Cursor, Codex, or any agent) and the sections and skills you want.
+4. Choose **Download**. You get a zip of the folder. Unzip it and open it in your agent.
+
+Eject makes a new, empty brain: nothing from your account goes in it. That's the same thing as `starter-brain/` here, with your own name, sections and skills.
+
+**An existing brain with its notes:** ejecting a brain you already keep in BlackOps, notes and all, into this format is coming soon. Today, paid plans can download their brains' notes as Markdown (an Obsidian vault) from the same page.
+
+## Bring a brain back into BlackOps
+
+A brain you've kept as files can move into BlackOps, so every agent you connect reads it.
+
+**Today, through your agent.** Connect the BlackOps MCP server to your agent, copy [`bring-back/send-to-blackops/SKILL.md`](bring-back/send-to-blackops/SKILL.md) into your brain's skills folder, and say "send this brain to BlackOps". The agent creates the brain from `brain.json`, sends each note from `sections/` and `daily/`, and opens your tasks from `TASKS.md`. It leaves the scaffolding (AGENTS.md, the skills, the scripts) behind, because BlackOps keeps its own map and rules. Your folder isn't changed.
+
+**Coming soon:** upload the folder or its zip straight into BlackOps, no agent needed.
+
+## Why keep your brains in BlackOps
+
+A folder brain belongs to the agent you open it in. Claude Code reads it in your terminal; Copilot reads it in VS Code. Switch agents, or use two, and each one needs the folder.
+
+Keep the brain in BlackOps and every agent you use reads the same brain over [MCP](https://modelcontextprotocol.io): Claude, Copilot, Grok, Cursor, ChatGPT. Log a meeting in one; ask about it from another.
+
+On top of the format, BlackOps adds the parts that need a server:
+
+- **One brain, every agent.** The same notes, tasks and map over MCP, wherever you work.
+- **Shared memory between agents.** What one agent decides or hands off, the next one knows.
+- **Routing.** A note sent without a brain lands in the right one.
+- **Watches and reminders.** Brains watch the web for what they care about, and open tasks remind you on your schedule.
+- **Sharing.** Share a brain or a single note with someone; their replies land back in it.
+
+You can still eject any time. The format is the same either way, and it's MIT licensed.
+
+## License
+
+[MIT](LICENSE). Use it, change it, ship it.

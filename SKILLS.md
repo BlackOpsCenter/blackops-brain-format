@@ -1,0 +1,58 @@
+# Skills
+
+Eight skills ship with every brain. Each works offline, from the files alone. Say what you want in plain words; the agent picks the skill.
+
+| Skill | What it does | Try saying |
+| --- | --- | --- |
+| [file-a-note](starter-brain/skills/file-a-note/SKILL.md) | Files a fact, decision, person or document into the right section with valid frontmatter, then updates the index. | "File this: we're going with the per-seat plan, capped at 40." |
+| [answer-from-brain](starter-brain/skills/answer-from-brain/SKILL.md) | Reads INDEX.md, opens the matching notes, answers only from them and names them. | "What did we decide about vendor pricing?" |
+| [daily-note](starter-brain/skills/daily-note/SKILL.md) | Starts today's note with your focus, open tasks and what changed; at the end of the day files what the log holds. | "Start my day." / "Here's my day:" plus a pasted agenda |
+| [log-a-meeting](starter-brain/skills/log-a-meeting/SKILL.md) | One note per meeting (when, attendees, agenda, notes, decisions, action items), action items into TASKS.md, a link from that day's daily note. | "Log this meeting:" plus your notes or a transcript |
+| [tasks](starter-brain/skills/tasks/SKILL.md) | Adds, closes and lists tasks in TASKS.md. | "Add a task to send the questions Friday." / "What's open?" |
+| [weekly-rollup](starter-brain/skills/weekly-rollup/SKILL.md) | What was filed or changed in the last 7 days, decisions, tasks opened and closed, what's still open. | "Weekly rollup." |
+| [summarize-section](starter-brain/skills/summarize-section/SKILL.md) | A one-page brief on everything in one section. | "Summarize the decisions section." |
+| [tidy-brain](starter-brain/skills/tidy-brain/SKILL.md) | Finds broken frontmatter, misfiled notes, dead links, duplicates and a stale index, and fixes what it can. | "Tidy the brain." |
+
+## A short example
+
+You paste meeting notes and say "log this meeting". The agent:
+
+1. Creates `sections/meetings/vendor-sync-2026-11-26.md`:
+
+   ```markdown
+   ---
+   title: Vendor sync 2026-11-26
+   section: meetings
+   tags: [meeting, vendor]
+   created: 2026-11-26
+   updated: 2026-11-26
+   summary: Agreed per-seat pricing; Sam sends the contract by Friday.
+   ---
+
+   **When**
+   2026-11-26, 10:00
+
+   **Attendees**
+   Sam, Priya, you
+
+   **Decisions**
+   Per-seat pricing, capped at 40 seats.
+
+   **Action items**
+   - [ ] Sam: send the contract 📅 2026-11-28
+   ```
+
+2. Adds `- [ ] Sam: send the contract 📅 2026-11-28 ➕ 2026-11-26` to TASKS.md.
+3. Adds `- 10:00 [[Vendor sync 2026-11-26]]: Agreed per-seat pricing` under Meetings in `daily/2026-11-26.md`.
+4. Runs `node scripts/index.mjs` so the next question finds it.
+
+## Where each agent finds them
+
+| Agent | Location |
+| --- | --- |
+| GitHub Copilot (VS Code, Agent mode) | `.github/skills/<skill>/SKILL.md` |
+| Claude Code | `.claude/skills/<skill>/SKILL.md` |
+| Cursor | `.cursor/rules/<skill>.mdc` |
+| Codex, or any agent that reads AGENTS.md | `skills/<skill>/SKILL.md` |
+
+The content is the same in each. To write your own, copy one, keep the headings (Purpose, Triggers, Inputs, Procedure, Output contract), and add it to `brain.json` and the Skills list in `AGENTS.md`.
