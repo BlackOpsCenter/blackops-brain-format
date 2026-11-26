@@ -27,21 +27,22 @@ The scripts need Node 18 or later and nothing else: `node scripts/validate.mjs` 
 [BlackOps Center](https://blackopscenter.com) builds a brain in this format for you, shaped for your agent. Free on every plan.
 
 1. In BlackOps, open **Brain** and choose **Eject a brain**.
-2. Give it a name and say what it's for.
-3. Pick your agent (Copilot, Claude Code, Cursor, Codex, or any agent) and the sections and skills you want.
-4. Choose **Download**. You get a zip of the folder. Unzip it and open it in your agent.
+2. Under **Start from**, pick a new, empty brain or one of your brains with its notes.
+3. Give it a name and say what it's for.
+4. Pick your agent (Copilot, Claude Code, Cursor, Codex, or any agent) and the sections and skills you want.
+5. Choose **Download**. You get a zip of the folder. Unzip it and open it in your agent.
 
-Eject makes a new, empty brain: nothing from your account goes in it. That's the same thing as `starter-brain/` here, with your own name, sections and skills.
+A new brain starts empty: nothing from your account goes in it. That's the same thing as `starter-brain/` here, with your own name, sections and skills.
 
-**An existing brain with its notes:** ejecting a brain you already keep in BlackOps, notes and all, into this format is coming soon. Today, paid plans can download their brains' notes as Markdown (an Obsidian vault) from the same page.
+An existing brain comes out with its notes and open tasks. Each note goes in the section its own frontmatter names, or the first section, and keeps its BlackOps id as `blackops_id`. The folder passes `node scripts/validate.mjs` as it comes.
 
 ## Bring a brain back into BlackOps
 
 A brain you've kept as files can move into BlackOps, so every agent you connect reads it.
 
-**Today, through your agent.** Connect the BlackOps MCP server to your agent, copy [`bring-back/send-to-blackops/SKILL.md`](bring-back/send-to-blackops/SKILL.md) into your brain's skills folder, and say "send this brain to BlackOps". The agent creates the brain from `brain.json`, sends each note from `sections/` and `daily/`, and opens your tasks from `TASKS.md`. It leaves the scaffolding (AGENTS.md, the skills, the scripts) behind, because BlackOps keeps its own map and rules. Your folder isn't changed.
+**Upload it.** In BlackOps, open **Brain** and choose **Import a brain**, then pick the folder or its zip. It becomes a new brain with its notes from `sections/` and `daily/` and the open tasks from `TASKS.md`, with no agent needed. The folder is read in your browser, and the scaffolding (AGENTS.md, the skills, the scripts) stays out, because BlackOps keeps its own map and rules. Free on every plan.
 
-**Coming soon:** upload the folder or its zip straight into BlackOps, no agent needed.
+**Through your agent.** Connect the BlackOps MCP server to your agent, copy [`bring-back/send-to-blackops/SKILL.md`](bring-back/send-to-blackops/SKILL.md) into your brain's skills folder, and say "send this brain to BlackOps". The agent creates the brain from `brain.json`, sends each note from `sections/` and `daily/`, and opens your tasks from `TASKS.md`. It leaves the scaffolding (AGENTS.md, the skills, the scripts) behind, because BlackOps keeps its own map and rules. Your folder isn't changed.
 
 ## Why keep your brains in BlackOps
 
