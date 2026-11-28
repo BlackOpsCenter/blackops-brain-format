@@ -1,3 +1,8 @@
+<p align="center">
+  <a href="https://blackopscenter.com"><img src="assets/blackops-logo.png" alt="BlackOps Center" width="88" height="88"></a>
+</p>
+<p align="center"><sub>From <a href="https://blackopscenter.com">BlackOps Center</a></sub></p>
+
 # Brain format
 
 An open format for AI agent brains: a folder of Markdown notes plus the rules, skills and scripts an agent needs to keep it. Read the index first, answer from the notes, file new things in the right section, keep the index current.
