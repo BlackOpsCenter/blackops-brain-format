@@ -6,7 +6,7 @@ It needs no account, server or connection, and it started empty: nothing from an
 
 ## Open it
 
-- **GitHub Copilot (VS Code):** open this folder in VS Code, switch Copilot Chat to Agent mode, and ask it to read AGENTS.md. Copilot reads `.github/copilot-instructions.md` and the skills in `.github/skills` by itself.
+- **GitHub Copilot (VS Code):** open this folder in VS Code, switch Copilot Chat to Agent mode, and ask it to read AGENTS.md. Copilot reads `.github/copilot-instructions.md` and the skills in `.github/skills` by itself. VS Code's built-in Markdown preview doesn't understand `[[wiki links]]` and can show a note as a blank page; install [Foam](https://marketplace.visualstudio.com/items?itemName=foam.foam-vscode) (VS Code offers it, from `.vscode/extensions.json`) and the preview and links work. Keep the links: the format depends on them.
 - **Claude Code:** run `claude` in this folder. It reads CLAUDE.md and the skills in `.claude/skills`.
 - **Cursor:** open this folder. The skills are rules in `.cursor/rules`.
 - **Anything else:** point the agent at AGENTS.md.

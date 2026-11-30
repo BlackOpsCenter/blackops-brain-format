@@ -24,6 +24,7 @@ This document is the format. [`starter-brain/`](starter-brain) is an empty brain
   .github/copilot-instructions.md    GitHub Copilot: the core rules + "read AGENTS.md"
   .github/skills/<skill>/SKILL.md    Copilot agent skills
   .vscode/settings.json              turns on Copilot's AGENTS.md and skills support
+  .vscode/extensions.json            recommends Foam, so VS Code's preview shows [[links]]
   .cursor/rules/<skill>.mdc          Cursor rules
   skills/<skill>/SKILL.md            Codex, or any other agent that reads AGENTS.md
 ```
@@ -48,7 +49,7 @@ This document is the format. [`starter-brain/`](starter-brain) is an empty brain
   "name": "Starter",
   "purpose": "Notes, decisions, meetings and people for one area of work.",
   "sections": ["inbox", "reference", "decisions", "meetings", "people"],
-  "skills": ["file-a-note", "answer-from-brain", "daily-note", "log-a-meeting", "tasks", "weekly-rollup", "summarize-section", "tidy-brain"],
+  "skills": ["file-a-note", "answer-from-brain", "daily-note", "log-a-meeting", "tasks", "weekly-rollup", "summarize-section", "tidy-brain", "projects"],
   "agent": "all",
   "schema_version": 1,
   "ejected_at": "2026-11-26T12:00:00.000Z",
