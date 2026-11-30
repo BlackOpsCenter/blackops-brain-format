@@ -43,7 +43,7 @@ You paste meeting notes and say "log this meeting". The agent:
    ```
 
 2. Adds `- [ ] Sam: send the contract 📅 2026-11-28 ➕ 2026-11-26` to TASKS.md.
-3. Adds `- 10:00 [[Vendor sync 2026-11-26]]: Agreed per-seat pricing` under Meetings in `daily/2026-11-26.md`.
+3. Adds `- 10:00 [[Vendor sync 2026-11-26]]: Agreed per-seat pricing` under Meetings in `daily/daily-note-2026-11-26.md`.
 4. Runs `node scripts/index.mjs` so the next question finds it.
 
 ## Where each agent finds them
@@ -56,3 +56,5 @@ You paste meeting notes and say "log this meeting". The agent:
 | Codex, or any agent that reads AGENTS.md | `skills/<skill>/SKILL.md` |
 
 The content is the same in each. To write your own, copy one, keep the headings (Purpose, Triggers, Inputs, Procedure, Output contract), and add it to `brain.json` and the Skills list in `AGENTS.md`.
+
+In this repo, each skill is written once, in `starter-brain/skills/<skill>/SKILL.md`, and `node tools/build-skills.mjs` writes the other copies from it. CI fails when a copy is out of date.
