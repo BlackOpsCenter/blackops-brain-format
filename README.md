@@ -20,7 +20,7 @@ It runs on files alone. No server, no account, no connection. Open it in GitHub 
 1. Copy `starter-brain/` somewhere and rename it (`my-work brain/`).
 2. Edit `brain.json`: give it a `name`, a one-line `purpose`, and the `sections` you want. Each section is a folder under `sections/`.
 3. Open it in your agent:
-   - **GitHub Copilot (VS Code):** open the folder, switch Copilot Chat to Agent mode, ask it to read AGENTS.md.
+   - **GitHub Copilot (VS Code):** open the folder, switch Copilot Chat to Agent mode, ask it to read AGENTS.md. VS Code's built-in Markdown preview doesn't understand `[[wiki links]]` and can show a note as a blank page; install [Foam](https://marketplace.visualstudio.com/items?itemName=foam.foam-vscode) (VS Code offers it, from `.vscode/extensions.json`) and the preview and links work. Keep the links: the format depends on them.
    - **Claude Code:** run `claude` in the folder.
    - **Cursor:** open the folder.
    - **Anything else:** point the agent at AGENTS.md.
