@@ -22,7 +22,7 @@ Keep the brain readable by any agent: valid frontmatter, every note in a known s
 ## Procedure
 
 1. Run `node scripts/validate.mjs` and read what it reports.
-2. Fix each error: add missing frontmatter keys, set `section` to the folder the note is in, use dates like 2026-01-31, and move a note out of an unknown folder into the section that fits.
+2. Fix each error: add missing frontmatter keys, set `section` to the folder the note is in (a note in a subfolder takes its top folder's section), use dates like 2026-01-31, and move a note out of an unknown folder into the section that fits. Fix `projects` errors in brain.json the way validate says. Never move a note into, out of or between projects without asking.
 3. For each warning: write a missing summary from the note's first lines; fix a dead [[link]] to the right title or remove the brackets.
 4. Look in INDEX.md for two notes about the same thing. Merge them only if the user agrees.
 5. Run `node scripts/index.mjs`, then `node scripts/validate.mjs` again until it reports no errors.

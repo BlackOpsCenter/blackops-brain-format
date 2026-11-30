@@ -2,9 +2,11 @@
 // Create today's daily note, with open tasks and what changed since the last one, then rebuild INDEX.md.
 // Usage: node scripts/start-day.mjs [YYYY-MM-DD]
 // Safe on a schedule: it never touches a daily note that is already there, and it works from any folder.
+// In a brain with projects, Focus and Agenda stay at the top and the rest is split: General first,
+// then one block per active project (and per archived project that still has open tasks).
 import fs from 'node:fs'
 import path from 'node:path'
-import { ROOT, DAILY_DIR, today, formatNote, listNotes, noteTitle, openTasks, writeIndex } from './lib.mjs'
+import { ROOT, DAILY_DIR, GENERAL, today, formatNote, listNotes, noteTitle, readBrain, listTasks, groupTasks, byDue, projectFor, projectName, isArchived, writeIndex } from './lib.mjs'
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 const arg = process.argv[2]
@@ -26,6 +28,7 @@ function daysBefore(day, n) {
   return d.toISOString().slice(0, 10)
 }
 
+const brain = readBrain()
 const notes = listNotes()
 const earlier = notes
   .map((n) => /^daily-note-(\d{4}-\d{2}-\d{2})\.md$/.exec(path.basename(n.path)))
@@ -42,41 +45,55 @@ const changed = notes
   })
   .sort((a, b) => String(b.data.updated).localeCompare(String(a.data.updated)) || a.path.localeCompare(b.path))
 
-const due = (line) => {
-  const m = /\u{1F4C5}\s*(\d{4}-\d{2}-\d{2})/u.exec(line)
-  return m ? m[1] : ''
-}
-const tasks = openTasks()
-  .map((line) => ({ line, due: due(line) }))
-  .sort((a, b) => (a.due && b.due ? a.due.localeCompare(b.due) : a.due ? -1 : b.due ? 1 : 0))
-  .map((t) => (t.due && t.due < date ? t.line + ' (overdue)' : t.line))
+// Overdue first: earliest due date first puts every overdue task ahead of the rest.
+const taskLine = (t) => (t.due && t.due < date ? t.line + ' (overdue)' : t.line)
+const changedLines = (list) => [
+  ...(list.length ? list.slice(0, 20).map((n) => '- [[' + noteTitle(n) + ']]') : ['None.']),
+  ...(list.length > 20 ? ['- and ' + (list.length - 20) + ' more in INDEX.md'] : []),
+]
 
-const body = [
-  '## Focus',
-  '',
-  '- ',
-  '',
-  '## Agenda',
-  '',
-  "Paste today's meetings here, one line each: time, meeting.",
-  '',
-  '## Meetings',
-  '',
-  '## To-dos',
-  '',
-  ...(tasks.length ? tasks : ['None.']),
-  '',
-  '## New in this brain',
-  '',
-  ...(changed.length ? changed.slice(0, 20).map((n) => '- [[' + noteTitle(n) + ']]') : ['None.']),
-  ...(changed.length > 20 ? ['- and ' + (changed.length - 20) + ' more in INDEX.md'] : []),
-  '',
-  '## Log',
-  '',
-].join('\n')
+const tasks = listTasks(brain)
+const top = ['## Focus', '', '- ', '', '## Agenda', '', "Paste today's meetings here, one line each: time, meeting.", '']
+let body
+
+if (!brain.projects.length) {
+  // A brain without projects: the same note as always.
+  const sorted = tasks.map((t, i) => ({ ...t, i })).sort((a, b) => byDue(a, b) || a.i - b.i).map(taskLine)
+  body = [...top, '## Meetings', '', '## To-dos', '', ...(sorted.length ? sorted : ['None.']), '', '## New in this brain', '', ...changedLines(changed), '', '## Log', '']
+} else {
+  const groups = groupTasks(brain, tasks)
+  const general = groups.find((g) => g.name === GENERAL)
+  // Tasks under a heading that is no project still show, in General, with their heading.
+  const stray = groups.filter((g) => g.name !== GENERAL && !g.project).flatMap((g) => g.tasks.map((t) => ({ ...t, line: t.line + ' (' + g.name + ')' })))
+  const generalTasks = [...general.tasks, ...stray].sort(byDue)
+  const block = (name, list, notesHere) => [
+    '## ' + name,
+    '',
+    '### Meetings',
+    '',
+    '### To-dos',
+    '',
+    ...(list.length ? list.map(taskLine) : ['None.']),
+    '',
+    '### New in this brain',
+    '',
+    ...changedLines(notesHere),
+    '',
+    '### Log',
+    '',
+  ]
+  body = [...top, ...block(GENERAL, generalTasks, changed.filter((n) => !projectFor(brain, n.folder)))]
+  for (const g of groups.filter((x) => x.project)) {
+    const notesHere = changed.filter((n) => n.folder === g.project.section)
+    if (isArchived(g.project) && !g.tasks.length) continue
+    body.push(...block(projectName(g.project), g.tasks, notesHere))
+  }
+}
 
 fs.mkdirSync(path.join(ROOT, DAILY_DIR), { recursive: true })
 const data = { title: 'Daily note ' + date, section: DAILY_DIR, tags: ['daily'], created: date, updated: date, summary: 'Daily note for ' + date + '.' }
-fs.writeFileSync(file, formatNote(data, body))
+fs.writeFileSync(file, formatNote(data, body.join('\n')))
 writeIndex()
-console.log('Created ' + rel + ' with ' + tasks.length + (tasks.length === 1 ? ' open task' : ' open tasks') + ' and ' + changed.length + (changed.length === 1 ? ' changed note.' : ' changed notes.'))
+const n = tasks.length
+const blocks = brain.projects.length ? ', split by project' : ''
+console.log('Created ' + rel + ' with ' + n + (n === 1 ? ' open task' : ' open tasks') + ' and ' + changed.length + (changed.length === 1 ? ' changed note' : ' changed notes') + blocks + '.')

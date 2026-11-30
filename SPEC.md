@@ -102,7 +102,7 @@ Other fields are allowed and kept. Notes link to each other with `[[Note title]]
 
 ## Daily notes
 
-`daily/daily-note-2026-11-26.md`, titled `Daily note 2026-11-26`, with `section: daily`. The daily-note skill (or `node scripts/start-day.mjs`) writes Focus, Agenda, Meetings, To-dos (open tasks, overdue first), New in this brain (notes changed since the last daily note), and Log. Weekly rollups sit next to them as `daily/week-<yyyy>-w<nn>.md`. A daily note that already exists is never overwritten, so the script is safe to schedule.
+`daily/daily-note-2026-11-26.md`, titled `Daily note 2026-11-26`, with `section: daily`. The daily-note skill (or `node scripts/start-day.mjs`) writes Focus, Agenda, Meetings, To-dos (open tasks, overdue first), New in this brain (notes changed since the last daily note), and Log. In a brain with projects, Focus and Agenda stay at the top, and the rest is split: `## General`, then `## <Project name>` for each active project (and each archived one that still has open tasks), each with `### Meetings`, `### To-dos`, `### New in this brain` and `### Log`. Weekly rollups sit next to them as `daily/week-<yyyy>-w<nn>.md`. A daily note that already exists is never overwritten, so the script is safe to schedule.
 
 ## Projects
 

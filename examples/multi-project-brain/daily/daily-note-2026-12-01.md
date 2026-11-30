@@ -4,12 +4,11 @@ section: daily
 tags: [daily]
 created: 2026-12-01
 updated: 2026-12-01
-summary: Daily note for 2026-12-01.
+summary: Project Alpha kickoff day.
 ---
-
 ## Focus
 
-- Get Project Alpha started.
+- Get Project Alpha started: kickoff at 10, then the project plan.
 
 ## Agenda
 
@@ -17,9 +16,15 @@ summary: Daily note for 2026-12-01.
 
 ## General
 
+### Meetings
+
 ### To-dos
 
 - [ ] Renew the conference pass 📅 2026-12-15 ➕ 2026-11-20
+
+### New in this brain
+
+- [[Jane Doe]]
 
 ### Log
 
@@ -32,5 +37,13 @@ summary: Daily note for 2026-12-01.
 ### To-dos
 
 - [ ] Send the project plan 📅 2026-12-04 ➕ 2026-12-01
+- [ ] Review the cutover checklist ➕ 2026-12-01
+
+### New in this brain
+
+- [[Hosting choice]]
+- [[Project Alpha kickoff 2026-12-01]]
+- [[Project Alpha kickoff 2026-12-01 transcript]]
+- [[Project Alpha overview]]
 
 ### Log

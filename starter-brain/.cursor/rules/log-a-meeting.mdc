@@ -1,5 +1,5 @@
 ---
-description: "Log a meeting in this brain: one note per meeting with when, attendees, agenda, notes, decisions and action items, its action items in TASKS.md, and a link from that day's daily note. Use when the user pastes meeting notes, a transcript or an agenda, or says log this meeting."
+description: "Log a meeting in this brain: one note per meeting with when, attendees, agenda, notes, decisions and action items, the user's own action items in TASKS.md, and a link from that day's daily note. Use when the user pastes meeting notes, a transcript or an agenda, or says log this meeting."
 globs:
 alwaysApply: false
 ---
@@ -24,19 +24,19 @@ Every meeting kept the same way, so the next question about it (who was there, w
 
 ## Procedure
 
-1. Read brain.json. Meeting notes go in the section `meetings` when the brain has one, otherwise in the first section.
+1. Read brain.json. In a brain with projects, work out which project the meeting is for (from its name, its attendees or what the user says; ask when it could be more than one), and the note goes in that project's section with `--folder meetings`. Otherwise meeting notes go in the section `meetings` when the brain has one, or in the first section.
 2. Run `node scripts/search.mjs` with the meeting name and date. If a note for this meeting on this day exists (for example one started as prep), add to it instead of making a second.
 3. Otherwise create the note with `node scripts/new-note.mjs` in that section, title "<meeting> <date>" (for example "Vendor sync 2026-11-26"), tags meeting plus one to three topic tags, a one-line --summary of the outcome, and a body with these headings: **When** (date and time), **Attendees**, **Agenda**, **Notes**, **Decisions**, **Action items**. Write None under a heading with nothing in it.
-4. Keep the user's facts as given: names, numbers, dates and quotes exactly. Write each action item as `- [ ] Who: what 📅 due date`, leaving out the date when there is none.
-5. Add each action item to TASKS.md, in the tasks skill's format, with who owns it in the text.
+4. Keep the user's facts as given: names, numbers, dates and quotes exactly. Under **Action items**, write two lists. **Mine:** the user's own items, each `- [ ] what 📅 due date` (no date when there is none). **Waiting on:** everyone else's, each `- Waiting on <name>: what, by <when>`. The user is whoever `owner.names` in brain.json lists; when it isn't there and you can't tell which attendee is the user, ask once, and offer to add their name to `owner.names`.
+5. Add only the user's own items to TASKS.md, in the tasks skill's format, under the project's heading (or General). Never put another person's items in TASKS.md: they stay as Waiting on lines in the meeting note.
 6. When the brain has a decisions section and a decision matters beyond this meeting, file it there too with the file-a-note skill and link the two notes with [[Note title]]. Link attendees who already have a note in a people section; don't create people notes unless the user asks.
-7. Run `node scripts/start-day.mjs` with the meeting's date so that day's daily note exists, then add one line under its **Meetings** heading: `- <time> [[<meeting> <date>]]: <one-line outcome>`. Set the daily note's `updated` to today.
-8. Run `node scripts/index.mjs`. Tell the user in one line where the note went and how many action items were added.
+7. Run `node scripts/start-day.mjs` with the meeting's date so that day's daily note exists, then add one line under its **Meetings** heading (with projects, the one in that project's part, or General's): `- <time> [[<meeting> <date>]]: <one-line outcome>`. Set the daily note's `updated` to today.
+8. Run `node scripts/index.mjs`. Tell the user in one line where the note went, how many of their action items went to TASKS.md, and how many Waiting on lines the note holds.
 
 ## Output contract
 
-- One note per meeting in the meetings section (or the first section), with frontmatter and the six headings.
-- Its action items in TASKS.md.
+- One note per meeting in the project's meetings folder, the meetings section, or the first section, with frontmatter and the six headings.
+- The user's own action items in TASKS.md, under the project's heading or General; other people's as Waiting on lines in the note only.
 - A [[link]] to it under Meetings in that day's daily note.
 
 ## Failure modes

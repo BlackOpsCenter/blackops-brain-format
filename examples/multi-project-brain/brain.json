@@ -34,7 +34,8 @@
     "tasks",
     "weekly-rollup",
     "summarize-section",
-    "tidy-brain"
+    "tidy-brain",
+    "projects"
   ],
   "agent": "all",
   "schema_version": 1

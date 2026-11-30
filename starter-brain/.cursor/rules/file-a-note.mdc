@@ -27,10 +27,11 @@ Keep everything the user learns in one place an agent can find again. Every note
 1. Read brain.json for the sections and INDEX.md for what is already filed.
 2. Look for a note that already covers this with `node scripts/search.mjs` and the main words. If one does, add to it instead of making a second note: append a dated paragraph and set `updated` to today.
 3. Otherwise pick the one section that fits best. When none fits, use the first section (usually inbox).
-4. Create the note with `node scripts/new-note.mjs`, giving the section, a short specific title, a one-line --summary, 1 to 5 lowercase --tags and the --body. It writes the frontmatter and updates INDEX.md for you.
+   In a brain with projects (`projects` in brain.json), first work out which project it belongs to, as AGENTS.md says under Projects, and ask when it could be more than one. A project's note goes in the project's section, in the subfolder that fits (`--folder decisions`, `--folder reference`, or none). Something used across projects goes in a shared section.
+4. Create the note with `node scripts/new-note.mjs`, giving the section (and `--folder` for a subfolder), a short specific title, a one-line --summary, 1 to 5 lowercase --tags and the --body. It writes the frontmatter and updates INDEX.md for you.
 5. Keep the user's facts as they gave them: names, numbers, dates and quotes exactly. Link related notes with [[Note title]].
 6. If you edited a note by hand, run `node scripts/index.mjs` (or update INDEX.md yourself).
-7. Tell the user in one line where it went: the section and the title.
+7. Tell the user in one line where it went: the section (or project) and the title.
 
 ## Output contract
 
