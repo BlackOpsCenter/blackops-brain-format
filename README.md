@@ -42,6 +42,8 @@ That makes `sections/project-alpha/` with an overview note and `meetings/`, `mee
 
 Download a Teams meeting's transcript as a `.vtt` (the meeting's Recap, then Transcript, then Download as .vtt), drop it in the brain folder, and say "log this transcript". The log-a-transcript skill cleans it with `node scripts/transcript.mjs` (one `HH:MM:SS Speaker: text` line per turn, no word changed), keeps the whole transcript as a note in the project's `meetings/transcripts/`, and writes the meeting note with decisions and action items, each with the time it was said. Only your own action items go in TASKS.md; other people's become `Waiting on <name>: ...` lines in the meeting note. Anything where it can't tell who owns it, it asks you about first. Add your name to `owner` in `brain.json` (`"owner": {"names": ["Sam Lee", "Sam"]}`) so it knows which speaker is you.
 
+**Transcripts are local only, on purpose.** A transcript is other people's names and their exact words. This format keeps them in your folder, on your machine, and nowhere else. That's why the transcript script and the log-a-transcript skill live here and not in BlackOps Center: BlackOps has no transcript feature, so meeting transcripts with people's names on them never reach a server. The meeting note it writes (decisions, your to-dos, Waiting on lines) is yours to keep or bring back; the transcript itself stays put, and the send-to-blackops skill skips it.
+
 ## Upgrade a brain you already have
 
 If your brain predates projects, it keeps working as it is. To move one area of work into a project:
@@ -72,15 +74,21 @@ A new brain starts empty: nothing from your account goes in it. That's the same 
 
 An existing brain comes out with its notes and open tasks. Each note goes in the section its own frontmatter names, or the first section, and keeps its BlackOps id as `blackops_id`. The folder passes `node scripts/validate.mjs` as it comes.
 
+**What Eject builds, and what it doesn't.** Eject builds the folder layout, `brain.json`, AGENTS.md, TASKS.md, INDEX.md, the scripts and the eight core skills (file-a-note, answer-from-brain, daily-note, log-a-meeting, tasks, weekly-rollup, summarize-section, tidy-brain). `starter-brain/` here can be newer: projects, `move-to-project.mjs` and the projects skill land here first. To bring an ejected brain up to date, copy `scripts/` and `skills/` over from `starter-brain/` (see [Upgrade](#upgrade-a-brain-you-already-have)).
+
+Two things Eject leaves out on purpose: `scripts/transcript.mjs` and the log-a-transcript skill. Meeting transcripts hold other people's names and words, so they're handled only in your local folder, never in BlackOps (see [Meeting transcripts](#meeting-transcripts)). Copy both from `starter-brain/` if you want them.
+
 ## Bring a brain back into BlackOps
 
 A brain you've kept as files can move into BlackOps, so every agent you connect reads it.
+
+**Transcripts stay behind.** The send-to-blackops skill never sends a meeting transcript (a note in a `transcripts/` folder or tagged `transcript`); the meeting notes made from them go up, the transcripts stay in your folder. Import a brain reads every note under `sections/` today, so take the `transcripts/` folders out of the folder or zip before you upload it.
 
 **Upload it.** In BlackOps, open **Brain** and choose **Import a brain**, then pick the folder or its zip. It becomes a new brain with its notes from `sections/` and `daily/` and the open tasks from `TASKS.md`, with no agent needed. The folder is read in your browser, and the scaffolding (AGENTS.md, the skills, the scripts) stays out, because BlackOps keeps its own map and rules. Free on every plan.
 
 **Through your agent.** Connect the BlackOps MCP server to your agent, copy [`bring-back/send-to-blackops/SKILL.md`](bring-back/send-to-blackops/SKILL.md) into your brain's skills folder, and say "send this brain to BlackOps". The agent creates the brain from `brain.json`, sends each note from `sections/` and `daily/`, and opens your tasks from `TASKS.md`. It leaves the scaffolding (AGENTS.md, the skills, the scripts) behind, because BlackOps keeps its own map and rules. Your folder isn't changed.
 
-**One project at a time.** In BlackOps every project gets a brain of its own. So when your folder holds several projects, the skill sends one project as one BlackOps brain, named like "Work: Project Alpha": its notes from every subfolder (meeting transcripts included) and the to-dos under its heading. It asks you once whether the shared sections, the General to-dos and the daily notes go too, and it never sends `outputs/`. Say "send Project Alpha to BlackOps".
+**One project at a time.** In BlackOps every project gets a brain of its own. So when your folder holds several projects, the skill sends one project as one BlackOps brain, named like "Work: Project Alpha": its notes from every subfolder and the to-dos under its heading. Meeting transcripts stay behind (see below). It asks you once whether the shared sections, the General to-dos and the daily notes go too, and it never sends `outputs/`. Say "send Project Alpha to BlackOps".
 
 ## Why keep your brains in BlackOps
 
