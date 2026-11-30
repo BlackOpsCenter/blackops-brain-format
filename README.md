@@ -76,6 +76,8 @@ A brain you've kept as files can move into BlackOps, so every agent you connect 
 
 **Through your agent.** Connect the BlackOps MCP server to your agent, copy [`bring-back/send-to-blackops/SKILL.md`](bring-back/send-to-blackops/SKILL.md) into your brain's skills folder, and say "send this brain to BlackOps". The agent creates the brain from `brain.json`, sends each note from `sections/` and `daily/`, and opens your tasks from `TASKS.md`. It leaves the scaffolding (AGENTS.md, the skills, the scripts) behind, because BlackOps keeps its own map and rules. Your folder isn't changed.
 
+**One project at a time.** In BlackOps every project gets a brain of its own. So when your folder holds several projects, the skill sends one project as one BlackOps brain, named like "Work: Project Alpha": its notes from every subfolder (meeting transcripts included) and the to-dos under its heading. It asks you once whether the shared sections, the General to-dos and the daily notes go too, and it never sends `outputs/`. Say "send Project Alpha to BlackOps".
+
 ## Why keep your brains in BlackOps
 
 A folder brain belongs to the agent you open it in. Claude Code reads it in your terminal; Copilot reads it in VS Code. Switch agents, or use two, and each one needs the folder.
