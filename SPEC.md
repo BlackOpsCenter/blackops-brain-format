@@ -49,7 +49,7 @@ This document is the format. [`starter-brain/`](starter-brain) is an empty brain
   "name": "Starter",
   "purpose": "Notes, decisions, meetings and people for one area of work.",
   "sections": ["inbox", "reference", "decisions", "meetings", "people"],
-  "skills": ["file-a-note", "answer-from-brain", "daily-note", "log-a-meeting", "tasks", "weekly-rollup", "summarize-section", "tidy-brain", "projects"],
+  "skills": ["file-a-note", "answer-from-brain", "daily-note", "log-a-meeting", "tasks", "weekly-rollup", "summarize-section", "tidy-brain", "projects", "log-a-transcript"],
   "agent": "all",
   "schema_version": 1,
   "ejected_at": "2026-11-26T12:00:00.000Z",
