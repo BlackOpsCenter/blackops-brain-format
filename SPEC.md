@@ -2,7 +2,7 @@
 
 A brain is a folder of Markdown notes plus the rules, skills and scripts an AI agent needs to keep it. It runs on files alone: no server, account or connection. Any agent that can read and write files can use it.
 
-This document is the format. [`starter-brain/`](starter-brain) is an empty brain in this format, exactly as BlackOps Center's **Eject a brain** builds it.
+This document is the format. [`starter-brain/`](starter-brain) is an empty brain in this format, in the shape BlackOps Center's **Eject a brain** builds. It can carry newer scripts and skills than an ejected brain; copying `scripts/` and `skills/` over brings an ejected brain up to date (see Upgrade in the README).
 
 ## Folder layout
 
