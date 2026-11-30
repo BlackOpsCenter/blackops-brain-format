@@ -1,0 +1,23 @@
+WEBVTT
+
+NOTE synthetic fixture
+
+1a2b3c4d-0001/12-0
+00:00:01.200 --> 00:00:04.500
+<v Sam Lee>Thanks for joining. Let's start with the cutover.</v>
+
+1a2b3c4d-0001/12-1
+00:00:04.500 --> 00:00:07.900
+<v Sam Lee>I'll send the project plan by Friday.</v>
+
+2f3e4d5c-0002/3-0
+00:00:08.100 --> 00:00:12.000
+<v Jane Doe>Sounds good. Can you also share the cutover checklist?</v>
+
+2f3e4d5c-0002/3-1
+00:00:12.000 --> 00:00:15.250
+<v Jane Doe>I can get you a load estimate &amp; the sizing by next Wednesday.</v>
+
+3c4d5e6f-0003/1-0
+00:01:02.000 --> 00:01:05.000
+<v Sam Lee>Great, that works.</v>
