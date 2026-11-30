@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Create a note with valid frontmatter, then rebuild INDEX.md.
-// Usage: node scripts/new-note.mjs <section> "<title>" [--summary "..."] [--tags a,b] [--body "..."]
+// Usage: node scripts/new-note.mjs <section> "<title>" [--folder <subfolder>] [--summary "..."] [--tags a,b] [--body "..."]
+// --folder puts the note in a subfolder of the section (for example meetings); its section stays the top folder.
 import fs from 'node:fs'
 import path from 'node:path'
 import { ROOT, SECTIONS_DIR, DAILY_DIR, readBrain, slugify, today, formatNote, writeIndex } from './lib.mjs'
@@ -21,7 +22,7 @@ const [section, ...titleParts] = positional
 const title = titleParts.join(' ').trim()
 const brain = readBrain()
 if (!section || !title) {
-  console.log('Usage: node scripts/new-note.mjs <section> "<title>" [--summary "..."] [--tags a,b] [--body "..."]')
+  console.log('Usage: node scripts/new-note.mjs <section> "<title>" [--folder <subfolder>] [--summary "..."] [--tags a,b] [--body "..."]')
   console.log('Sections: ' + brain.sections.join(', ') + ', daily')
   process.exit(1)
 }
@@ -30,7 +31,17 @@ if (section !== DAILY_DIR && !brain.sections.includes(section)) {
   process.exit(1)
 }
 
-const dir = section === DAILY_DIR ? path.join(ROOT, DAILY_DIR) : path.join(ROOT, SECTIONS_DIR, section)
+// A subfolder is one or more plain folder names, like meetings or meetings/transcripts.
+const folder = String(flags.folder || '').split('/').map((p) => p.trim()).filter(Boolean)
+if (folder.length && section === DAILY_DIR) {
+  console.log('Daily notes have no subfolders: leave out --folder.')
+  process.exit(1)
+}
+if (folder.some((p) => !/^[a-z0-9][a-z0-9-]*$/.test(p))) {
+  console.log('--folder takes lowercase folder names with hyphens, like meetings or meetings/transcripts.')
+  process.exit(1)
+}
+const dir = section === DAILY_DIR ? path.join(ROOT, DAILY_DIR) : path.join(ROOT, SECTIONS_DIR, section, ...folder)
 fs.mkdirSync(dir, { recursive: true })
 const file = path.join(dir, slugify(title) + '.md')
 const rel = path.relative(ROOT, file).split(path.sep).join('/')

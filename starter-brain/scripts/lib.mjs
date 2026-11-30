@@ -6,12 +6,46 @@ import { fileURLToPath } from 'node:url'
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 export const SECTIONS_DIR = 'sections'
 export const DAILY_DIR = 'daily'
+export const OUTPUTS_DIR = 'outputs'
+export const MAX_SECTIONS = 30
+export const GENERAL = 'General'
 
+// brain.json, with sections and projects always lists. A brain with no "projects" works exactly as before.
 export function readBrain() {
   const file = path.join(ROOT, 'brain.json')
   const brain = JSON.parse(fs.readFileSync(file, 'utf8'))
   if (!Array.isArray(brain.sections)) brain.sections = []
+  if (!Array.isArray(brain.projects)) brain.projects = []
+  brain.projects = brain.projects.filter((p) => p && typeof p.section === 'string')
   return brain
+}
+
+// brain.json exactly as written, for scripts that change it.
+export function readBrainRaw() {
+  return JSON.parse(fs.readFileSync(path.join(ROOT, 'brain.json'), 'utf8'))
+}
+
+export function writeBrainRaw(raw) {
+  fs.writeFileSync(path.join(ROOT, 'brain.json'), JSON.stringify(raw, null, 2) + '\n')
+}
+
+export function projectName(project) {
+  return (project && (project.name || project.section)) || GENERAL
+}
+
+export function isArchived(project) {
+  return Boolean(project && project.status === 'archived')
+}
+
+// The project a section is, or null for a shared section.
+export function projectFor(brain, section) {
+  return brain.projects.find((p) => p.section === section) || null
+}
+
+// A project named by its section slug or its display name, any case.
+export function findProject(brain, nameOrSection) {
+  const key = String(nameOrSection || '').trim().toLowerCase()
+  return brain.projects.find((p) => p.section.toLowerCase() === key || String(p.name || '').toLowerCase() === key) || null
 }
 
 export function today() {
@@ -119,9 +153,11 @@ export function listNotes() {
       const rel = path.relative(ROOT, full).split(path.sep).join('/')
       const parts = rel.split('/')
       const folder = parts[0] === SECTIONS_DIR ? parts[1] : DAILY_DIR
+      // The folders between the section and the file: organization only.
+      const subfolder = parts[0] === SECTIONS_DIR ? parts.slice(2, -1).join('/') : ''
       const text = fs.readFileSync(full, 'utf8')
       const { data, body } = parseNote(text)
-      return { path: rel, folder, data, body }
+      return { path: rel, folder, subfolder, data, body }
     })
     .sort((a, b) => a.path.localeCompare(b.path))
 }
@@ -135,9 +171,77 @@ function cell(text) {
 }
 
 export function openTasks() {
+  return listTasks().map((t) => t.line)
+}
+
+export function dueDate(line) {
+  const m = /\u{1F4C5}\s*(\d{4}-\d{2}-\d{2})/u.exec(line)
+  return m ? m[1] : ''
+}
+
+// The ### headings in TASKS.md, in order, with the project each one names.
+// A heading names a project by its display name or section; "General" (or no heading) is no project.
+export function taskHeadings() {
   const file = path.join(ROOT, 'TASKS.md')
   if (!fs.existsSync(file)) return []
-  return fs.readFileSync(file, 'utf8').split(/\r?\n/).filter((line) => /^- \[ \] /.test(line))
+  const out = []
+  for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+    const m = /^###\s+(.+?)\s*$/.exec(line)
+    if (m) out.push(m[1])
+  }
+  return out
+}
+
+// Every open task, { line, due, heading, project }. heading is the ### heading it sits under
+// (General when none); project is that project's section, or null for General or an unknown heading.
+export function listTasks(brain = readBrain()) {
+  const file = path.join(ROOT, 'TASKS.md')
+  if (!fs.existsSync(file)) return []
+  const out = []
+  let heading = GENERAL
+  for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+    if (/^##\s/.test(line) && !/^###/.test(line)) {
+      heading = GENERAL
+      continue
+    }
+    const h = /^###\s+(.+?)\s*$/.exec(line)
+    if (h) {
+      const p = findProject(brain, h[1])
+      heading = p ? projectName(p) : h[1].toLowerCase() === GENERAL.toLowerCase() ? GENERAL : h[1]
+      continue
+    }
+    if (!/^- \[ \] /.test(line)) continue
+    const p = heading === GENERAL ? null : findProject(brain, heading)
+    out.push({ line, due: dueDate(line), heading, project: p ? p.section : null })
+  }
+  return out
+}
+
+// Earliest due date first, undated last, file order otherwise. The same every run, so INDEX.md stays stable.
+export function byDue(a, b) {
+  if (a.due && b.due) return a.due.localeCompare(b.due)
+  return a.due ? -1 : b.due ? 1 : 0
+}
+
+// Open tasks grouped for display: General, then each project in brain.json order, then any other heading.
+export function groupTasks(brain, tasks) {
+  const groups = [{ name: GENERAL, project: null, tasks: [] }]
+  for (const p of brain.projects) groups.push({ name: projectName(p), project: p, tasks: [] })
+  for (const t of tasks) {
+    let g = groups.find((x) => x.name === t.heading)
+    if (!g) {
+      g = { name: t.heading, project: null, tasks: [] }
+      groups.push(g)
+    }
+    g.tasks.push(t)
+  }
+  for (const g of groups) g.tasks = g.tasks.map((t, i) => ({ ...t, i })).sort((a, b) => byDue(a, b) || a.i - b.i)
+  return groups
+}
+
+// True when the folder holds meeting transcripts: they get one line in INDEX.md, not a row each.
+export function isTranscriptFolder(subfolder) {
+  return subfolder.split('/').includes('transcripts')
 }
 
 // The whole INDEX.md, built from the files alone, so running it twice gives the same text.
@@ -159,28 +263,73 @@ export function buildIndex() {
   out.push('## How to use this brain', '')
   out.push('Read this file first. Open the notes below that match the question and answer from them. After you add or change a note, update this file, or run: node scripts/index.mjs', '')
 
+  const tasks = listTasks(brain)
+  if (brain.projects.length) {
+    out.push('## Projects', '')
+    out.push('| Project | Section | Status | Notes | Open tasks |', '|---------|---------|--------|-------|------------|')
+    for (const p of brain.projects) {
+      const count = sectionNotes.filter((n) => n.folder === p.section).length
+      const open = tasks.filter((t) => t.project === p.section).length
+      out.push('| ' + cell(projectName(p)) + ' | ' + p.section + ' | ' + (p.status || 'active') + ' | ' + count + ' | ' + open + ' |')
+    }
+    out.push('')
+  }
+
   out.push('## Open Tasks', '')
-  const tasks = openTasks()
-  out.push(...(tasks.length ? tasks : ['None.']), '')
+  if (!brain.projects.length) {
+    out.push(...(tasks.length ? tasks.map((t) => t.line) : ['None.']), '')
+  } else {
+    if (!tasks.length) out.push('None.', '')
+    for (const g of groupTasks(brain, tasks)) {
+      if (!g.tasks.length) continue
+      out.push('### ' + g.name, '', ...g.tasks.map((t) => t.line), '')
+    }
+  }
 
   out.push('## Manifest', '')
+  const projectSections = new Set(brain.projects.map((p) => p.section))
+  const table = (list) => {
+    out.push('| Title | Path | Summary |', '|-------|------|---------|')
+    for (const n of list) out.push('| ' + cell(noteTitle(n)) + ' | ' + n.path + ' | ' + cell(n.data && n.data.summary) + ' |')
+    out.push('')
+  }
   for (const section of brain.sections) {
+    if (projectSections.has(section)) continue
     out.push('### ' + section, '')
     const inSection = sectionNotes.filter((n) => n.folder === section)
     if (!inSection.length) {
       out.push('_No notes yet._', '')
       continue
     }
-    out.push('| Title | Path | Summary |', '|-------|------|---------|')
-    for (const n of inSection) out.push('| ' + cell(noteTitle(n)) + ' | ' + n.path + ' | ' + cell(n.data && n.data.summary) + ' |')
-    out.push('')
+    table(inSection)
+  }
+  for (const p of brain.projects) {
+    if (!brain.sections.includes(p.section)) continue
+    const inProject = sectionNotes.filter((n) => n.folder === p.section)
+    out.push('### Project: ' + projectName(p) + ' (' + p.section + ')', '')
+    if (isArchived(p)) {
+      out.push('_Archived. ' + inProject.length + (inProject.length === 1 ? ' note' : ' notes') + ' in sections/' + p.section + '/._', '')
+      continue
+    }
+    if (!inProject.length) {
+      out.push('_No notes yet._', '')
+      continue
+    }
+    const subfolders = [...new Set(inProject.map((n) => n.subfolder))].sort((a, b) => (a === '' ? -1 : b === '' ? 1 : a.localeCompare(b)))
+    for (const sub of subfolders) {
+      const list = inProject.filter((n) => n.subfolder === sub)
+      if (isTranscriptFolder(sub)) {
+        out.push('_' + list.length + (list.length === 1 ? ' transcript' : ' transcripts') + ' in ' + sub + '/._', '')
+        continue
+      }
+      if (sub) out.push('#### ' + sub, '')
+      table(list)
+    }
   }
   const stray = sectionNotes.filter((n) => !brain.sections.includes(n.folder))
   if (stray.length) {
     out.push('### Not in a known section', '')
-    out.push('| Title | Path | Summary |', '|-------|------|---------|')
-    for (const n of stray) out.push('| ' + cell(noteTitle(n)) + ' | ' + n.path + ' | ' + cell(n.data && n.data.summary) + ' |')
-    out.push('')
+    table(stray)
   }
 
   out.push('### daily', '')

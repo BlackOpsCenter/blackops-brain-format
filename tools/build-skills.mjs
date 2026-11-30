@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url'
 export const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const STARTER = path.join(REPO, 'starter-brain')
 // Other brains in this repo that carry the starter brain's skills and scripts.
-export const BRAINS = []
+export const BRAINS = ['examples/multi-project-brain']
 
 // Cursor rules take description, globs and alwaysApply in their frontmatter, not name or metadata.
 export function toCursorRule(text) {

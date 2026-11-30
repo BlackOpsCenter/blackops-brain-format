@@ -1,11 +1,29 @@
 #!/usr/bin/env node
-// Search the notes. Usage: node scripts/search.mjs <words...>
-import { listNotes, noteTitle } from './lib.mjs'
+// Search the notes. Usage: node scripts/search.mjs <words...> [--project <project>]
+// --project keeps only the notes in one project (its section or its name).
+import { readBrain, listNotes, noteTitle, findProject } from './lib.mjs'
 
-const terms = process.argv.slice(2).join(' ').toLowerCase().split(/\s+/).filter((t) => t.length > 1)
+const args = process.argv.slice(2)
+let projectArg = null
+const words = []
+for (let i = 0; i < args.length; i++) {
+  if (args[i] === '--project') projectArg = args[++i] || ''
+  else words.push(args[i])
+}
+const terms = words.join(' ').toLowerCase().split(/\s+/).filter((t) => t.length > 1)
 if (!terms.length) {
-  console.log('Usage: node scripts/search.mjs <words to look for>')
+  console.log('Usage: node scripts/search.mjs <words to look for> [--project <project>]')
   process.exit(1)
+}
+let only = null
+if (projectArg !== null) {
+  const brain = readBrain()
+  const p = findProject(brain, projectArg)
+  if (!p) {
+    console.log('No project "' + projectArg + '". Projects: ' + (brain.projects.map((x) => x.section).join(', ') || 'none'))
+    process.exit(1)
+  }
+  only = p.section
 }
 
 function count(text, term) {
@@ -20,6 +38,7 @@ function count(text, term) {
 
 const results = []
 for (const note of listNotes()) {
+  if (only && note.folder !== only) continue
   const title = noteTitle(note).toLowerCase()
   const tags = (note.data && Array.isArray(note.data.tags) ? note.data.tags : []).join(' ').toLowerCase()
   const summary = String((note.data && note.data.summary) || '').toLowerCase()

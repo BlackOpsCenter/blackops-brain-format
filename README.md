@@ -11,6 +11,7 @@ It runs on files alone. No server, no account, no connection. Open it in GitHub 
 
 - **[SPEC.md](SPEC.md)**: the format. Folder layout, frontmatter, file roles.
 - **[starter-brain/](starter-brain)**: an empty brain, ready to copy.
+- **[examples/multi-project-brain/](examples/multi-project-brain)**: a brain holding two projects, to see how projects are laid out.
 - **[SKILLS.md](SKILLS.md)**: the eight skills that ship with it, with examples.
 - **[bring-back/](bring-back/send-to-blackops/SKILL.md)**: a skill that moves a brain into BlackOps Center.
 
@@ -69,9 +70,9 @@ You can still eject any time. The format is the same either way, and it's MIT li
 
 Node 18 or later, nothing to install.
 
-- Edit a skill only in `starter-brain/skills/<skill>/SKILL.md`, then run `node tools/build-skills.mjs` to write its Claude Code, Copilot and Cursor copies.
+- Edit a skill only in `starter-brain/skills/<skill>/SKILL.md`, and a script only in `starter-brain/scripts/`. Then run `node tools/build-skills.mjs`: it writes each skill's Claude Code, Copilot and Cursor copies, and copies the skills and scripts into `examples/multi-project-brain/`.
 - `node --test tests/*.test.mjs` runs the tests against temp copies of the brains here.
-- CI runs both, plus `validate.mjs` on the starter brain, on every pull request.
+- CI runs both, plus `validate.mjs` on the starter brain and the example brain, on every pull request.
 
 ## License
 

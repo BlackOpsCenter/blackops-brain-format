@@ -13,7 +13,8 @@ This document is the format. [`starter-brain/`](starter-brain) is an empty brain
   INDEX.md                           the map: every note with a one-line summary, plus open tasks
   TASKS.md                           open and done tasks, one per line
   README.md                          for the person: how to open it
-  sections/<section>/<note>.md       the notes, one folder per section
+  sections/<section>/<note>.md       the notes, one folder per section (subfolders allowed)
+  outputs/<project>/                 optional: a project's deliverables, not notes
   daily/daily-note-<YYYY-MM-DD>.md   daily notes, plus weekly rollups
   scripts/*.mjs                      optional Node 18+ helpers, nothing to install
 
@@ -55,7 +56,9 @@ This document is the format. [`starter-brain/`](starter-brain) is an empty brain
 }
 ```
 
-- `sections`: lowercase slugs (`a-z`, `0-9`, `-`), at most 12. `daily`, `scripts` and `skills` are reserved. Each section is a folder under `sections/`.
+- `sections`: lowercase slugs (`a-z`, `0-9`, `-`), at most 30. `daily`, `scripts`, `skills` and `outputs` are reserved. Each section is a folder under `sections/`.
+- `projects` (optional): which sections are projects. See [Projects](#projects).
+- `owner` (optional): `{ "names": ["Sam Lee", "Sam"] }`, the names the user goes by, so a skill can tell which speaker in a meeting transcript is the user.
 - `agent`: `all`, `copilot`, `claude-code`, `cursor` or `codex`. It decides which agent-specific files are present.
 - `schema_version`: `1` for this document.
 
@@ -101,6 +104,74 @@ Other fields are allowed and kept. Notes link to each other with `[[Note title]]
 
 `daily/daily-note-2026-11-26.md`, titled `Daily note 2026-11-26`, with `section: daily`. The daily-note skill (or `node scripts/start-day.mjs`) writes Focus, Agenda, Meetings, To-dos (open tasks, overdue first), New in this brain (notes changed since the last daily note), and Log. Weekly rollups sit next to them as `daily/week-<yyyy>-w<nn>.md`. A daily note that already exists is never overwritten, so the script is safe to schedule.
 
+## Projects
+
+One brain can hold several projects. A project is a section that `brain.json` marks as one, so everything above still applies to it: its notes sit in `sections/<project>/`, their `section` is the project's slug, and an agent or script that doesn't know about projects still reads every note and task.
+
+```json
+{
+  "name": "Work",
+  "purpose": "Everything for my work.",
+  "sections": ["inbox", "people", "reference", "project-alpha", "project-beta"],
+  "projects": [
+    { "section": "project-alpha", "name": "Project Alpha", "status": "active" },
+    { "section": "project-beta", "name": "Project Beta", "status": "archived" }
+  ],
+  "owner": { "names": ["Sam Lee", "Sam"] },
+  "schema_version": 1
+}
+```
+
+| Field | Rule |
+| --- | --- |
+| `section` | Required. A slug that is also in `sections`, with a folder under `sections/`. |
+| `name` | The project's display name. TASKS.md and daily notes use it as a heading. Not `General`. |
+| `status` | `active` (the default) or `archived`. An archived project's notes stay where they are; agents treat them as read-only and INDEX.md gives them one line. |
+
+Inside a project:
+
+```
+sections/project-alpha/
+  project-alpha-overview.md                    what the project is, who is on it, where it stands
+  meetings/project-alpha-kickoff-2026-12-01.md
+  meetings/transcripts/project-alpha-kickoff-2026-12-01-transcript.md
+  decisions/hosting-choice.md
+  reference/...
+outputs/project-alpha/status-report.docx       deliverables
+```
+
+- **Subfolders are free.** `meetings/`, `meetings/transcripts/`, `decisions/` and `reference/` are recommended, not required. A note's `section` is still the project's slug.
+- **Shared things stay shared.** Anything more than one project uses (people, a glossary, a roster) lives in a section that isn't a project, not copied into each one.
+- **`outputs/<project>/`** holds deliverables: exports, decks, documents. They aren't notes: no frontmatter, and INDEX.md and `validate.mjs` skip the folder.
+- **Titles.** Links are by title, so two notes in different projects shouldn't share one; `validate.mjs` warns when they do. Meeting titles start with the project's name when a brain has more than one project (`Project Alpha kickoff 2026-12-01`).
+- **INDEX.md** adds a Projects table (name, status, notes, open tasks), lists shared sections first and then each project grouped by subfolder, counts transcripts in one line instead of a row each, and gives an archived project one line.
+
+### Tasks by project
+
+In a brain with projects, `## Open` in TASKS.md has a `### General` heading for to-dos that belong to no project, then a `### <Project name>` heading per project:
+
+```
+## Open
+
+### General
+
+- [ ] Renew the conference pass 📅 2026-12-15 ➕ 2026-11-20
+
+### Project Alpha
+
+- [ ] Send the project plan 📅 2026-12-04 ➕ 2026-12-01
+
+## Done
+```
+
+A heading names a project by its `name` or its section slug. A task under no heading counts as General. Every task is still one `- [ ]` line, so a reader that ignores the headings still finds them all.
+
+### Starting a project
+
+`node scripts/new-project.mjs project-alpha "Project Alpha"` adds the section and the project to `brain.json`, creates the folder with an overview note and the recommended subfolders, creates `outputs/project-alpha/`, and adds the `### General` and `### Project Alpha` headings to TASKS.md. On a section that already exists it only adds the project entry, the folder if it's missing, and the headings.
+
+[`examples/multi-project-brain/`](examples/multi-project-brain) is a brain with two projects, a shared people section, subfolders, transcripts and a headed TASKS.md.
+
 ## Skills
 
 A skill is a Markdown procedure with YAML frontmatter (`name`, `description`) and the headings Purpose, Triggers, Inputs, Procedure and Output contract. The same skill is written once per agent location (`.claude/skills`, `.github/skills`, `.cursor/rules`, `skills/`), so each agent finds it where it already looks. See [SKILLS.md](SKILLS.md).
@@ -111,8 +182,9 @@ Plain ES modules for Node 18 or later, no dependencies. Everything they do, an a
 
 | Command | Does |
 | --- | --- |
-| `node scripts/search.mjs <words>` | Find notes. |
-| `node scripts/new-note.mjs <section> "<title>" --summary "..." --tags a,b --body "..."` | Create a note and update the index. |
+| `node scripts/search.mjs <words> [--project <project>]` | Find notes, in one project with `--project`. |
+| `node scripts/new-note.mjs <section> "<title>" --folder <subfolder> --summary "..." --tags a,b --body "..."` | Create a note (in a subfolder with `--folder`) and update the index. |
+| `node scripts/new-project.mjs <section> "<Project name>"` | Start a project. |
 | `node scripts/start-day.mjs [YYYY-MM-DD]` | Create the day's daily note. |
 | `node scripts/index.mjs` | Rebuild INDEX.md from the notes. |
 | `node scripts/validate.mjs` | Check frontmatter, sections and links. Exits 1 on errors. |
@@ -131,4 +203,4 @@ From `AGENTS.md`, in short:
 
 ## Versioning
 
-A change that breaks existing brains raises `schema_version`. Adding an optional field or a new skill does not.
+A change that breaks existing brains raises `schema_version`. Adding an optional field or a new skill does not. Projects, `owner`, subfolders, `outputs/` and the higher section limit are all optional additions, so a brain that uses them is still `schema_version: 1`.
