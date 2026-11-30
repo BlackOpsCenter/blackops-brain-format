@@ -2,13 +2,42 @@
 // Check every note's frontmatter, its section and its [[links]]. Usage: node scripts/validate.mjs
 import fs from 'node:fs'
 import path from 'node:path'
-import { ROOT, DAILY_DIR, readBrain, listNotes, noteTitle, buildIndex } from './lib.mjs'
+import { ROOT, SECTIONS_DIR, DAILY_DIR, MAX_SECTIONS, GENERAL, readBrain, listNotes, noteTitle, buildIndex, taskHeadings, findProject } from './lib.mjs'
 
 const brain = readBrain()
 const notes = listNotes()
 const errors = []
 const warnings = []
 const DATE = /^\d{4}-\d{2}-\d{2}$/
+
+if (brain.sections.length > MAX_SECTIONS) errors.push('brain.json: ' + brain.sections.length + ' sections, the most is ' + MAX_SECTIONS)
+
+// Projects: each one is a section listed in brain.json, with a folder, active or archived.
+const raw = JSON.parse(fs.readFileSync(path.join(ROOT, 'brain.json'), 'utf8'))
+if (raw.projects !== undefined && !Array.isArray(raw.projects)) errors.push('brain.json: projects must be a list')
+const seenProjects = new Set()
+for (const p of Array.isArray(raw.projects) ? raw.projects : []) {
+  if (!p || typeof p.section !== 'string') {
+    errors.push('brain.json: every project needs a "section"')
+    continue
+  }
+  if (seenProjects.has(p.section)) errors.push('brain.json: project "' + p.section + '" is listed twice')
+  seenProjects.add(p.section)
+  if (!brain.sections.includes(p.section)) errors.push('brain.json: project "' + p.section + '" is not in sections')
+  else if (!fs.existsSync(path.join(ROOT, SECTIONS_DIR, p.section))) errors.push('brain.json: project "' + p.section + '" has no folder sections/' + p.section + '/')
+  if (p.status !== undefined && p.status !== 'active' && p.status !== 'archived') errors.push('brain.json: project "' + p.section + '" status must be active or archived')
+  if (!p.name) warnings.push('brain.json: project "' + p.section + '" has no name (TASKS.md and daily notes use it as a heading)')
+}
+if (raw.owner !== undefined) {
+  const ok = raw.owner && Array.isArray(raw.owner.names) && raw.owner.names.every((n) => typeof n === 'string' && n.trim())
+  if (!ok) errors.push('brain.json: owner must look like { "names": ["Your name"] }')
+}
+
+// TASKS.md headings name a project or General.
+for (const h of taskHeadings()) {
+  if (h.toLowerCase() === GENERAL.toLowerCase() || findProject(brain, h)) continue
+  warnings.push('TASKS.md: heading "' + h + '" is not a project in brain.json or ' + GENERAL)
+}
 
 const names = new Set()
 for (const n of notes) {
@@ -36,6 +65,23 @@ for (const n of notes) {
   for (const link of links) {
     const target = link.replace(/^\[\[/, '').replace(/\]\]$/, '').split(/[#|]/)[0].trim().toLowerCase()
     if (target && !names.has(target)) warnings.push(n.path + ': link ' + link + ' points to no note')
+  }
+}
+
+// Two notes in different projects with the same title make [[links]] ambiguous.
+if (brain.projects.length) {
+  const byTitle = new Map()
+  for (const n of notes) {
+    if (!n.data || n.folder === DAILY_DIR) continue
+    const key = noteTitle(n).toLowerCase()
+    if (!byTitle.has(key)) byTitle.set(key, [])
+    byTitle.get(key).push(n)
+  }
+  for (const list of byTitle.values()) {
+    const folders = new Set(list.map((n) => n.folder))
+    if (folders.size > 1 && list.some((n) => findProject(brain, n.folder))) {
+      warnings.push('title "' + noteTitle(list[0]) + '" is used in more than one place (' + list.map((n) => n.path).join(', ') + '): links to it are ambiguous')
+    }
   }
 }
 

@@ -23,5 +23,7 @@ jobs:
         run: node tools/build-skills.mjs --check
       - name: Tests
         run: node --test tests/*.test.mjs
-      - name: Starter brain validates
-        run: node starter-brain/scripts/validate.mjs
+      - name: Brains validate
+        run: |
+          node starter-brain/scripts/validate.mjs
+          node examples/multi-project-brain/scripts/validate.mjs
