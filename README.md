@@ -65,6 +65,14 @@ On top of the format, BlackOps adds the parts that need a server:
 
 You can still eject any time. The format is the same either way, and it's MIT licensed.
 
+## Working on this repo
+
+Node 18 or later, nothing to install.
+
+- Edit a skill only in `starter-brain/skills/<skill>/SKILL.md`, then run `node tools/build-skills.mjs` to write its Claude Code, Copilot and Cursor copies.
+- `node --test tests/*.test.mjs` runs the tests against temp copies of the brains here.
+- CI runs both, plus `validate.mjs` on the starter brain, on every pull request.
+
 ## License
 
 [MIT](LICENSE). Use it, change it, ship it.

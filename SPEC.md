@@ -14,7 +14,7 @@ This document is the format. [`starter-brain/`](starter-brain) is an empty brain
   TASKS.md                           open and done tasks, one per line
   README.md                          for the person: how to open it
   sections/<section>/<note>.md       the notes, one folder per section
-  daily/<YYYY-MM-DD>.md              daily notes and weekly rollups
+  daily/daily-note-<YYYY-MM-DD>.md   daily notes, plus weekly rollups
   scripts/*.mjs                      optional Node 18+ helpers, nothing to install
 
   Agent-specific files (a brain carries the ones for the agents it targets):
@@ -61,7 +61,7 @@ This document is the format. [`starter-brain/`](starter-brain) is an empty brain
 
 ## Notes
 
-A note is a Markdown file named after its title in lowercase with hyphens, inside its section's folder: `sections/decisions/vendor-pricing.md`. It starts with this frontmatter:
+A note is a Markdown file named after its title in lowercase with hyphens, inside its section's folder: `sections/decisions/vendor-pricing.md`. A section's folder can hold subfolders to organize its notes (`sections/meetings/2026/kickoff.md`). It starts with this frontmatter:
 
 ```yaml
 ---
@@ -77,10 +77,12 @@ summary: We pay per seat, capped at 40 seats, renewing in March.
 | Field | Required | Rule |
 | --- | --- | --- |
 | `title` | yes | The note's name. Links use it. |
-| `section` | yes | The folder the note sits in; `daily` for notes in `daily/`. |
+| `section` | yes | The section's folder: the top folder under `sections/`, whatever subfolder the note sits in. `daily` for notes in `daily/`. |
 | `created`, `updated` | yes | `YYYY-MM-DD`. Set `updated` on every change. |
 | `tags` | no | A list: `[a, b]`. |
 | `summary` | recommended | One line. INDEX.md shows it; without it `validate` warns. |
+
+A note's `section` is always its top folder under `sections/`. Subfolders are organization only: they don't make a new section, and the format never reads meaning into them. A note at `sections/meetings/2026/kickoff.md` has `section: meetings`.
 
 Other fields are allowed and kept. Notes link to each other with `[[Note title]]`, the same as Obsidian, so a brain opens as an Obsidian vault.
 
@@ -97,7 +99,7 @@ Other fields are allowed and kept. Notes link to each other with `[[Note title]]
 
 ## Daily notes
 
-`daily/2026-11-26.md`, with `section: daily`. The daily-note skill (or `node scripts/start-day.mjs`) writes Focus, Agenda, Meetings, Open tasks (overdue first), Changed since last time, and Log. A daily note that already exists is never overwritten, so the script is safe to schedule.
+`daily/daily-note-2026-11-26.md`, titled `Daily note 2026-11-26`, with `section: daily`. The daily-note skill (or `node scripts/start-day.mjs`) writes Focus, Agenda, Meetings, To-dos (open tasks, overdue first), New in this brain (notes changed since the last daily note), and Log. Weekly rollups sit next to them as `daily/week-<yyyy>-w<nn>.md`. A daily note that already exists is never overwritten, so the script is safe to schedule.
 
 ## Skills
 
