@@ -58,6 +58,7 @@ When a request matches one of these, open its file and follow it step by step:
 - **Answer from the brain**: `.github/skills/answer-from-brain/SKILL.md`
 - **Daily note**: `.github/skills/daily-note/SKILL.md`
 - **Log a meeting**: `.github/skills/log-a-meeting/SKILL.md`
+- **Log a transcript**: `.github/skills/log-a-transcript/SKILL.md`
 - **Tasks**: `.github/skills/tasks/SKILL.md`
 - **Weekly rollup**: `.github/skills/weekly-rollup/SKILL.md`
 - **Summarize a section**: `.github/skills/summarize-section/SKILL.md`

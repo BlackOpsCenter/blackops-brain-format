@@ -12,7 +12,7 @@ It runs on files alone. No server, no account, no connection. Open it in GitHub 
 - **[SPEC.md](SPEC.md)**: the format. Folder layout, frontmatter, file roles.
 - **[starter-brain/](starter-brain)**: an empty brain, ready to copy.
 - **[examples/multi-project-brain/](examples/multi-project-brain)**: a brain holding two projects, to see how projects are laid out.
-- **[SKILLS.md](SKILLS.md)**: the nine skills that ship with it, with examples.
+- **[SKILLS.md](SKILLS.md)**: the ten skills that ship with it, with examples.
 - **[bring-back/](bring-back/send-to-blackops/SKILL.md)**: a skill that moves a brain into BlackOps Center.
 
 ## Start in two minutes
@@ -37,6 +37,10 @@ node scripts/new-project.mjs project-alpha "Project Alpha"
 ```
 
 That makes `sections/project-alpha/` with an overview note and `meetings/`, `meetings/transcripts/`, `decisions/` and `reference/` folders, and adds a `### Project Alpha` heading to TASKS.md next to `### General`, where anything with no project goes. INDEX.md then lists each project with its notes and open tasks. When a project ends, set its `status` to `archived` in `brain.json`: its notes stay, and INDEX.md shrinks it to one line. See [Projects in SPEC.md](SPEC.md#projects) and [the example](examples/multi-project-brain).
+
+## Meeting transcripts
+
+Download a Teams meeting's transcript as a `.vtt` (the meeting's Recap, then Transcript, then Download as .vtt), drop it in the brain folder, and say "log this transcript". The log-a-transcript skill cleans it with `node scripts/transcript.mjs` (one `HH:MM:SS Speaker: text` line per turn, no word changed), keeps the whole transcript as a note in the project's `meetings/transcripts/`, and writes the meeting note with decisions and action items, each with the time it was said. Only your own action items go in TASKS.md; other people's become `Waiting on <name>: ...` lines in the meeting note. Anything where it can't tell who owns it, it asks you about first. Add your name to `owner` in `brain.json` (`"owner": {"names": ["Sam Lee", "Sam"]}`) so it knows which speaker is you.
 
 ## Upgrade a brain you already have
 

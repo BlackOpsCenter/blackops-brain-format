@@ -1,6 +1,6 @@
 # Skills
 
-Nine skills ship with every brain. Each works offline, from the files alone. Say what you want in plain words; the agent picks the skill.
+Ten skills ship with every brain. Each works offline, from the files alone. Say what you want in plain words; the agent picks the skill.
 
 | Skill | What it does | Try saying |
 | --- | --- | --- |
@@ -8,6 +8,7 @@ Nine skills ship with every brain. Each works offline, from the files alone. Say
 | [answer-from-brain](starter-brain/skills/answer-from-brain/SKILL.md) | Reads INDEX.md, opens the matching notes, answers only from them and names them. | "What did we decide about vendor pricing?" |
 | [daily-note](starter-brain/skills/daily-note/SKILL.md) | Starts today's note with your focus, open tasks and what changed; at the end of the day files what the log holds. | "Start my day." / "Here's my day:" plus a pasted agenda |
 | [log-a-meeting](starter-brain/skills/log-a-meeting/SKILL.md) | One note per meeting (when, attendees, agenda, notes, decisions, action items), your own action items into TASKS.md and other people's as Waiting on lines, a link from that day's daily note. | "Log this meeting:" plus your notes or a transcript |
+| [log-a-transcript](starter-brain/skills/log-a-transcript/SKILL.md) | Turns a Teams .vtt or .txt transcript into a meeting note with times on decisions and action items, keeps the whole transcript as its own note, and puts only your to-dos in TASKS.md; unclear ones it asks about. | "Log this transcript:" plus the .vtt |
 | [tasks](starter-brain/skills/tasks/SKILL.md) | Adds, closes and lists tasks in TASKS.md. | "Add a task to send the questions Friday." / "What's open?" |
 | [weekly-rollup](starter-brain/skills/weekly-rollup/SKILL.md) | What was filed or changed in the last 7 days, decisions, tasks opened and closed, what's still open. | "Weekly rollup." |
 | [summarize-section](starter-brain/skills/summarize-section/SKILL.md) | A one-page brief on everything in one section. | "Summarize the decisions section." |

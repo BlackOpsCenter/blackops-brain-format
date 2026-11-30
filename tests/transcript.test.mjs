@@ -72,3 +72,12 @@ test('--out writes the file; bad input exits 1', () => {
   write(dir, 'empty.vtt', 'WEBVTT\n\n')
   assert.equal(run(dir, 'transcript.mjs', [path.join(dir, 'empty.vtt')]).code, 1)
 })
+
+test('the log-a-transcript skill ships and log-a-meeting hands transcripts to it', () => {
+  const dir = copyBrain('starter-brain')
+  const skill = read(dir, 'skills/log-a-transcript/SKILL.md')
+  assert.match(skill, /node scripts\/transcript\.mjs <file> --json/)
+  assert.match(skill, /Only the user's own action items in TASKS\.md/)
+  assert.match(read(dir, 'skills/log-a-meeting/SKILL.md'), /use log-a-transcript/)
+  assert.ok(JSON.parse(read(dir, 'brain.json')).skills.includes('log-a-transcript'))
+})

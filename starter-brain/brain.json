@@ -17,7 +17,8 @@
     "weekly-rollup",
     "summarize-section",
     "tidy-brain",
-    "projects"
+    "projects",
+    "log-a-transcript"
   ],
   "agent": "all",
   "schema_version": 1,
