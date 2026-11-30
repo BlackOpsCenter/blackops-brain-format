@@ -170,6 +170,10 @@ A heading names a project by its `name` or its section slug. A task under no hea
 
 `node scripts/new-project.mjs project-alpha "Project Alpha"` adds the section and the project to `brain.json`, creates the folder with an overview note and the recommended subfolders, creates `outputs/project-alpha/`, and adds the `### General` and `### Project Alpha` headings to TASKS.md. On a section that already exists it only adds the project entry, the folder if it's missing, and the headings.
 
+### Moving existing notes into a project
+
+`node scripts/move-to-project.mjs project-alpha --from meetings` moves every note in `sections/meetings/` into `sections/project-alpha/meetings/` (`--into` picks another subfolder). Only each note's `section:` line changes; the rest of the file, its name and its links stay as they were. `--tasks` moves the open to-dos under General to the project's heading, word for word; in a brain with more than one project, `--match <words>` picks which ones, or `--all` takes every one. It shows what it would do and changes nothing until you add `--apply`. It refuses before moving anything if a note would land on a file that already exists, then rebuilds INDEX.md and runs validate.
+
 [`examples/multi-project-brain/`](examples/multi-project-brain) is a brain with two projects, a shared people section, subfolders, transcripts and a headed TASKS.md.
 
 ## Skills
@@ -185,6 +189,7 @@ Plain ES modules for Node 18 or later, no dependencies. Everything they do, an a
 | `node scripts/search.mjs <words> [--project <project>]` | Find notes, in one project with `--project`. |
 | `node scripts/new-note.mjs <section> "<title>" --folder <subfolder> --summary "..." --tags a,b --body "..."` | Create a note (in a subfolder with `--folder`) and update the index. |
 | `node scripts/new-project.mjs <section> "<Project name>"` | Start a project. |
+| `node scripts/move-to-project.mjs <project> --from <section> [--into <subfolder>] [--tasks] [--apply]` | Move notes and to-dos into a project. Shows what it would do until `--apply`. |
 | `node scripts/start-day.mjs [YYYY-MM-DD]` | Create the day's daily note. |
 | `node scripts/index.mjs` | Rebuild INDEX.md from the notes. |
 | `node scripts/validate.mjs` | Check frontmatter, sections and links. Exits 1 on errors. |
