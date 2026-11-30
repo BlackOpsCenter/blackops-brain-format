@@ -177,7 +177,7 @@ A heading names a project by its `name` or its section slug. A task under no hea
 
 ### Transcripts are local only
 
-A transcript note (in a `transcripts/` folder, tagged `transcript`) is a meeting word for word: other people's names and what they said. It never leaves the folder. Eject doesn't build `scripts/transcript.mjs` or the log-a-transcript skill, BlackOps Center has no transcript feature, and the send-to-blackops skill skips transcript notes when it brings a brain or a project back. The meeting note made from a transcript is an ordinary note and can go anywhere the brain goes; its [[link]] to the transcript resolves only locally.
+A transcript note (in a `transcripts/` folder, tagged `transcript`) is a meeting word for word: other people's names and what they said. It never leaves the folder. Eject doesn't build `scripts/transcript.mjs` or the log-a-transcript skill, BlackOps Center has no transcript feature, and both BlackOps Import and the send-to-blackops skill skip transcript notes when a brain or a project comes back. The meeting note made from a transcript is an ordinary note and can go anywhere the brain goes; its [[link]] to the transcript resolves only locally.
 
 [`examples/multi-project-brain/`](examples/multi-project-brain) is a brain with two projects, a shared people section, subfolders, transcripts and a headed TASKS.md.
 
