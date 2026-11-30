@@ -21,7 +21,7 @@ Turn a section that has grown long into one page someone can read first, with li
 
 ## Procedure
 
-1. Read every note in sections/<section>/ except the summary itself, sections/<section>/<section>-summary.md.
+1. Read every note in sections/<section>/ except the summary itself, sections/<section>/<section>-summary.md. A project is a section: "summarize Project Alpha" means its section, subfolders included. Read meeting notes rather than the raw transcripts in `transcripts/` folders.
 2. If sections/<section>/<section>-summary.md exists, rewrite its body. Otherwise create it with `node scripts/new-note.mjs` in that section, title "<section> summary" (for example "decisions summary", which becomes decisions-summary.md), tags summary.
 3. The body has: **Overview** (a short paragraph), **Key points** (bullets, each with a [[link]] to its note), **Open questions**.
 4. Write only what the notes say. Set `updated` to today and the summary line, then run `node scripts/index.mjs`.

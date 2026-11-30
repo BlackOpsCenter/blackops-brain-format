@@ -1,17 +1,18 @@
 # Skills
 
-Eight skills ship with every brain. Each works offline, from the files alone. Say what you want in plain words; the agent picks the skill.
+Nine skills ship with every brain. Each works offline, from the files alone. Say what you want in plain words; the agent picks the skill.
 
 | Skill | What it does | Try saying |
 | --- | --- | --- |
 | [file-a-note](starter-brain/skills/file-a-note/SKILL.md) | Files a fact, decision, person or document into the right section with valid frontmatter, then updates the index. | "File this: we're going with the per-seat plan, capped at 40." |
 | [answer-from-brain](starter-brain/skills/answer-from-brain/SKILL.md) | Reads INDEX.md, opens the matching notes, answers only from them and names them. | "What did we decide about vendor pricing?" |
 | [daily-note](starter-brain/skills/daily-note/SKILL.md) | Starts today's note with your focus, open tasks and what changed; at the end of the day files what the log holds. | "Start my day." / "Here's my day:" plus a pasted agenda |
-| [log-a-meeting](starter-brain/skills/log-a-meeting/SKILL.md) | One note per meeting (when, attendees, agenda, notes, decisions, action items), action items into TASKS.md, a link from that day's daily note. | "Log this meeting:" plus your notes or a transcript |
+| [log-a-meeting](starter-brain/skills/log-a-meeting/SKILL.md) | One note per meeting (when, attendees, agenda, notes, decisions, action items), your own action items into TASKS.md and other people's as Waiting on lines, a link from that day's daily note. | "Log this meeting:" plus your notes or a transcript |
 | [tasks](starter-brain/skills/tasks/SKILL.md) | Adds, closes and lists tasks in TASKS.md. | "Add a task to send the questions Friday." / "What's open?" |
 | [weekly-rollup](starter-brain/skills/weekly-rollup/SKILL.md) | What was filed or changed in the last 7 days, decisions, tasks opened and closed, what's still open. | "Weekly rollup." |
 | [summarize-section](starter-brain/skills/summarize-section/SKILL.md) | A one-page brief on everything in one section. | "Summarize the decisions section." |
 | [tidy-brain](starter-brain/skills/tidy-brain/SKILL.md) | Finds broken frontmatter, misfiled notes, dead links, duplicates and a stale index, and fixes what it can. | "Tidy the brain." |
+| [projects](starter-brain/skills/projects/SKILL.md) | Starts, lists and archives projects, and moves notes and to-dos into one after showing you the move. | "Start a project called Project Alpha." |
 
 ## A short example
 
@@ -39,10 +40,14 @@ You paste meeting notes and say "log this meeting". The agent:
    Per-seat pricing, capped at 40 seats.
 
    **Action items**
-   - [ ] Sam: send the contract 📅 2026-11-28
+   Mine:
+   - [ ] Send the seat count to Sam 📅 2026-11-27
+
+   Waiting on:
+   - Waiting on Sam: the contract, by Friday
    ```
 
-2. Adds `- [ ] Sam: send the contract 📅 2026-11-28 ➕ 2026-11-26` to TASKS.md.
+2. Adds your item, `- [ ] Send the seat count to Sam 📅 2026-11-27 ➕ 2026-11-26`, to TASKS.md. Sam's stays in the meeting note: TASKS.md only holds your own to-dos.
 3. Adds `- 10:00 [[Vendor sync 2026-11-26]]: Agreed per-seat pricing` under Meetings in `daily/daily-note-2026-11-26.md`.
 4. Runs `node scripts/index.mjs` so the next question finds it.
 
@@ -58,3 +63,7 @@ You paste meeting notes and say "log this meeting". The agent:
 The content is the same in each. To write your own, copy one, keep the headings (Purpose, Triggers, Inputs, Procedure, Output contract), and add it to `brain.json` and the Skills list in `AGENTS.md`.
 
 In this repo, each skill is written once, in `starter-brain/skills/<skill>/SKILL.md`, and `node tools/build-skills.mjs` writes the other copies from it. CI fails when a copy is out of date.
+
+## Skills in a brain with projects
+
+When `brain.json` lists `projects`, every skill first works out which project the request is about, and asks when it could be more than one. A meeting note for Project Alpha goes in `sections/project-alpha/meetings/`, its to-dos go under `### Project Alpha` in TASKS.md, and the daily note gets a part per project. Things about no project go under General. See [Projects in SPEC.md](SPEC.md#projects).

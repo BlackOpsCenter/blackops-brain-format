@@ -37,6 +37,19 @@ summary: One line the index shows.
 
 `section` is the folder the note is in (`daily` for `daily/`). Dates are YYYY-MM-DD. Set `updated` whenever you change a note. Link notes with `[[Note title]]`.
 
+## Projects
+
+When `brain.json` lists `projects`, this brain holds more than one area of work. Each project is a section of its own; the sections that aren't projects (people, reference, inbox) are shared by all of them. A brain with no `projects` skips this part.
+
+1. **Know which project.** Before you file or answer, work out which project it's about: from what the user names, the meeting, or the part of today's daily note they're in. When it could be more than one, ask. When it's none, it's General.
+2. **A project's notes go in its folder**, `sections/<project>/`, in the subfolders `meetings/`, `meetings/transcripts/`, `decisions/` and `reference/` (or the top of the folder). The note's `section` is the project's section, whichever subfolder it's in.
+3. **Shared things stay shared.** People, the glossary and anything used across projects go in the shared sections, not inside a project.
+4. **To-dos go under the project's heading** in TASKS.md (`### <Project name>`), or under `### General`.
+5. **Only the user's own to-dos go in TASKS.md.** What other people owe goes in the meeting note as `Waiting on <name>: ...` lines. `owner.names` in `brain.json`, when it's there, lists the names that mean the user.
+6. **Answer inside the project** asked about, plus the shared sections. Say so when you use another project's notes.
+7. **Files you make for the user** (reports, exports, slides) go in `outputs/<project>/`. They aren't notes, and the index doesn't read them.
+8. **Never move or delete a project's notes without asking.** Start a project with the projects skill; archive one by setting its `status` to `archived`, which keeps its notes.
+
 ## Skills
 
 When a request matches one of these, open its file and follow it step by step:
@@ -49,12 +62,13 @@ When a request matches one of these, open its file and follow it step by step:
 - **Weekly rollup**: `.github/skills/weekly-rollup/SKILL.md`
 - **Summarize a section**: `.github/skills/summarize-section/SKILL.md`
 - **Tidy the brain**: `.github/skills/tidy-brain/SKILL.md`
+- **Projects**: `.github/skills/projects/SKILL.md`
 
 The same skills are also in `.claude/skills/` and `.cursor/rules/` and `skills/` for agents that look there.
 
 ## Start the day
 
-`node scripts/start-day.mjs` creates today's daily note in `daily/`, with the open tasks (overdue first) and the notes changed since the last daily note. It never touches a daily note that's already there, so it's safe to run on a schedule, from any folder.
+`node scripts/start-day.mjs` creates today's daily note in `daily/`, with the open tasks (overdue first) and the notes changed since the last daily note. In a brain with projects, the note has Focus and Agenda at the top, then a part for General and one for each active project, each with its meetings, to-dos, new notes and log. It never touches a daily note that's already there, so it's safe to run on a schedule, from any folder.
 
 To have it run by itself every weekday at 7:30, add one of these, with this folder's full path in place of `<brain folder>`. Set one up only when the user asks: it changes their machine, and many work laptops don't allow scheduled jobs.
 
@@ -83,8 +97,10 @@ This brain can't see a calendar by itself. Two ways to get the day's meetings in
 
 Optional helpers, plain Node 18+ with nothing to install. Everything works without them by reading and editing the files.
 
-- `node scripts/search.mjs <words>`: find notes.
-- `node scripts/new-note.mjs <section> "<title>" --summary "..." --tags a,b --body "..."`: create a note and update the index.
+- `node scripts/search.mjs <words> [--project <project>]`: find notes, in one project with `--project`.
+- `node scripts/new-note.mjs <section> "<title>" --folder <subfolder> --summary "..." --tags a,b --body "..."`: create a note (in a subfolder with `--folder`) and update the index.
+- `node scripts/new-project.mjs <section> "<Project name>"`: start a project.
+- `node scripts/move-to-project.mjs <project> --from <section> [--tasks] [--apply]`: move notes and to-dos into a project. Shows the move until `--apply`.
 - `node scripts/start-day.mjs [YYYY-MM-DD]`: create the day's daily note.
 - `node scripts/index.mjs`: rebuild INDEX.md from the notes.
 - `node scripts/validate.mjs`: check frontmatter, sections and links.

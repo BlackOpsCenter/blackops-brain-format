@@ -12,7 +12,7 @@ It runs on files alone. No server, no account, no connection. Open it in GitHub 
 - **[SPEC.md](SPEC.md)**: the format. Folder layout, frontmatter, file roles.
 - **[starter-brain/](starter-brain)**: an empty brain, ready to copy.
 - **[examples/multi-project-brain/](examples/multi-project-brain)**: a brain holding two projects, to see how projects are laid out.
-- **[SKILLS.md](SKILLS.md)**: the eight skills that ship with it, with examples.
+- **[SKILLS.md](SKILLS.md)**: the nine skills that ship with it, with examples.
 - **[bring-back/](bring-back/send-to-blackops/SKILL.md)**: a skill that moves a brain into BlackOps Center.
 
 ## Start in two minutes

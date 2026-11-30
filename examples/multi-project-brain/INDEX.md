@@ -71,7 +71,7 @@ _Archived. 1 note in sections/project-beta/._
 
 | Title | Path | Summary |
 |-------|------|---------|
-| Daily note 2026-12-01 | daily/daily-note-2026-12-01.md | Daily note for 2026-12-01. |
+| Daily note 2026-12-01 | daily/daily-note-2026-12-01.md | Project Alpha kickoff day. |
 
 ## Key Themes
 

@@ -132,3 +132,50 @@ test('validate allows up to 30 sections', () => {
   run(dir, 'index.mjs')
   assert.match(run(dir, 'validate.mjs').out, /31 sections, the most is 30/)
 })
+
+test('start-day splits the daily note by project in a brain with projects', () => {
+  const dir = copyBrain(EXAMPLE)
+  const r = run(dir, 'start-day.mjs', ['2026-12-02'])
+  assert.equal(r.code, 0, r.out)
+  const note = read(dir, 'daily/daily-note-2026-12-02.md')
+  const at = (s) => note.indexOf(s)
+  // Focus and Agenda first, then General, then the active project.
+  assert.ok(at('## Focus') < at('## Agenda'))
+  assert.ok(at('## Agenda') < at('## General'))
+  assert.ok(at('## General') < at('## Project Alpha'))
+  // The archived project with no open tasks gets no part.
+  assert.equal(at('## Project Beta'), -1)
+  const general = note.slice(at('## General'), at('## Project Alpha'))
+  const alpha = note.slice(at('## Project Alpha'))
+  for (const part of [general, alpha]) for (const h of ['### Meetings', '### To-dos', '### New in this brain', '### Log']) assert.ok(part.includes(h), h)
+  assert.match(general, /Renew the conference pass/)
+  assert.doesNotMatch(general, /Send the project plan/)
+  // Overdue first, inside the project.
+  assert.match(alpha, /### To-dos\n\n- \[ \] Send the project plan 📅 2026-12-04 ➕ 2026-12-01\n- \[ \] Review the cutover checklist/)
+  assert.equal(run(dir, 'validate.mjs').code, 0)
+})
+
+test('start-day marks overdue tasks in a project and shows an archived project that still has tasks', () => {
+  const dir = copyBrain(EXAMPLE)
+  write(dir, 'TASKS.md', read(dir, 'TASKS.md').replace('### Project Beta\n', '### Project Beta\n\n- [ ] Close the old tickets ➕ 2026-11-01\n'))
+  run(dir, 'start-day.mjs', ['2026-12-10'])
+  const note = read(dir, 'daily/daily-note-2026-12-10.md')
+  assert.match(note, /Send the project plan 📅 2026-12-04 ➕ 2026-12-01 \(overdue\)/)
+  assert.match(note, /## Project Beta\n[\s\S]*Close the old tickets/)
+})
+
+test('a brain without projects gets the same daily note as before', () => {
+  const dir = copyBrain('starter-brain')
+  run(dir, 'start-day.mjs', ['2026-12-02'])
+  const note = read(dir, 'daily/daily-note-2026-12-02.md')
+  assert.match(note, /## Focus\n\n- \n\n## Agenda\n\nPaste today's meetings here, one line each: time, meeting.\n\n## Meetings\n\n## To-dos\n\nNone.\n\n## New in this brain\n\nNone.\n\n## Log\n/)
+  assert.doesNotMatch(note, /## General/)
+})
+
+test('every skill in brain.json has a source, and the projects skill ships', () => {
+  for (const rel of ['starter-brain', EXAMPLE]) {
+    const brain = JSON.parse(read(rel === EXAMPLE ? copyBrain(EXAMPLE) : copyBrain(rel), 'brain.json'))
+    assert.ok(brain.skills.includes('projects'))
+    for (const s of brain.skills) assert.ok(exists(copyBrain(rel), 'skills/' + s + '/SKILL.md'), s)
+  }
+})

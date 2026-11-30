@@ -25,9 +25,10 @@ Keep every open to-do for this work in one file the agent and the user both read
 ## Procedure
 
 1. Open TASKS.md.
-2. To add: put one line under "## Open": `- [ ] <what to do> 📅 <due date> ➕ <today>`. Leave out the 📅 part when there is no due date. Check first that an open line with the same meaning is not already there.
+2. To add: put one line under "## Open": `- [ ] <what to do> 📅 <due date> ➕ <today>`. Leave out the 📅 part when there is no due date. Check first that an open line with the same meaning is not already there. In a brain with projects, put it under the project's heading (`### <Project name>`), or under `### General` when it's about no project; ask when it could be more than one project.
+   Only the user's own to-dos go here. When the user mentions something another person owes, offer to note it as a `Waiting on <name>: ...` line in the meeting or project note instead.
 3. To close: change `- [ ]` to `- [x]`, add ` ✅ <today>` at the end, and move the line under "## Done".
-4. To list: show the open lines, overdue first, then by due date, then the rest.
+4. To list: show the open lines, overdue first, then by due date, then the rest. With projects, group them by heading (General first), or show one project's when the user names it.
 5. After any change, run `node scripts/index.mjs` so the Open Tasks section of INDEX.md matches.
 
 ## Output contract
