@@ -191,6 +191,7 @@ Plain ES modules for Node 18 or later, no dependencies. Everything they do, an a
 | `node scripts/new-note.mjs <section> "<title>" --folder <subfolder> --summary "..." --tags a,b --body "..."` | Create a note (in a subfolder with `--folder`) and update the index. |
 | `node scripts/new-project.mjs <section> "<Project name>"` | Start a project. |
 | `node scripts/move-to-project.mjs <project> --from <section> [--into <subfolder>] [--tasks] [--apply]` | Move notes and to-dos into a project. Shows what it would do until `--apply`. |
+| `node scripts/transcript.mjs <file.vtt\|file.txt> [--json] [--out <file>]` | Clean a meeting transcript (Teams .vtt or .txt) into `HH:MM:SS Speaker: text` lines, words unchanged. `--json` adds duration, speakers and commitment candidates. |
 | `node scripts/start-day.mjs [YYYY-MM-DD]` | Create the day's daily note. |
 | `node scripts/index.mjs` | Rebuild INDEX.md from the notes. |
 | `node scripts/validate.mjs` | Check frontmatter, sections and links. Exits 1 on errors. |

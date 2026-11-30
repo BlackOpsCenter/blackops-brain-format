@@ -102,5 +102,6 @@ Optional helpers, plain Node 18+ with nothing to install. Everything works witho
 - `node scripts/new-project.mjs <section> "<Project name>"`: start a project.
 - `node scripts/move-to-project.mjs <project> --from <section> [--tasks] [--apply]`: move notes and to-dos into a project. Shows the move until `--apply`.
 - `node scripts/start-day.mjs [YYYY-MM-DD]`: create the day's daily note.
+- `node scripts/transcript.mjs <file.vtt|file.txt> [--json] [--out <file>]`: clean a meeting transcript (a Teams .vtt or a .txt) into one `HH:MM:SS Speaker: text` line per turn, without changing a word. `--json` adds the speakers and the sentences that may be commitments.
 - `node scripts/index.mjs`: rebuild INDEX.md from the notes.
 - `node scripts/validate.mjs`: check frontmatter, sections and links.
