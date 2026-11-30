@@ -21,7 +21,7 @@ To have today's daily note waiting every morning, schedule `node scripts/start-d
 - `INDEX.md`: the map of every note. The agent keeps it current.
 - `TASKS.md`: open tasks.
 - `sections/`: your notes, one folder per section. `daily/`: daily notes and weekly rollups.
-- `scripts/`: optional Node helpers (search, new note, start the day, rebuild the index, check the notes). Node 18 or later, nothing to install.
+- `scripts/`: optional Node helpers (search, new note, start a project, move notes into a project, start the day, rebuild the index, check the notes). Node 18 or later, nothing to install.
 - `brain.json`: the brain's name, purpose and sections. To add a section, add it here and create its folder under `sections/`.
 
 ## Not included

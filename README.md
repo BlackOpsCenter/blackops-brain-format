@@ -28,6 +28,32 @@ It runs on files alone. No server, no account, no connection. Open it in GitHub 
 
 The scripts need Node 18 or later and nothing else: `node scripts/validate.mjs` checks the notes, `node scripts/start-day.mjs` makes today's daily note.
 
+## Projects
+
+One brain can hold several projects. Each project is a section: its own folder under `sections/`, listed in `brain.json` under `projects`. Sections that aren't projects (people, reference, inbox) stay shared across them all.
+
+```
+node scripts/new-project.mjs project-alpha "Project Alpha"
+```
+
+That makes `sections/project-alpha/` with an overview note and `meetings/`, `meetings/transcripts/`, `decisions/` and `reference/` folders, and adds a `### Project Alpha` heading to TASKS.md next to `### General`, where anything with no project goes. INDEX.md then lists each project with its notes and open tasks. When a project ends, set its `status` to `archived` in `brain.json`: its notes stay, and INDEX.md shrinks it to one line. See [Projects in SPEC.md](SPEC.md#projects) and [the example](examples/multi-project-brain).
+
+## Upgrade a brain you already have
+
+If your brain predates projects, it keeps working as it is. To move one area of work into a project:
+
+1. Commit the folder (or copy it), so the move is one step to undo.
+2. Copy `scripts/` and `skills/` from this repo's `starter-brain/` over your brain's, and run `node scripts/validate.mjs`.
+3. Start the project: `node scripts/new-project.mjs project-alpha "Project Alpha"`. Your open to-dos go under `### General`.
+4. Move the notes in, one section at a time. Look first, then add `--apply`:
+   ```
+   node scripts/move-to-project.mjs project-alpha --from meetings
+   node scripts/move-to-project.mjs project-alpha --from meetings --apply
+   ```
+   Do the same for `decisions` or any other section that belongs to the project. Leave shared sections like `people` where they are.
+5. Move the to-dos: `node scripts/move-to-project.mjs project-alpha --tasks --apply`. With more than one project, add `--match <words>` to pick which to-dos go.
+6. Run `node scripts/validate.mjs`. An emptied section can stay, or come out of `brain.json` with its folder.
+
 ## Eject a brain from BlackOps Center
 
 [BlackOps Center](https://blackopscenter.com) builds a brain in this format for you, shaped for your agent. Free on every plan.
