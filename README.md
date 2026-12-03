@@ -36,7 +36,7 @@ One brain can hold several projects. Each project is a section: its own folder u
 node scripts/new-project.mjs project-alpha "Project Alpha"
 ```
 
-That makes `sections/project-alpha/` with an overview note and `meetings/`, `meetings/transcripts/`, `decisions/` and `reference/` folders, and adds a `### Project Alpha` heading to TASKS.md next to `### General`, where anything with no project goes. INDEX.md then lists each project with its notes and open tasks. When a project ends, set its `status` to `archived` in `brain.json`: its notes stay, and INDEX.md shrinks it to one line. See [Projects in SPEC.md](SPEC.md#projects) and [the example](examples/multi-project-brain).
+That makes `sections/project-alpha/` with an overview note and `meetings/`, `meetings/transcripts/`, `decisions/` and `reference/` folders, and adds a `### Project Alpha` heading to TASKS.md next to `### General`, where anything with no project goes. INDEX.md then lists each project with its notes and open tasks. When a project ends, set its `status` to `archived` in `brain.json`: its notes stay, and INDEX.md shrinks it to one line. The overview note can also say where the work lives (`repo`, `branch`, `pr` and `key_notes` in its frontmatter), which agents keep current and editor tools such as [BlackOps Dossier](https://github.com/BlackOpsCenter/blackops-dossier) show per project. See [Projects in SPEC.md](SPEC.md#projects) and [the example](examples/multi-project-brain).
 
 ## Meeting transcripts
 

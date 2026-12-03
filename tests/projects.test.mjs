@@ -179,3 +179,26 @@ test('every skill in brain.json has a source, and the projects skill ships', () 
     for (const s of brain.skills) assert.ok(exists(copyBrain(rel), 'skills/' + s + '/SKILL.md'), s)
   }
 })
+
+test('new-project writes --repo, --branch and --pr into the overview note', () => {
+  const dir = copyBrain('starter-brain')
+  const r = run(dir, 'new-project.mjs', ['project-gamma', 'Project Gamma', '--repo', 'https://github.com/acme/gamma', '--branch', 'feature/start', '--pr', 'https://github.com/acme/gamma/pull/7'])
+  assert.equal(r.code, 0, r.out)
+  const note = read(dir, 'sections/project-gamma/project-gamma-overview.md')
+  assert.match(note, /\nrepo: "https:\/\/github.com\/acme\/gamma"\n/)
+  assert.match(note, /\nbranch: feature\/start\n/)
+  assert.match(note, /\npr: "https:\/\/github.com\/acme\/gamma\/pull\/7"\n/)
+  assert.equal(run(dir, 'validate.mjs').code, 0)
+  // Without the flags the fields are left out.
+  run(dir, 'new-project.mjs', ['project-delta', 'Project Delta'])
+  assert.doesNotMatch(read(dir, 'sections/project-delta/project-delta-overview.md'), /^(repo|branch|pr):/m)
+})
+
+test('validate warns when a key_notes link points to no note', () => {
+  const dir = copyBrain(EXAMPLE)
+  const file = 'sections/project-alpha/project-alpha-overview.md'
+  write(dir, file, read(dir, file).replace('  - "[[Hosting choice]]"', '  - "[[Hosting choice]]"\n  - "[[No such note]]"'))
+  const r = run(dir, 'validate.mjs')
+  assert.match(r.out, /link \[\[No such note\]\] points to no note/)
+  assert.doesNotMatch(r.out, /\[\[Hosting choice\]\] points to no note/)
+})

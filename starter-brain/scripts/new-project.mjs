@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Start a project: a section marked as a project in brain.json, with its folder, an overview note,
 // the recommended subfolders and a heading in TASKS.md. Then rebuild INDEX.md.
-// Usage: node scripts/new-project.mjs <section> "<Project name>" [--status active|archived]
+// Usage: node scripts/new-project.mjs <section> "<Project name>" [--status active|archived] [--repo <url>] [--branch <name>] [--pr <url>]
+// --repo, --branch and --pr go in the overview note's frontmatter: where the project's work lives.
 // On a section that already exists it only adds what's missing: the project entry, its folder and
 // its TASKS.md heading. It never moves, renames or rewrites a note.
 import fs from 'node:fs'
@@ -22,7 +23,7 @@ const [section, ...nameParts] = positional
 const name = nameParts.join(' ').trim()
 const status = flags.status || 'active'
 if (!section || !name) {
-  console.log('Usage: node scripts/new-project.mjs <section> "<Project name>" [--status active|archived]')
+  console.log('Usage: node scripts/new-project.mjs <section> "<Project name>" [--status active|archived] [--repo <url>] [--branch <name>] [--pr <url>]')
   process.exit(1)
 }
 if (!/^[a-z0-9][a-z0-9-]*$/.test(section) || RESERVED.includes(section)) {
@@ -94,7 +95,9 @@ if (!existingSection) {
   if (!fs.existsSync(file)) {
     const date = today()
     const body = ['## Goal', '', 'None yet.', '', '## People', '', 'None yet.', '', '## Status', '', 'Started ' + date + '.', ''].join('\n')
-    fs.writeFileSync(file, formatNote({ title, section, tags: ['project', 'overview'], created: date, updated: date, summary: 'What ' + name + ' is, who is on it and where it stands.' }, body))
+    const data = { title, section, tags: ['project', 'overview'], created: date, updated: date, summary: 'What ' + name + ' is, who is on it and where it stands.' }
+    for (const key of ['repo', 'branch', 'pr']) if (flags[key]) data[key] = flags[key]
+    fs.writeFileSync(file, formatNote(data, body))
     done.push('wrote the overview note')
   }
   const outputs = path.join(ROOT, OUTPUTS_DIR, section)
