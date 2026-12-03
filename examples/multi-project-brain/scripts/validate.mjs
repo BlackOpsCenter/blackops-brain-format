@@ -62,6 +62,9 @@ for (const n of notes) {
   if (n.data.tags !== undefined && !Array.isArray(n.data.tags)) errors.push(n.path + ': tags must be a list like [a, b]')
   if (!n.data.summary) warnings.push(n.path + ': no summary (the index shows it)')
   const links = n.body.match(/\[\[([^\]|#]+)(?:[#|][^\]]*)?\]\]/g) || []
+  // key_notes (where work lives, on a project's overview note) are links too.
+  const keyNotes = n.data.key_notes === undefined ? [] : Array.isArray(n.data.key_notes) ? n.data.key_notes : [n.data.key_notes]
+  for (const k of keyNotes) links.push(...(String(k).match(/\[\[([^\]|#]+)(?:[#|][^\]]*)?\]\]/g) || []))
   for (const link of links) {
     const target = link.replace(/^\[\[/, '').replace(/\]\]$/, '').split(/[#|]/)[0].trim().toLowerCase()
     if (target && !names.has(target)) warnings.push(n.path + ': link ' + link + ' points to no note')

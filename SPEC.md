@@ -147,6 +147,36 @@ outputs/project-alpha/status-report.docx       deliverables
 - **Titles.** Links are by title, so two notes in different projects shouldn't share one; `validate.mjs` warns when they do. Meeting titles start with the project's name when a brain has more than one project (`Project Alpha kickoff 2026-12-01`).
 - **INDEX.md** adds a Projects table (name, status, notes, open tasks), lists shared sections first and then each project grouped by subfolder, counts transcripts in one line instead of a row each, and gives an archived project one line.
 
+### Where work lives
+
+A project's overview note (the note tagged `overview` at the top of its folder, `sections/<project>/<project>-overview.md` when `new-project.mjs` made it) can say where the work is. All four fields are optional, and each takes one value or a list:
+
+```yaml
+---
+title: Project Alpha overview
+section: project-alpha
+tags: [project, overview]
+created: 2026-11-20
+updated: 2026-12-03
+summary: Moving the reporting service to the new platform by the end of January.
+repo: https://github.com/acme/reporting-service
+branch: feature/cutover
+pr: https://github.com/acme/reporting-service/pull/42
+key_notes:
+  - "[[Hosting choice]]"
+  - "[[Project Alpha kickoff 2026-12-01]]"
+---
+```
+
+| Field | Rule |
+| --- | --- |
+| `repo` | The code repository: a URL, or `owner/name`. A list when the project spans several. |
+| `branch` | The branch the work is on now. |
+| `pr` | The open pull request: a URL. A list when there are several. |
+| `key_notes` | The notes to start from, as quoted `[[links]]`. `validate.mjs` warns when one points to no note. |
+
+Agents keep them current: the projects skill updates `branch` and `pr` when work moves to a new branch or a pull request opens or merges. A tool that shows a project (an editor panel, a dashboard) reads them from the overview note and shows "not set" for a missing one. Nothing else in the format depends on them.
+
 ### Tasks by project
 
 In a brain with projects, `## Open` in TASKS.md has a `### General` heading for to-dos that belong to no project, then a `### <Project name>` heading per project:
@@ -193,7 +223,7 @@ Plain ES modules for Node 18 or later, no dependencies. Everything they do, an a
 | --- | --- |
 | `node scripts/search.mjs <words> [--project <project>]` | Find notes, in one project with `--project`. |
 | `node scripts/new-note.mjs <section> "<title>" --folder <subfolder> --summary "..." --tags a,b --body "..."` | Create a note (in a subfolder with `--folder`) and update the index. |
-| `node scripts/new-project.mjs <section> "<Project name>"` | Start a project. |
+| `node scripts/new-project.mjs <section> "<Project name>" [--repo <url>] [--branch <name>] [--pr <url>]` | Start a project, optionally with where its work lives. |
 | `node scripts/move-to-project.mjs <project> --from <section> [--into <subfolder>] [--tasks] [--apply]` | Move notes and to-dos into a project. Shows what it would do until `--apply`. |
 | `node scripts/transcript.mjs <file.vtt\|file.txt> [--json] [--out <file>]` | Clean a meeting transcript (Teams .vtt or .txt) into `HH:MM:SS Speaker: text` lines, words unchanged. `--json` adds duration, speakers and commitment candidates. |
 | `node scripts/start-day.mjs [YYYY-MM-DD]` | Create the day's daily note. |
@@ -215,4 +245,4 @@ From `AGENTS.md`, in short:
 
 ## Versioning
 
-A change that breaks existing brains raises `schema_version`. Adding an optional field or a new skill does not. Projects, `owner`, subfolders, `outputs/` and the higher section limit are all optional additions, so a brain that uses them is still `schema_version: 1`.
+A change that breaks existing brains raises `schema_version`. Adding an optional field or a new skill does not. Projects, `owner`, subfolders, `outputs/`, the where-work-lives fields and the higher section limit are all optional additions, so a brain that uses them is still `schema_version: 1`.

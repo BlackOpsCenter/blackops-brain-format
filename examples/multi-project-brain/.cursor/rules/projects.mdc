@@ -16,6 +16,7 @@ Keep several areas of work in one brain without mixing them up: each project has
 - The user asks what projects there are, or how one is going.
 - The user says archive, close or finish a project, or bring one back.
 - The user says move these notes, this section or these to-dos into a project.
+- The user says where a project's work is (a repo, a branch, a pull request), or work moves to a new branch or a pull request opens or merges.
 - Do NOT use to file one note in a project (use file-a-note) or to add one to-do (use tasks).
 
 ## Inputs
@@ -28,7 +29,7 @@ Keep several areas of work in one brain without mixing them up: each project has
 ### Start a project
 
 1. Read brain.json. Check the name isn't a project already and isn't General.
-2. Run `node scripts/new-project.mjs <section> "<Project name>"`. It adds the section and the project to brain.json, makes `sections/<section>/` with an overview note and the `meetings/`, `meetings/transcripts/`, `decisions/` and `reference/` folders, makes `outputs/<section>/`, adds the `### <Project name>` heading to TASKS.md next to `### General`, and rebuilds INDEX.md.
+2. Run `node scripts/new-project.mjs <section> "<Project name>"`, adding `--repo`, `--branch` or `--pr` when the user named one. It adds the section and the project to brain.json, makes `sections/<section>/` with an overview note and the `meetings/`, `meetings/transcripts/`, `decisions/` and `reference/` folders, makes `outputs/<section>/`, adds the `### <Project name>` heading to TASKS.md next to `### General`, and rebuilds INDEX.md.
 3. Ask the user for a line or two on what the project is for and put it in the overview note. Set its `updated` and summary.
 4. Tell the user in one line that it's set up and where its notes go.
 
@@ -43,6 +44,13 @@ Keep several areas of work in one brain without mixing them up: each project has
 2. Set its `status` to `archived` (or back to `active`) in brain.json. Its notes and to-dos stay where they are. Never delete a project's notes.
 3. Mention any open to-dos under its heading, and ask whether to close them, move them to General, or leave them.
 4. Run `node scripts/index.mjs`. An archived project shows as one line in INDEX.md and leaves the daily note unless it still has open to-dos.
+
+### Keep where work lives current
+
+1. A project's overview note can carry `repo`, `branch`, `pr` and `key_notes` in its frontmatter (see Where work lives in SPEC.md). Each takes one value or a list; `key_notes` are quoted `[[links]]`.
+2. When the user names a repo, branch or pull request for a project, or you open a pull request or switch branches for it, set the field on the overview note and its `updated` date. Change nothing else in the note.
+3. When a pull request merges or closes, take it out of `pr`, and clear `branch` if that work is done.
+4. Add a note to `key_notes` only when the user calls it one to start from.
 
 ### Move notes or to-dos into a project
 
