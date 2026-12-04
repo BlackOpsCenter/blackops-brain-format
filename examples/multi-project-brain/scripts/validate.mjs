@@ -2,7 +2,7 @@
 // Check every note's frontmatter, its section and its [[links]]. Usage: node scripts/validate.mjs
 import fs from 'node:fs'
 import path from 'node:path'
-import { ROOT, SECTIONS_DIR, DAILY_DIR, MAX_SECTIONS, GENERAL, readBrain, listNotes, noteTitle, buildIndex, taskHeadings, findProject, linkTargets, resolveLink, findLinks, parseLink } from './lib.mjs'
+import { ROOT, SECTIONS_DIR, DAILY_DIR, MAX_SECTIONS, GENERAL, readBrain, listNotes, noteTitle, buildIndex, taskHeadings, findProject, linkTargets, resolveLink, findLinks, parseLink, dailyTaskCopies } from './lib.mjs'
 
 const brain = readBrain()
 const notes = listNotes()
@@ -100,6 +100,23 @@ if (brain.projects.length) {
     if (folders.size > 1 && list.some((n) => findProject(brain, n.folder))) {
       warnings.push('title "' + noteTitle(list[0]) + '" is used in more than one place (' + list.map((n) => n.path).join(', ') + '): links to it are ambiguous')
     }
+  }
+}
+
+// Daily notes that copy TASKS.md lines as checkboxes: task tools count those tasks twice.
+{
+  const copies = dailyTaskCopies(notes)
+  const fixable = copies.filter((c) => c.kind !== 'ticked-open')
+  if (fixable.length) {
+    const inNotes = new Set(fixable.map((c) => c.path)).size
+    warnings.push(
+      fixable.length + (fixable.length === 1 ? ' to-do' : ' to-dos') + ' in ' + inNotes + (inNotes === 1 ? ' daily note' : ' daily notes') +
+        (fixable.length === 1 ? ' copies a TASKS.md task as a checkbox, so task tools count it twice' : ' copy TASKS.md tasks as checkboxes, so task tools count them twice') +
+        ': run node scripts/fix-daily-todos.mjs'
+    )
+  }
+  for (const c of copies.filter((x) => x.kind === 'ticked-open')) {
+    warnings.push(c.path + ': "' + c.line.trim() + '" is ticked here but still open in TASKS.md: tick it there if it is done')
   }
 }
 

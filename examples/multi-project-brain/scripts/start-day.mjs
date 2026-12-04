@@ -6,7 +6,7 @@
 // then one block per active project (and per archived project that still has open tasks).
 import fs from 'node:fs'
 import path from 'node:path'
-import { ROOT, DAILY_DIR, GENERAL, today, formatNote, listNotes, linkTargets, linkTo, readBrain, listTasks, groupTasks, byDue, projectFor, projectName, isArchived, writeIndex } from './lib.mjs'
+import { ROOT, DAILY_DIR, GENERAL, today, formatNote, listNotes, linkTargets, linkTo, readBrain, listTasks, taskBullet, groupTasks, byDue, projectFor, projectName, isArchived, writeIndex } from './lib.mjs'
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 const arg = process.argv[2]
@@ -47,7 +47,9 @@ const changed = notes
   .sort((a, b) => String(b.data.updated).localeCompare(String(a.data.updated)) || a.path.localeCompare(b.path))
 
 // Overdue first: earliest due date first puts every overdue task ahead of the rest.
-const taskLine = (t) => (t.due && t.due < date ? t.line + ' (overdue)' : t.line)
+// Plain bullets, not checkboxes: TASKS.md is the one list to tick, so task tools don't count a task twice.
+const taskLine = (t) => taskBullet(t.line) + (t.due && t.due < date ? ' (overdue)' : '')
+const TICK = 'Tick them off in [TASKS.md](../TASKS.md).'
 const changedLines = (list) => [
   ...(list.length ? list.slice(0, 20).map((n) => '- ' + linkTo(n, targets)) : ['None.']),
   ...(list.length > 20 ? ['- and ' + (list.length - 20) + ' more in INDEX.md'] : []),
@@ -60,7 +62,7 @@ let body
 if (!brain.projects.length) {
   // A brain without projects: the same note as always.
   const sorted = tasks.map((t, i) => ({ ...t, i })).sort((a, b) => byDue(a, b) || a.i - b.i).map(taskLine)
-  body = [...top, '## Meetings', '', '## To-dos', '', ...(sorted.length ? sorted : ['None.']), '', '## New in this brain', '', ...changedLines(changed), '', '## Log', '']
+  body = [...top, '## Meetings', '', '## To-dos', '', ...(sorted.length ? [...sorted, '', TICK] : ['None.']), '', '## New in this brain', '', ...changedLines(changed), '', '## Log', '']
 } else {
   const groups = groupTasks(brain, tasks)
   const general = groups.find((g) => g.name === GENERAL)
@@ -74,7 +76,7 @@ if (!brain.projects.length) {
     '',
     '### To-dos',
     '',
-    ...(list.length ? list.map(taskLine) : ['None.']),
+    ...(list.length ? [...list.map(taskLine), '', TICK] : ['None.']),
     '',
     '### New in this brain',
     '',

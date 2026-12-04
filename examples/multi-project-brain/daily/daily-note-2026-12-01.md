@@ -20,7 +20,9 @@ summary: Project Alpha kickoff day.
 
 ### To-dos
 
-- [ ] Renew the conference pass 📅 2026-12-15 ➕ 2026-11-20
+- Renew the conference pass 📅 2026-12-15
+
+Tick them off in [TASKS.md](../TASKS.md).
 
 ### New in this brain
 
@@ -36,8 +38,10 @@ summary: Project Alpha kickoff day.
 
 ### To-dos
 
-- [ ] Send the project plan 📅 2026-12-04 ➕ 2026-12-01
-- [ ] Review the cutover checklist ➕ 2026-12-01
+- Send the project plan 📅 2026-12-04
+- Review the cutover checklist
+
+Tick them off in [TASKS.md](../TASKS.md).
 
 ### New in this brain
 

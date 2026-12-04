@@ -25,7 +25,7 @@ One page per day that shows what needs attention and catches what happened, so n
 
 ### Start the day
 
-1. Run `node scripts/start-day.mjs`. It creates daily/daily-note-<date>.md with the open tasks (overdue first) and the notes changed since the last daily note, and never overwrites one that is there. In a brain with projects, Focus and Agenda come first, then a part for General and one for each active project, each with its own Meetings, To-dos, New in this brain and Log. Then open the note.
+1. Run `node scripts/start-day.mjs`. It creates daily/daily-note-<date>.md with the open tasks (overdue first, as plain bullets: they're ticked off in TASKS.md, not here) and the notes changed since the last daily note, and never overwrites one that is there. In a brain with projects, Focus and Agenda come first, then a part for General and one for each active project, each with its own Meetings, To-dos, New in this brain and Log. Then open the note.
 2. Under **Focus**, write two or three lines on what matters today, from the to-dos, the new notes and anything the user said. With projects, name the project each line is about.
 3. If the user pasted their meetings for the day, put them under **Agenda**, one line each: time, meeting. Offer to start a meeting note for any of them with the log-a-meeting skill, which files it under the right project.
 4. Set the note's summary to one line on the day.
@@ -39,7 +39,7 @@ One page per day that shows what needs attention and catches what happened, so n
    - **Keep only what's new.** For each item, read today's note and run `node scripts/search.mjs` with its main words. Drop what the brain already has.
    - **Add the rest to the Log**, one line each, in the project's part when it belongs to a project. End each line with `(session)` or `(meeting)`, so running end of day again skips it.
 2. Read the Log.
-3. File each item worth keeping with the file-a-note skill, and each to-do with the tasks skill. With projects, an item in a project's Log belongs to that project, and one in General's Log to no project unless it says otherwise. Leave a [[link]] in the log line to where it went.
+3. File each item worth keeping with the file-a-note skill, and each to-do with the tasks skill. A to-do from the log goes into TASKS.md, not as a `- [ ]` line here, and a task the user says they finished is closed there with the tasks skill. With projects, an item in a project's Log belongs to that project, and one in General's Log to no project unless it says otherwise. Leave a [[link]] in the log line to where it went.
 4. Set the note's summary to one line on the day, set `updated`, then run `node scripts/index.mjs`.
 5. Tell the user, in a few lines: what they worked on today, across sessions and meetings; then how many items you added and where they went, with links. Ask only about an item you couldn't place.
 

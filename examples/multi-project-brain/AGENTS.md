@@ -70,7 +70,7 @@ The same skills are also in `.claude/skills/` and `.cursor/rules/` and `skills/`
 
 ## Start the day
 
-`node scripts/start-day.mjs` creates today's daily note in `daily/`, with the open tasks (overdue first) and the notes changed since the last daily note. In a brain with projects, the note has Focus and Agenda at the top, then a part for General and one for each active project, each with its meetings, to-dos, new notes and log. It never touches a daily note that's already there, so it's safe to run on a schedule, from any folder.
+`node scripts/start-day.mjs` creates today's daily note in `daily/`, with the open tasks (overdue first, as plain bullets: tick tasks off in TASKS.md only) and the notes changed since the last daily note. In a brain with projects, the note has Focus and Agenda at the top, then a part for General and one for each active project, each with its meetings, to-dos, new notes and log. It never touches a daily note that's already there, so it's safe to run on a schedule, from any folder.
 
 To have it run by itself every weekday at 7:30, add one of these, with this folder's full path in place of `<brain folder>`. Set one up only when the user asks: it changes their machine, and many work laptops don't allow scheduled jobs.
 
@@ -107,4 +107,5 @@ Optional helpers, plain Node 18+ with nothing to install. Everything works witho
 - `node scripts/transcript.mjs <file.vtt|file.txt> [--json] [--out <file>]`: clean a meeting transcript (a Teams .vtt or a .txt) into one `HH:MM:SS Speaker: text` line per turn, without changing a word. `--json` adds the speakers and the sentences that may be commitments.
 - `node scripts/index.mjs`: rebuild INDEX.md from the notes.
 - `node scripts/validate.mjs`: check frontmatter, sections and links.
+- `node scripts/fix-daily-todos.mjs [--apply]`: turn to-dos that older daily notes copied from TASKS.md as checkboxes into plain bullets. Shows the changes until `--apply`.
 - `node scripts/fix-links.mjs [--apply]`: rewrite `[[links]]` that name a title so they name the file. Shows the changes until `--apply`.

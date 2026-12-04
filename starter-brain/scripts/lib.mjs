@@ -273,6 +273,70 @@ export function dueDate(line) {
   return m ? m[1] : ''
 }
 
+// A task as a plain bullet, for a daily note or INDEX.md: no checkbox and no created date, so Obsidian
+// Tasks and other task tools don't count it a second time. TASKS.md stays the one list to tick.
+export function taskBullet(line) {
+  return '- ' + line.replace(/^\s*- \[[ xX]\] /, '').replace(/\s*➕\s*\d{4}-\d{2}-\d{2}/gu, '').trim()
+}
+
+// What identifies a task across copies: its words before the first Tasks emoji, without "(overdue)",
+// in lower case. "- [ ] Book the room 📅 2026-11-20 (overdue)" and "- [x] Book the room ➕ 2026-11-01" match.
+const TASK_EMOJI = /[\u{1F4C5}➕✅⏳\u{1F6EB}\u{1F501}⏫\u{1F53C}\u{1F53D}\u{1F53A}❌]/u
+export function taskKey(line) {
+  return line
+    .replace(/^\s*[-*] (\[[ xX]\] )?/, '')
+    .split(TASK_EMOJI)[0]
+    .replace(/\(overdue\)/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase()
+}
+
+// Every task line in TASKS.md, open and done, by key. An open task wins over a done one with the same words.
+export function taskKeys() {
+  const file = path.join(ROOT, 'TASKS.md')
+  const keys = new Map()
+  if (!fs.existsSync(file)) return keys
+  for (const line of fs.readFileSync(file, 'utf8').split(/\r?\n/)) {
+    const m = /^\s*- \[([ xX])\] /.exec(line)
+    if (!m) continue
+    const key = taskKey(line)
+    if (!key) continue
+    const open = m[1] === ' '
+    if (!keys.has(key) || open) keys.set(key, { open, line })
+  }
+  return keys
+}
+
+// Checkbox lines in daily notes that copy a TASKS.md task. kind is 'open' (an unticked copy),
+// 'done' (ticked, and done in TASKS.md too) or 'ticked-open' (ticked here, still open in TASKS.md).
+// Checkboxes the user wrote that match no task are theirs and are left out. Fenced code is skipped.
+export function dailyTaskCopies(notes = listNotes(), keys = taskKeys()) {
+  const out = []
+  for (const n of notes.filter((x) => x.folder === DAILY_DIR)) {
+    const lines = fs.readFileSync(path.join(ROOT, n.path), 'utf8').split('\n')
+    let fence = null
+    lines.forEach((line, i) => {
+      const f = /^\s*(```|~~~)/.exec(line)
+      if (f) {
+        if (!fence) fence = f[1]
+        else if (f[1] === fence) fence = null
+        return
+      }
+      if (fence) return
+      const m = /^(\s*)- \[([ xX])\] /.exec(line)
+      if (!m) return
+      const key = taskKey(line)
+      // start-day adds "(Heading)" after a task from a heading that is no project.
+      const twin = keys.get(key) || keys.get(key.replace(/\s*\([^)]*\)$/, ''))
+      if (!twin) return
+      const ticked = m[2] !== ' '
+      out.push({ path: n.path, index: i, line, kind: !ticked ? 'open' : twin.open ? 'ticked-open' : 'done' })
+    })
+  }
+  return out
+}
+
 // The ### headings in TASKS.md, in order, with the project each one names.
 // A heading names a project by its display name or section; "General" (or no heading) is no project.
 export function taskHeadings() {
@@ -371,12 +435,12 @@ export function buildIndex() {
 
   out.push('## Open Tasks', '')
   if (!brain.projects.length) {
-    out.push(...(tasks.length ? tasks.map((t) => t.line) : ['None.']), '')
+    out.push(...(tasks.length ? tasks.map((t) => taskBullet(t.line)) : ['None.']), '')
   } else {
     if (!tasks.length) out.push('None.', '')
     for (const g of groupTasks(brain, tasks)) {
       if (!g.tasks.length) continue
-      out.push('### ' + g.name, '', ...g.tasks.map((t) => t.line), '')
+      out.push('### ' + g.name, '', ...g.tasks.map((t) => taskBullet(t.line)), '')
     }
   }
 

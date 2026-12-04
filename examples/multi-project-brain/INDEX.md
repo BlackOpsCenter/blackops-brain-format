@@ -18,12 +18,12 @@ Read this file first. Open the notes below that match the question and answer fr
 
 ### General
 
-- [ ] Renew the conference pass 📅 2026-12-15 ➕ 2026-11-20
+- Renew the conference pass 📅 2026-12-15
 
 ### Project Alpha
 
-- [ ] Send the project plan 📅 2026-12-04 ➕ 2026-12-01
-- [ ] Review the cutover checklist ➕ 2026-12-01
+- Send the project plan 📅 2026-12-04
+- Review the cutover checklist
 
 ## Manifest
 
