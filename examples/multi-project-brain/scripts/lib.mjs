@@ -166,6 +166,100 @@ export function noteTitle(note) {
   return (note.data && note.data.title) || path.basename(note.path, '.md')
 }
 
+// [[Links]]. Obsidian, Foam and BlackOps find a note by its file name, so a link names the file
+// and shows the title: [[vendor-pricing|Vendor pricing]]. A link that names only a title,
+// [[Vendor pricing]], works for an agent but opens a new blank note in Obsidian.
+export function fileName(note) {
+  return path.basename(note.path, '.md')
+}
+
+// The note's path from the brain folder without .md: the link target when two notes share a file name.
+export function notePathKey(note) {
+  return note.path.replace(/\.md$/, '')
+}
+
+// '[[target#Heading|shown]]' split into its parts. heading keeps its '#'; alias is null when there is none.
+export function parseLink(link) {
+  const inner = link.replace(/^!?\[\[/, '').replace(/\]\]$/, '')
+  const pipe = inner.indexOf('|')
+  const left = pipe < 0 ? inner : inner.slice(0, pipe)
+  const hash = left.indexOf('#')
+  return {
+    target: (hash < 0 ? left : left.slice(0, hash)).trim(),
+    heading: hash < 0 ? '' : left.slice(hash),
+    alias: pipe < 0 ? null : inner.slice(pipe + 1),
+  }
+}
+
+// Every [[link]] in a piece of Markdown, outside code. Embeds (![[...]]) are files, not links, and are left out.
+export function findLinks(text) {
+  const out = []
+  mapLinks(text, (link) => {
+    out.push(link)
+    return link
+  })
+  return out
+}
+
+// Replace each [[link]] outside fenced and inline code with fn(link). Embeds pass through untouched.
+export function mapLinks(text, fn) {
+  let fence = null
+  return String(text)
+    .split('\n')
+    .map((line) => {
+      const f = /^\s*(`{3,}|~{3,})/.exec(line)
+      if (f) {
+        if (!fence) fence = f[1][0]
+        else if (f[1][0] === fence) fence = null
+        return line
+      }
+      if (fence) return line
+      return line
+        .split(/(`[^`]*`)/)
+        .map((part, i) => (i % 2 ? part : part.replace(/(!?)\[\[[^\]\n]+?\]\]/g, (m, bang) => (bang ? m : fn(m)))))
+        .join('')
+    })
+    .join('\n')
+}
+
+// Lookups for resolving links: by file name, by path, by title (all lowercase).
+export function linkTargets(notes) {
+  const add = (map, key, n) => {
+    if (!map.has(key)) map.set(key, [])
+    map.get(key).push(n)
+  }
+  const byFile = new Map()
+  const byPath = new Map()
+  const byTitle = new Map()
+  for (const n of notes) {
+    add(byFile, fileName(n).toLowerCase(), n)
+    byPath.set(notePathKey(n).toLowerCase(), n)
+    add(byTitle, noteTitle(n).toLowerCase(), n)
+  }
+  return { byFile, byPath, byTitle }
+}
+
+// What a link target points to: { how, notes }. how is 'path' or 'file' (works everywhere) or
+// 'title' (works only for agents: Obsidian opens a blank note); null when it points to no note.
+export function resolveLink(target, targets) {
+  const key = String(target).trim().toLowerCase().replace(/\.md$/, '')
+  if (!key) return null
+  if (targets.byPath.has(key)) return { how: 'path', notes: [targets.byPath.get(key)] }
+  const leaf = key.split('/').pop()
+  if (targets.byFile.has(leaf)) return { how: 'file', notes: targets.byFile.get(leaf) }
+  if (targets.byTitle.has(key)) return { how: 'title', notes: targets.byTitle.get(key) }
+  return null
+}
+
+// The link to write to a note: [[file-name|Title]], or [[path/to/file-name|Title]] when another
+// note has the same file name. shown replaces the title as the text the link shows.
+export function linkTo(note, targets, shown, heading = '') {
+  const file = fileName(note)
+  const target = (targets.byFile.get(file.toLowerCase()) || []).length > 1 ? notePathKey(note) : file
+  const label = shown === undefined || shown === null ? noteTitle(note) : shown
+  return '[[' + target + heading + (label && label !== target ? '|' + label : '') + ']]'
+}
+
 function cell(text) {
   return String(text || '').replace(/\|/g, '\\|').replace(/\s+/g, ' ').trim()
 }

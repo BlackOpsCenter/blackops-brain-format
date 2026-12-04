@@ -24,7 +24,7 @@ summary: Project Alpha kickoff day.
 
 ### New in this brain
 
-- [[Jane Doe]]
+- [[jane-doe|Jane Doe]]
 
 ### Log
 
@@ -32,7 +32,7 @@ summary: Project Alpha kickoff day.
 
 ### Meetings
 
-- 10:00 [[Project Alpha kickoff 2026-12-01]]: shared cluster, January cutover.
+- 10:00 [[project-alpha-kickoff-2026-12-01|Project Alpha kickoff 2026-12-01]]: shared cluster, January cutover.
 
 ### To-dos
 
@@ -41,9 +41,9 @@ summary: Project Alpha kickoff day.
 
 ### New in this brain
 
-- [[Hosting choice]]
-- [[Project Alpha kickoff 2026-12-01]]
-- [[Project Alpha kickoff 2026-12-01 transcript]]
-- [[Project Alpha overview]]
+- [[hosting-choice|Hosting choice]]
+- [[project-alpha-kickoff-2026-12-01|Project Alpha kickoff 2026-12-01]]
+- [[project-alpha-kickoff-2026-12-01-transcript|Project Alpha kickoff 2026-12-01 transcript]]
+- [[project-alpha-overview|Project Alpha overview]]
 
 ### Log

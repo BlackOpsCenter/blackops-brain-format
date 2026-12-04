@@ -11,4 +11,4 @@ summary: Engineering lead on Project Alpha; worked on Project Beta before it wra
 Engineering lead.
 
 **Works on**
-[[Project Alpha overview]], and before that [[Project Beta overview]].
+[[project-alpha-overview|Project Alpha overview]], and before that [[project-beta-overview|Project Beta overview]].

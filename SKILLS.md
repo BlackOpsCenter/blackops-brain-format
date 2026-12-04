@@ -49,7 +49,7 @@ You paste meeting notes and say "log this meeting". The agent:
    ```
 
 2. Adds your item, `- [ ] Send the seat count to Sam 📅 2026-11-27 ➕ 2026-11-26`, to TASKS.md. Sam's stays in the meeting note: TASKS.md only holds your own to-dos.
-3. Adds `- 10:00 [[Vendor sync 2026-11-26]]: Agreed per-seat pricing` under Meetings in `daily/daily-note-2026-11-26.md`.
+3. Adds `- 10:00 [[vendor-sync-2026-11-26|Vendor sync 2026-11-26]]: Agreed per-seat pricing` under Meetings in `daily/daily-note-2026-11-26.md`.
 4. Runs `node scripts/index.mjs` so the next question finds it.
 
 ## Where each agent finds them

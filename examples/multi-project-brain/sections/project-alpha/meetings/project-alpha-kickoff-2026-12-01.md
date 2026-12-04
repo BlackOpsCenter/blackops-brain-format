@@ -11,7 +11,7 @@ summary: Agreed the shared cluster and a January cutover; Sam sends the plan by 
 2026-12-01, 10:00
 
 **Attendees**
-Sam Lee, [[Jane Doe]]
+Sam Lee, [[jane-doe|Jane Doe]]
 
 **Agenda**
 Scope, hosting, dates.
@@ -20,7 +20,7 @@ Scope, hosting, dates.
 Scope is the reporting service only.
 
 **Decisions**
-Shared cluster ([[Hosting choice]]). Cutover in the last week of January.
+Shared cluster ([[hosting-choice|Hosting choice]]). Cutover in the last week of January.
 
 **Action items**
 Mine:
@@ -30,4 +30,4 @@ Waiting on:
 - Waiting on Jane Doe: a load estimate, by next Wednesday (00:21:40)
 
 **Transcript**
-[[Project Alpha kickoff 2026-12-01 transcript]]
+[[project-alpha-kickoff-2026-12-01-transcript|Project Alpha kickoff 2026-12-01 transcript]]
