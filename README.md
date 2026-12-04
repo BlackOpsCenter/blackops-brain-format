@@ -18,7 +18,7 @@ It runs on files alone. No server, no account, no connection. Open it in GitHub 
 ## Start in two minutes
 
 1. Copy `starter-brain/` somewhere and rename it (`my-work brain/`).
-2. Edit `brain.json`: give it a `name`, a one-line `purpose`, and the `sections` you want. Each section is a folder under `sections/`.
+2. Edit `brain.json`: give it a `name`, a one-line `purpose`, and the `sections` you want. Each section is a folder under `sections/`. Then run `node scripts/index.mjs`: it rebuilds INDEX.md and updates the lines of AGENTS.md that come from `brain.json`.
 3. Open it in your agent:
    - **GitHub Copilot (VS Code):** open the folder, switch Copilot Chat to Agent mode, ask it to read AGENTS.md. VS Code's built-in Markdown preview doesn't understand `[[wiki links]]` and can show a note as a blank page; install [Foam](https://marketplace.visualstudio.com/items?itemName=foam.foam-vscode) (VS Code offers it, from `.vscode/extensions.json`) and the preview and links work. Keep the links: the format depends on them.
    - **Claude Code:** run `claude` in the folder.
@@ -65,6 +65,15 @@ node scripts/fix-daily-todos.mjs --apply
 ```
 
 It changes only lines that match a TASKS.md task, keeps their words and dates, and never touches TASKS.md. A checkbox you wrote yourself stays. A copy you ticked while the task is still open in TASKS.md is listed for you to close there, and left as it is.
+
+**AGENTS.md that follows brain.json.** AGENTS.md repeats the brain's name, purpose, sections and skills from `brain.json`, and older brains never updated those lines after a change. Now `node scripts/index.mjs` does it each time it runs. To see what it would change first:
+
+```
+node scripts/sync-agents.mjs
+node scripts/sync-agents.mjs --apply
+```
+
+Only those lines change. A line you rewrote is reported and left alone.
 
 ### Move work into a project
 

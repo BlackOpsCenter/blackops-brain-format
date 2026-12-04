@@ -107,5 +107,6 @@ Optional helpers, plain Node 18+ with nothing to install. Everything works witho
 - `node scripts/transcript.mjs <file.vtt|file.txt> [--json] [--out <file>]`: clean a meeting transcript (a Teams .vtt or a .txt) into one `HH:MM:SS Speaker: text` line per turn, without changing a word. `--json` adds the speakers and the sentences that may be commitments.
 - `node scripts/index.mjs`: rebuild INDEX.md from the notes.
 - `node scripts/validate.mjs`: check frontmatter, sections and links.
+- `node scripts/sync-agents.mjs [--apply]`: update the lines of this file that repeat `brain.json` (name, purpose, sections, projects, skills). `index.mjs` does it too.
 - `node scripts/fix-daily-todos.mjs [--apply]`: turn to-dos that older daily notes copied from TASKS.md as checkboxes into plain bullets. Shows the changes until `--apply`.
 - `node scripts/fix-links.mjs [--apply]`: rewrite `[[links]]` that name a title so they name the file. Shows the changes until `--apply`.

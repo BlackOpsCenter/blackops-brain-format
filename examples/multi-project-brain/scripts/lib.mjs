@@ -514,5 +514,155 @@ export function buildIndex() {
 export function writeIndex() {
   const text = buildIndex()
   fs.writeFileSync(path.join(ROOT, 'INDEX.md'), text)
+  // AGENTS.md repeats a few things from brain.json; keep them in step whenever the index is rebuilt.
+  const agents = syncAgents()
+  if (agents.changed.length) console.log('AGENTS.md updated from brain.json: ' + agents.changed.join(', ') + '.')
   return text
+}
+
+// The parts of AGENTS.md (and .github/copilot-instructions.md) that come from brain.json: the name, the
+// purpose, the sections, the projects, the skill list and the scheduled task's name. Everything else in
+// those files is the user's and is never touched. Each part is found by its shape; a part that isn't
+// there (the user rewrote it) is reported in `missing` and left alone.
+const SKILL_LABELS = {
+  'file-a-note': 'File a note',
+  'answer-from-brain': 'Answer from the brain',
+  'daily-note': 'Daily note',
+  'log-a-meeting': 'Log a meeting',
+  'log-a-transcript': 'Log a transcript',
+  tasks: 'Tasks',
+  'weekly-rollup': 'Weekly rollup',
+  'summarize-section': 'Summarize a section',
+  'tidy-brain': 'Tidy the brain',
+  projects: 'Projects',
+}
+const SKILL_PATHS = {
+  all: '.github/skills/{s}/SKILL.md',
+  copilot: '.github/skills/{s}/SKILL.md',
+  'claude-code': '.claude/skills/{s}/SKILL.md',
+  cursor: '.cursor/rules/{s}.mdc',
+  codex: 'skills/{s}/SKILL.md',
+}
+const SKILL_LINE = /^- \*\*(.+?)\*\*: `([^`]+)`\s*$/
+const SECTIONS_LINE = /^Sections \(from `brain\.json`\): .*?\.(?= |$)/
+const PROJECTS_LINE = /^Projects \(from `brain\.json`\): /
+
+function sectionRange(lines, heading) {
+  const start = lines.findIndex((l) => l.trim() === heading)
+  if (start < 0) return null
+  let end = lines.findIndex((l, i) => i > start && /^## /.test(l))
+  if (end < 0) end = lines.length
+  return [start + 1, end]
+}
+
+export function agentsText(text, brain = readBrain()) {
+  const lines = text.split('\n')
+  const changed = []
+  const missing = []
+  const set = (i, line, part) => {
+    if (lines[i] !== line) {
+      lines[i] = line
+      if (!changed.includes(part)) changed.push(part)
+    }
+  }
+  const name = String(brain.name || '').trim()
+
+  // # <name> brain
+  const h1 = lines.findIndex((l) => /^# .+ brain\s*$/.test(l))
+  if (h1 >= 0 && name) set(h1, '# ' + name + ' brain', 'name')
+  else if (name) missing.push('name')
+
+  // The purpose, quoted under "What this brain is for".
+  const what = sectionRange(lines, '## What this brain is for')
+  const q = what ? lines.findIndex((l, i) => i >= what[0] && i < what[1] && l.startsWith('>')) : -1
+  if (q >= 0 && brain.purpose) {
+    let end = q
+    while (end + 1 < lines.length && lines[end + 1].startsWith('>')) end++
+    const want = String(brain.purpose).trim().split(/\r?\n/).map((l) => ('> ' + l).trimEnd())
+    if (lines.slice(q, end + 1).join('\n') !== want.join('\n')) {
+      lines.splice(q, end - q + 1, ...want)
+      changed.push('purpose')
+    }
+  } else if (brain.purpose) missing.push('purpose')
+
+  // Sections (from `brain.json`): `a`, `b`. ...
+  const sec = lines.findIndex((l) => SECTIONS_LINE.test(l))
+  if (sec >= 0) {
+    const list = brain.sections.map((x) => '`' + x + '`').join(', ')
+    set(sec, lines[sec].replace(SECTIONS_LINE, 'Sections (from `brain.json`): ' + list + '.'), 'sections')
+  } else missing.push('sections')
+
+  // Projects (from `brain.json`): ..., a paragraph of its own after the sections line, only when there are projects.
+  const pro = lines.findIndex((l) => PROJECTS_LINE.test(l))
+  if (brain.projects.length) {
+    const want = 'Projects (from `brain.json`): ' + brain.projects.map((p) => projectName(p) + ' (`' + p.section + '`' + (isArchived(p) ? ', archived' : '') + ')').join(', ') + '.'
+    if (pro >= 0) set(pro, want, 'projects')
+    else if (sec >= 0) {
+      lines.splice(sec + 1, 0, '', want)
+      changed.push('projects')
+    } else missing.push('projects')
+  } else if (pro >= 0) {
+    lines.splice(lines[pro - 1] === '' ? pro - 1 : pro, lines[pro - 1] === '' ? 2 : 1)
+    changed.push('projects')
+  }
+
+  // The skill list under "## Skills": one line per skill in brain.json.
+  const sk = sectionRange(lines, '## Skills')
+  const first = sk ? lines.findIndex((l, i) => i >= sk[0] && i < sk[1] && SKILL_LINE.test(l)) : -1
+  const skills = Array.isArray(brain.skills) ? brain.skills : []
+  if (first >= 0 && skills.length) {
+    let last = first
+    while (last + 1 < lines.length && SKILL_LINE.test(lines[last + 1])) last++
+    const existing = lines.slice(first, last + 1).map((l) => {
+      const m = SKILL_LINE.exec(l)
+      const slug = skills.find((x) => m[2].includes('/' + x + '/') || m[2].endsWith('/' + x + '.mdc'))
+      return { slug, label: m[1], path: m[2] }
+    })
+    // Keep the path style the file already uses; otherwise go by the agent the brain was made for.
+    const sample = existing.find((e) => e.slug)
+    const template = sample ? sample.path.replace(sample.slug, '{s}') : SKILL_PATHS[brain.agent] || SKILL_PATHS.all
+    const label = (x) => {
+      const e = existing.find((y) => y.slug === x)
+      return e ? e.label : SKILL_LABELS[x] || x.charAt(0).toUpperCase() + x.slice(1).replace(/-/g, ' ')
+    }
+    // The order the file has, then any new skill in brain.json order.
+    const order = [...existing.map((e) => e.slug).filter((x) => x && skills.includes(x)), ...skills.filter((x) => !existing.some((e) => e.slug === x))]
+    const want = [...new Set(order)].map((x) => '- **' + label(x) + '**: `' + template.replace('{s}', x) + '`')
+    if (lines.slice(first, last + 1).join('\n') !== want.join('\n')) {
+      lines.splice(first, last - first + 1, ...want)
+      changed.push('skills')
+    }
+  } else if (skills.length) missing.push('skills')
+
+  // The scheduled task's name in "Start the day".
+  for (let i = 0; i < lines.length; i++) {
+    if (/\/TN "[^"]* brain start day"/.test(lines[i]) && name) set(i, lines[i].replace(/\/TN "[^"]* brain start day"/, '/TN "' + name + ' brain start day"'), 'scheduled task')
+  }
+
+  return { text: lines.join('\n'), changed, missing }
+}
+
+export function syncAgents({ write = true } = {}) {
+  const brain = readBrain()
+  const changed = []
+  const missing = []
+  const file = path.join(ROOT, 'AGENTS.md')
+  if (fs.existsSync(file)) {
+    const before = fs.readFileSync(file, 'utf8')
+    const r = agentsText(before, brain)
+    changed.push(...r.changed)
+    missing.push(...r.missing)
+    if (write && r.text !== before) fs.writeFileSync(file, r.text)
+  } else missing.push('AGENTS.md')
+  // Copilot's instructions open with the same "# <name> brain" heading.
+  const copilot = path.join(ROOT, '.github', 'copilot-instructions.md')
+  if (fs.existsSync(copilot) && brain.name) {
+    const before = fs.readFileSync(copilot, 'utf8')
+    const after = before.replace(/^# .+ brain[ \t]*$/m, '# ' + String(brain.name).trim() + ' brain')
+    if (after !== before) {
+      if (!changed.includes('name')) changed.push('name')
+      if (write) fs.writeFileSync(copilot, after)
+    }
+  }
+  return { changed, missing }
 }
