@@ -50,7 +50,10 @@ test('start-day writes daily/daily-note-<date>.md once and never overwrites it',
   assert.match(text, /section: daily/)
   // Overdue first.
   assert.ok(text.indexOf('Book the room') < text.indexOf('Send the questions'))
-  assert.match(text, /Book the room 📅 2026-11-20 \(overdue\)/)
+  assert.match(text, /\n- Book the room 📅 2026-11-20 \(overdue\)\n/)
+  // The to-dos are plain bullets: the checkboxes stay in TASKS.md.
+  assert.doesNotMatch(text, /- \[ \]/)
+  assert.match(text, /Tick them off in \[TASKS\.md\]\(\.\.\/TASKS\.md\)\./)
   write(dir, rel, text + 'kept\n')
   run(dir, 'start-day.mjs', ['2026-12-02'])
   assert.match(read(dir, rel), /kept\n$/)

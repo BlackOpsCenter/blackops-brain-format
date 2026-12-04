@@ -57,6 +57,15 @@ node scripts/fix-links.mjs --apply
 
 It keeps a link's heading and shown text, leaves code blocks and embeds alone, and doesn't change a note's `updated` date. A link it can't settle (two notes with that title or file name) is listed for you to fix by hand with the note's path.
 
+**To-dos counted once.** Older daily notes copied each open task from TASKS.md as a `- [ ]` checkbox, so Obsidian Tasks showed every task again for each day it was copied, and ticking a copy left the real task open. New daily notes list them as plain bullets. Turn the old copies into plain bullets too:
+
+```
+node scripts/fix-daily-todos.mjs
+node scripts/fix-daily-todos.mjs --apply
+```
+
+It changes only lines that match a TASKS.md task, keeps their words and dates, and never touches TASKS.md. A checkbox you wrote yourself stays. A copy you ticked while the task is still open in TASKS.md is listed for you to close there, and left as it is.
+
 ### Move work into a project
 
 If your brain predates projects, it keeps working as it is. To move one area of work into a project:

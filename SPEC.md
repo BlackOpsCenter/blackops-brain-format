@@ -99,11 +99,11 @@ Other fields are allowed and kept. Notes link to each other with `[[file-name|No
 - [x] Book the kickoff ✅ 2026-11-27
 ```
 
-📅 is the due date (optional), ➕ the date added, ✅ the date done. INDEX.md copies the open ones.
+📅 is the due date (optional), ➕ the date added, ✅ the date done. TASKS.md is the only file with task checkboxes. INDEX.md and daily notes list the open tasks as plain bullets (`- Send the questions to the vendor 📅 2026-12-01`, without the checkbox or the ➕ date), so Obsidian Tasks and other task tools count each task once, and a task is ticked off in TASKS.md. A checkbox the user writes in a daily note that is no TASKS.md task is theirs and stays. `validate.mjs` warns about daily notes that still copy tasks as checkboxes, and `scripts/fix-daily-todos.mjs` turns those into plain bullets (dry run first, `--apply` to write).
 
 ## Daily notes
 
-`daily/daily-note-2026-11-26.md`, titled `Daily note 2026-11-26`, with `section: daily`. The daily-note skill (or `node scripts/start-day.mjs`) writes Focus, Agenda, Meetings, To-dos (open tasks, overdue first), New in this brain (notes changed since the last daily note), and Log. In a brain with projects, Focus and Agenda stay at the top, and the rest is split: `## General`, then `## <Project name>` for each active project (and each archived one that still has open tasks), each with `### Meetings`, `### To-dos`, `### New in this brain` and `### Log`. Weekly rollups sit next to them as `daily/week-<yyyy>-w<nn>.md`. A daily note that already exists is never overwritten, so the script is safe to schedule.
+`daily/daily-note-2026-11-26.md`, titled `Daily note 2026-11-26`, with `section: daily`. The daily-note skill (or `node scripts/start-day.mjs`) writes Focus, Agenda, Meetings, To-dos (open tasks as plain bullets, overdue first and marked `(overdue)`, then a line pointing to TASKS.md, where they're ticked off), New in this brain (notes changed since the last daily note), and Log. In a brain with projects, Focus and Agenda stay at the top, and the rest is split: `## General`, then `## <Project name>` for each active project (and each archived one that still has open tasks), each with `### Meetings`, `### To-dos`, `### New in this brain` and `### Log`. Weekly rollups sit next to them as `daily/week-<yyyy>-w<nn>.md`. A daily note that already exists is never overwritten, so the script is safe to schedule.
 
 ## Projects
 
@@ -229,6 +229,7 @@ Plain ES modules for Node 18 or later, no dependencies. Everything they do, an a
 | `node scripts/start-day.mjs [YYYY-MM-DD]` | Create the day's daily note. |
 | `node scripts/index.mjs` | Rebuild INDEX.md from the notes. |
 | `node scripts/validate.mjs` | Check frontmatter, sections and links. Exits 1 on errors. |
+| `node scripts/fix-daily-todos.mjs [--apply]` | Turn the to-dos older daily notes copied from TASKS.md as checkboxes into plain bullets. Leaves TASKS.md, the user's own checkboxes and copies ticked while the task is still open alone. Shows what it would change until `--apply`. |
 | `node scripts/fix-links.mjs [--apply]` | Rewrite `[[links]]` that name only a title as `[[file-name|Title]]`, keeping any heading and shown text. Shows what it would change until `--apply`; leaves code, embeds, dead links and links that could mean two notes alone. |
 
 ## Rules every agent follows

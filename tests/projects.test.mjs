@@ -39,7 +39,8 @@ test('a brain without projects builds the same INDEX.md as before', () => {
   run(dir, 'index.mjs')
   const index = read(dir, 'INDEX.md')
   // File order, no grouping, no Projects table.
-  assert.match(index, /## Open Tasks\n\n- \[ \] Later task\n- \[ \] Due task 📅 2026-12-01\n/)
+  // Plain bullets: TASKS.md is the list to tick.
+  assert.match(index, /## Open Tasks\n\n- Later task\n- Due task 📅 2026-12-01\n/)
   assert.doesNotMatch(index, /## Projects/)
 })
 
@@ -151,7 +152,8 @@ test('start-day splits the daily note by project in a brain with projects', () =
   assert.match(general, /Renew the conference pass/)
   assert.doesNotMatch(general, /Send the project plan/)
   // Overdue first, inside the project.
-  assert.match(alpha, /### To-dos\n\n- \[ \] Send the project plan 📅 2026-12-04 ➕ 2026-12-01\n- \[ \] Review the cutover checklist/)
+  assert.match(alpha, /### To-dos\n\n- Send the project plan 📅 2026-12-04\n- Review the cutover checklist\n\nTick them off in \[TASKS\.md\]\(\.\.\/TASKS\.md\)\./)
+  assert.doesNotMatch(note, /- \[ \]/)
   assert.equal(run(dir, 'validate.mjs').code, 0)
 })
 
@@ -160,7 +162,7 @@ test('start-day marks overdue tasks in a project and shows an archived project t
   write(dir, 'TASKS.md', read(dir, 'TASKS.md').replace('### Project Beta\n', '### Project Beta\n\n- [ ] Close the old tickets ➕ 2026-11-01\n'))
   run(dir, 'start-day.mjs', ['2026-12-10'])
   const note = read(dir, 'daily/daily-note-2026-12-10.md')
-  assert.match(note, /Send the project plan 📅 2026-12-04 ➕ 2026-12-01 \(overdue\)/)
+  assert.match(note, /- Send the project plan 📅 2026-12-04 \(overdue\)/)
   assert.match(note, /## Project Beta\n[\s\S]*Close the old tickets/)
 })
 
