@@ -9,8 +9,8 @@ repo: https://github.com/acme/reporting-service
 branch: feature/cutover
 pr: https://github.com/acme/reporting-service/pull/42
 key_notes:
-  - "[[Hosting choice]]"
-  - "[[Project Alpha kickoff 2026-12-01]]"
+  - "[[hosting-choice|Hosting choice]]"
+  - "[[project-alpha-kickoff-2026-12-01|Project Alpha kickoff 2026-12-01]]"
 ---
 
 ## Goal
@@ -19,8 +19,8 @@ Move the reporting service to the new platform by the end of January.
 
 ## People
 
-[[Jane Doe]] leads engineering. Sam Lee owns the plan.
+[[jane-doe|Jane Doe]] leads engineering. Sam Lee owns the plan.
 
 ## Status
 
-Kicked off on 2026-12-01: see [[Project Alpha kickoff 2026-12-01]].
+Kicked off on 2026-12-01: see [[project-alpha-kickoff-2026-12-01|Project Alpha kickoff 2026-12-01]].

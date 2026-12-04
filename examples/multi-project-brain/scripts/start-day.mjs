@@ -6,7 +6,7 @@
 // then one block per active project (and per archived project that still has open tasks).
 import fs from 'node:fs'
 import path from 'node:path'
-import { ROOT, DAILY_DIR, GENERAL, today, formatNote, listNotes, noteTitle, readBrain, listTasks, groupTasks, byDue, projectFor, projectName, isArchived, writeIndex } from './lib.mjs'
+import { ROOT, DAILY_DIR, GENERAL, today, formatNote, listNotes, linkTargets, linkTo, readBrain, listTasks, groupTasks, byDue, projectFor, projectName, isArchived, writeIndex } from './lib.mjs'
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
 const arg = process.argv[2]
@@ -30,6 +30,7 @@ function daysBefore(day, n) {
 
 const brain = readBrain()
 const notes = listNotes()
+const targets = linkTargets(notes)
 const earlier = notes
   .map((n) => /^daily-note-(\d{4}-\d{2}-\d{2})\.md$/.exec(path.basename(n.path)))
   .filter((m) => m && m[1] < date)
@@ -48,7 +49,7 @@ const changed = notes
 // Overdue first: earliest due date first puts every overdue task ahead of the rest.
 const taskLine = (t) => (t.due && t.due < date ? t.line + ' (overdue)' : t.line)
 const changedLines = (list) => [
-  ...(list.length ? list.slice(0, 20).map((n) => '- [[' + noteTitle(n) + ']]') : ['None.']),
+  ...(list.length ? list.slice(0, 20).map((n) => '- ' + linkTo(n, targets)) : ['None.']),
   ...(list.length > 20 ? ['- and ' + (list.length - 20) + ' more in INDEX.md'] : []),
 ]
 

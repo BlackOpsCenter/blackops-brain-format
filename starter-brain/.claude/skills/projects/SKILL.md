@@ -48,7 +48,7 @@ Keep several areas of work in one brain without mixing them up: each project has
 
 ### Keep where work lives current
 
-1. A project's overview note can carry `repo`, `branch`, `pr` and `key_notes` in its frontmatter (see Where work lives in SPEC.md). Each takes one value or a list; `key_notes` are quoted `[[links]]`.
+1. A project's overview note can carry `repo`, `branch`, `pr` and `key_notes` in its frontmatter (see Where work lives in SPEC.md). Each takes one value or a list; `key_notes` are quoted `[[links]]` that name the file, like `"[[hosting-choice|Hosting choice]]"`.
 2. When the user names a repo, branch or pull request for a project, or you open a pull request or switch branches for it, set the field on the overview note and its `updated` date. Change nothing else in the note.
 3. When a pull request merges or closes, take it out of `pr`, and clear `branch` if that work is done.
 4. Add a note to `key_notes` only when the user calls it one to start from.

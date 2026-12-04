@@ -197,8 +197,8 @@ test('new-project writes --repo, --branch and --pr into the overview note', () =
 test('validate warns when a key_notes link points to no note', () => {
   const dir = copyBrain(EXAMPLE)
   const file = 'sections/project-alpha/project-alpha-overview.md'
-  write(dir, file, read(dir, file).replace('  - "[[Hosting choice]]"', '  - "[[Hosting choice]]"\n  - "[[No such note]]"'))
+  write(dir, file, read(dir, file).replace('  - "[[hosting-choice|Hosting choice]]"', '  - "[[hosting-choice|Hosting choice]]"\n  - "[[No such note]]"'))
   const r = run(dir, 'validate.mjs')
   assert.match(r.out, /link \[\[No such note\]\] points to no note/)
-  assert.doesNotMatch(r.out, /\[\[Hosting choice\]\] points to no note/)
+  assert.doesNotMatch(r.out, /Hosting choice\]\] points to no note/)
 })

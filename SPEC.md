@@ -88,7 +88,7 @@ summary: We pay per seat, capped at 40 seats, renewing in March.
 
 A note's `section` is always its top folder under `sections/`. Subfolders are organization only: they don't make a new section, and the format never reads meaning into them. A note at `sections/meetings/2026/kickoff.md` has `section: meetings`.
 
-Other fields are allowed and kept. Notes link to each other with `[[Note title]]`, the same as Obsidian, so a brain opens as an Obsidian vault.
+Other fields are allowed and kept. Notes link to each other with `[[file-name|Note title]]`: the note's file name without `.md`, then a `|` and the title to show. Obsidian and Foam find a note by its file name, so a brain opens as a vault with working links; BlackOps Center resolves a link by file name or title. When two notes share a file name, the link names the path from the brain's folder: `[[sections/project-alpha/meetings/weekly-sync|Weekly sync]]`. A link may add a heading (`[[file-name#Heading|Title]]`). `validate.mjs` warns about a link that names a title only, and `scripts/fix-links.mjs` rewrites those (dry run first, `--apply` to write).
 
 ## Tasks
 
@@ -163,8 +163,8 @@ repo: https://github.com/acme/reporting-service
 branch: feature/cutover
 pr: https://github.com/acme/reporting-service/pull/42
 key_notes:
-  - "[[Hosting choice]]"
-  - "[[Project Alpha kickoff 2026-12-01]]"
+  - "[[hosting-choice|Hosting choice]]"
+  - "[[project-alpha-kickoff-2026-12-01|Project Alpha kickoff 2026-12-01]]"
 ---
 ```
 
@@ -229,6 +229,7 @@ Plain ES modules for Node 18 or later, no dependencies. Everything they do, an a
 | `node scripts/start-day.mjs [YYYY-MM-DD]` | Create the day's daily note. |
 | `node scripts/index.mjs` | Rebuild INDEX.md from the notes. |
 | `node scripts/validate.mjs` | Check frontmatter, sections and links. Exits 1 on errors. |
+| `node scripts/fix-links.mjs [--apply]` | Rewrite `[[links]]` that name only a title as `[[file-name|Title]]`, keeping any heading and shown text. Shows what it would change until `--apply`; leaves code, embeds, dead links and links that could mean two notes alone. |
 
 ## Rules every agent follows
 

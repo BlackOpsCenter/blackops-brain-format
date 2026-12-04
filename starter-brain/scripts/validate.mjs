@@ -2,7 +2,7 @@
 // Check every note's frontmatter, its section and its [[links]]. Usage: node scripts/validate.mjs
 import fs from 'node:fs'
 import path from 'node:path'
-import { ROOT, SECTIONS_DIR, DAILY_DIR, MAX_SECTIONS, GENERAL, readBrain, listNotes, noteTitle, buildIndex, taskHeadings, findProject } from './lib.mjs'
+import { ROOT, SECTIONS_DIR, DAILY_DIR, MAX_SECTIONS, GENERAL, readBrain, listNotes, noteTitle, buildIndex, taskHeadings, findProject, linkTargets, resolveLink, findLinks, parseLink } from './lib.mjs'
 
 const brain = readBrain()
 const notes = listNotes()
@@ -39,11 +39,9 @@ for (const h of taskHeadings()) {
   warnings.push('TASKS.md: heading "' + h + '" is not a project in brain.json or ' + GENERAL)
 }
 
-const names = new Set()
-for (const n of notes) {
-  names.add(noteTitle(n).toLowerCase())
-  names.add(path.basename(n.path, '.md').toLowerCase())
-}
+const targets = linkTargets(notes)
+// Links that name a title rather than a file: fine for an agent, a blank note in Obsidian.
+const titleLinks = { links: 0, notes: 0 }
 
 for (const n of notes) {
   if (!n.data) {
@@ -61,14 +59,31 @@ for (const n of notes) {
   }
   if (n.data.tags !== undefined && !Array.isArray(n.data.tags)) errors.push(n.path + ': tags must be a list like [a, b]')
   if (!n.data.summary) warnings.push(n.path + ': no summary (the index shows it)')
-  const links = n.body.match(/\[\[([^\]|#]+)(?:[#|][^\]]*)?\]\]/g) || []
+  const links = findLinks(n.body)
   // key_notes (where work lives, on a project's overview note) are links too.
   const keyNotes = n.data.key_notes === undefined ? [] : Array.isArray(n.data.key_notes) ? n.data.key_notes : [n.data.key_notes]
-  for (const k of keyNotes) links.push(...(String(k).match(/\[\[([^\]|#]+)(?:[#|][^\]]*)?\]\]/g) || []))
+  for (const k of keyNotes) links.push(...findLinks(String(k)))
+  let byTitle = 0
   for (const link of links) {
-    const target = link.replace(/^\[\[/, '').replace(/\]\]$/, '').split(/[#|]/)[0].trim().toLowerCase()
-    if (target && !names.has(target)) warnings.push(n.path + ': link ' + link + ' points to no note')
+    const { target } = parseLink(link)
+    if (!target) continue
+    const found = resolveLink(target, targets)
+    if (!found) warnings.push(n.path + ': link ' + link + ' points to no note')
+    else if (found.how === 'title') byTitle++
+    else if (found.how === 'file' && found.notes.length > 1) {
+      warnings.push(n.path + ': link ' + link + ' could open ' + found.notes.map((x) => x.path).join(' or ') + ': link by the path instead')
+    }
   }
+  if (byTitle) {
+    titleLinks.links += byTitle
+    titleLinks.notes++
+  }
+}
+if (titleLinks.links) {
+  warnings.push(
+    titleLinks.links + (titleLinks.links === 1 ? ' [[link]] in ' : ' [[links]] in ') + titleLinks.notes + (titleLinks.notes === 1 ? ' note' : ' notes') +
+      (titleLinks.links === 1 ? ' names' : ' name') + ' a title, not a file, so Obsidian opens a blank note for ' + (titleLinks.links === 1 ? 'it' : 'them') + ': run node scripts/fix-links.mjs'
+  )
 }
 
 // Two notes in different projects with the same title make [[links]] ambiguous.

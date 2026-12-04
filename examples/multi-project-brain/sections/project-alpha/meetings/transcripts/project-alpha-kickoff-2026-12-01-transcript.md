@@ -7,7 +7,7 @@ updated: 2026-12-01
 summary: Cleaned transcript of the Project Alpha kickoff.
 ---
 
-Meeting note: [[Project Alpha kickoff 2026-12-01]]
+Meeting note: [[project-alpha-kickoff-2026-12-01|Project Alpha kickoff 2026-12-01]]
 
 ```
 00:00:04 Sam Lee: Thanks for joining. Let's go through scope, hosting and dates.

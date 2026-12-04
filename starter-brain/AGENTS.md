@@ -36,7 +36,7 @@ summary: One line the index shows.
 ---
 ```
 
-`section` is the folder the note is in (`daily` for `daily/`). Dates are YYYY-MM-DD. Set `updated` whenever you change a note. Link notes with `[[Note title]]`.
+`section` is the folder the note is in (`daily` for `daily/`). Dates are YYYY-MM-DD. Set `updated` whenever you change a note. Link notes with `[[file-name|Note title]]`: the file name without `.md`, then the title. Obsidian finds notes by file name, so `[[Note title]]` alone opens a blank note. When two notes share a file name, use the path: `[[sections/<section>/<file>|Note title]]`.
 
 ## Projects
 
@@ -107,3 +107,4 @@ Optional helpers, plain Node 18+ with nothing to install. Everything works witho
 - `node scripts/transcript.mjs <file.vtt|file.txt> [--json] [--out <file>]`: clean a meeting transcript (a Teams .vtt or a .txt) into one `HH:MM:SS Speaker: text` line per turn, without changing a word. `--json` adds the speakers and the sentences that may be commitments.
 - `node scripts/index.mjs`: rebuild INDEX.md from the notes.
 - `node scripts/validate.mjs`: check frontmatter, sections and links.
+- `node scripts/fix-links.mjs [--apply]`: rewrite `[[links]]` that name a title so they name the file. Shows the changes until `--apply`.

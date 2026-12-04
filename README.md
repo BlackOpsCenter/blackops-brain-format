@@ -46,6 +46,19 @@ Download a Teams meeting's transcript as a `.vtt` (the meeting's Recap, then Tra
 
 ## Upgrade a brain you already have
 
+To bring any older brain up to date, copy `scripts/` and `skills/` from this repo's `starter-brain/` over your brain's (commit or copy the folder first), then run the steps below that apply. Each one only shows what it would change until you add `--apply`, and none of them deletes a note.
+
+**Links that open in Obsidian.** Older brains linked notes by title (`[[Hosting choice]]`), and Obsidian opens a blank note for those, because it finds notes by file name. Rewrite them to name the file (`[[hosting-choice|Hosting choice]]`):
+
+```
+node scripts/fix-links.mjs
+node scripts/fix-links.mjs --apply
+```
+
+It keeps a link's heading and shown text, leaves code blocks and embeds alone, and doesn't change a note's `updated` date. A link it can't settle (two notes with that title or file name) is listed for you to fix by hand with the note's path.
+
+### Move work into a project
+
 If your brain predates projects, it keeps working as it is. To move one area of work into a project:
 
 1. Commit the folder (or copy it), so the move is one step to undo.
