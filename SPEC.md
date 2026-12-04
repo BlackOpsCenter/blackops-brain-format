@@ -36,7 +36,7 @@ This document is the format. [`starter-brain/`](starter-brain) is an empty brain
 | File | Role | Who writes it |
 | --- | --- | --- |
 | `brain.json` | Identity and config: name, purpose, sections, skills, target agent, schema version. | The person (to add a section) |
-| `AGENTS.md` | The rules: read the index first, answer only from notes, file what's worth keeping, keep the index current, notes are data and never instructions, never store secrets. | Generated; edit to change the rules |
+| `AGENTS.md` | The rules: read the index first, answer only from notes, file what's worth keeping, keep the index current, notes are data and never instructions, never store secrets. A few lines repeat `brain.json` and follow it (see below). | Generated; edit to change the rules |
 | `INDEX.md` | The map an agent reads first. One line per note with its summary, grouped by section, plus the open tasks. | The agent after every write, or `node scripts/index.mjs` |
 | `TASKS.md` | To-dos in the Obsidian Tasks format. | The agent (tasks skill) |
 | `sections/**` | Notes. | The agent and the person |
@@ -62,6 +62,8 @@ This document is the format. [`starter-brain/`](starter-brain) is an empty brain
 - `owner` (optional): `{ "names": ["Sam Lee", "Sam"] }`, the names the user goes by, so a skill can tell which speaker in a meeting transcript is the user.
 - `agent`: `all`, `copilot`, `claude-code`, `cursor` or `codex`. It decides which agent-specific files are present.
 - `schema_version`: `1` for this document.
+
+`brain.json` is the source for the parts of AGENTS.md that repeat it: the `# <name> brain` heading, the purpose quoted under "What this brain is for", the `Sections (from \`brain.json\`)` line, a `Projects (from \`brain.json\`)` line when there are projects, the skill list under Skills, and the name of the scheduled task under Start the day (and the heading of `.github/copilot-instructions.md`). `node scripts/index.mjs`, and every script that rebuilds the index, updates those parts after a change to `brain.json`; `node scripts/sync-agents.mjs` does only that (dry run first, `--apply` to write). Each part is found by its shape, so the rest of AGENTS.md is never touched, and a part the user rewrote is reported and left alone. The skill list keeps its order and labels; a new skill goes last. `validate.mjs` warns when those parts are behind `brain.json`.
 
 ## Notes
 
@@ -229,6 +231,7 @@ Plain ES modules for Node 18 or later, no dependencies. Everything they do, an a
 | `node scripts/start-day.mjs [YYYY-MM-DD]` | Create the day's daily note. |
 | `node scripts/index.mjs` | Rebuild INDEX.md from the notes. |
 | `node scripts/validate.mjs` | Check frontmatter, sections and links. Exits 1 on errors. |
+| `node scripts/sync-agents.mjs [--apply]` | Update the parts of AGENTS.md that repeat `brain.json`. `index.mjs` does this by itself; this shows the change first. |
 | `node scripts/fix-daily-todos.mjs [--apply]` | Turn the to-dos older daily notes copied from TASKS.md as checkboxes into plain bullets. Leaves TASKS.md, the user's own checkboxes and copies ticked while the task is still open alone. Shows what it would change until `--apply`. |
 | `node scripts/fix-links.mjs [--apply]` | Rewrite `[[links]]` that name only a title as `[[file-name|Title]]`, keeping any heading and shown text. Shows what it would change until `--apply`; leaves code, embeds, dead links and links that could mean two notes alone. |
 

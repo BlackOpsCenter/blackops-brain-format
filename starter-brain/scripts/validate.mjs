@@ -2,7 +2,7 @@
 // Check every note's frontmatter, its section and its [[links]]. Usage: node scripts/validate.mjs
 import fs from 'node:fs'
 import path from 'node:path'
-import { ROOT, SECTIONS_DIR, DAILY_DIR, MAX_SECTIONS, GENERAL, readBrain, listNotes, noteTitle, buildIndex, taskHeadings, findProject, linkTargets, resolveLink, findLinks, parseLink, dailyTaskCopies } from './lib.mjs'
+import { ROOT, SECTIONS_DIR, DAILY_DIR, MAX_SECTIONS, GENERAL, readBrain, listNotes, noteTitle, buildIndex, taskHeadings, findProject, linkTargets, resolveLink, findLinks, parseLink, dailyTaskCopies, syncAgents } from './lib.mjs'
 
 const brain = readBrain()
 const notes = listNotes()
@@ -123,6 +123,8 @@ if (brain.projects.length) {
 const indexFile = path.join(ROOT, 'INDEX.md')
 const current = fs.existsSync(indexFile) ? fs.readFileSync(indexFile, 'utf8') : ''
 if (current !== buildIndex()) warnings.push('INDEX.md is out of date: run node scripts/index.mjs')
+const agents = syncAgents({ write: false })
+if (agents.changed.length) warnings.push('AGENTS.md is out of date with brain.json (' + agents.changed.join(', ') + '): run node scripts/sync-agents.mjs --apply')
 
 for (const e of errors) console.log('ERROR ' + e)
 for (const w of warnings) console.log('WARN  ' + w)
