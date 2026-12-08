@@ -12,7 +12,8 @@ It runs on files alone. No server, no account, no connection. Open it in GitHub 
 - **[SPEC.md](SPEC.md)**: the format. Folder layout, frontmatter, file roles.
 - **[starter-brain/](starter-brain)**: an empty brain, ready to copy.
 - **[examples/multi-project-brain/](examples/multi-project-brain)**: a brain holding two projects, to see how projects are laid out.
-- **[SKILLS.md](SKILLS.md)**: the ten skills that ship with it, with examples.
+- **[SKILLS.md](SKILLS.md)**: the eleven skills that ship with it, with examples.
+- **[CHANGELOG.md](CHANGELOG.md)**: what changed in each format version, written for agents. To upgrade a brain, tell its agent: "bring this brain up to date from github.com/BlackOpsCenter/blackops-brain-format".
 - **[bring-back/](bring-back/send-to-blackops/SKILL.md)**: a skill that moves a brain into BlackOps Center.
 
 ## Start in two minutes
@@ -46,7 +47,15 @@ Download a Teams meeting's transcript as a `.vtt` (the meeting's Recap, then Tra
 
 ## Upgrade a brain you already have
 
-To bring any older brain up to date, copy `scripts/` and `skills/` from this repo's `starter-brain/` over your brain's (commit or copy the folder first), then run the steps below that apply. Each one only shows what it would change until you add `--apply`, and none of them deletes a note.
+Open the brain in your agent and say:
+
+> Bring this brain up to date from github.com/BlackOpsCenter/blackops-brain-format.
+
+The agent follows the upgrade-brain skill. It runs `node scripts/upgrade.mjs`, which compares the brain's scripts and skills with this repo and shows what it would add or update. A file you changed yourself stays as it is unless you agree to replace it. With your yes it applies the change, then walks the steps in [CHANGELOG.md](CHANGELOG.md) for every format version since the brain's own (`format_version` in `brain.json`). Commit or copy the folder first. Nothing deletes a note.
+
+A brain too old to have `scripts/upgrade.mjs` gets it from this repo first: the agent downloads [starter-brain/scripts/upgrade.mjs](starter-brain/scripts/upgrade.mjs) into `scripts/` with your yes. With no access to GitHub, download this repo as a zip, unpack it, and run `node scripts/upgrade.mjs --from <unpacked folder>`.
+
+To do it by hand instead, copy `scripts/` and `skills/` from this repo's `starter-brain/` over your brain's, then run the steps below that apply. Each one only shows what it would change until you add `--apply`.
 
 **Links that open in Obsidian.** Older brains linked notes by title (`[[Hosting choice]]`), and Obsidian opens a blank note for those, because it finds notes by file name. Rewrite them to name the file (`[[hosting-choice|Hosting choice]]`):
 

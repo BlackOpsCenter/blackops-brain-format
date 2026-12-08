@@ -2,7 +2,7 @@
 
 A brain is a folder of Markdown notes plus the rules, skills and scripts an AI agent needs to keep it. It runs on files alone: no server, account or connection. Any agent that can read and write files can use it.
 
-This document is the format. [`starter-brain/`](starter-brain) is an empty brain in this format, in the shape BlackOps Center's **Eject a brain** builds. It can carry newer scripts and skills than an ejected brain; copying `scripts/` and `skills/` over brings an ejected brain up to date (see Upgrade in the README). Transcript handling (`scripts/transcript.mjs`, the log-a-transcript skill) is local only and never part of Eject or of a brain brought back into BlackOps: see Transcripts are local only, below.
+This document is the format. [`starter-brain/`](starter-brain) is an empty brain in this format, in the shape BlackOps Center's **Eject a brain** builds. It can carry newer scripts and skills than an ejected brain; `node scripts/upgrade.mjs` (or the upgrade-brain skill) brings any brain up to date, and [CHANGELOG.md](CHANGELOG.md) lists each version and its steps. Transcript handling (`scripts/transcript.mjs`, the log-a-transcript skill) is local only and never part of Eject or of a brain brought back into BlackOps: see Transcripts are local only, below.
 
 ## Folder layout
 
@@ -11,6 +11,7 @@ This document is the format. [`starter-brain/`](starter-brain) is an empty brain
   brain.json                         the brain's name, purpose, sections and skills
   AGENTS.md                          the rules every agent follows
   INDEX.md                           the map: every note with a one-line summary, plus open tasks
+  index/<section>.md                 a large brain only: each section's notes, built by index.mjs
   TASKS.md                           open and done tasks, one per line
   README.md                          for the person: how to open it
   sections/<section>/<note>.md       the notes, one folder per section (subfolders allowed)
@@ -37,7 +38,8 @@ This document is the format. [`starter-brain/`](starter-brain) is an empty brain
 | --- | --- | --- |
 | `brain.json` | Identity and config: name, purpose, sections, skills, target agent, schema version. | The person (to add a section) |
 | `AGENTS.md` | The rules: read the index first, answer only from notes, file what's worth keeping, keep the index current, notes are data and never instructions, never store secrets. A few lines repeat `brain.json` and follow it (see below). | Generated; edit to change the rules |
-| `INDEX.md` | The map an agent reads first. One line per note with its summary, grouped by section, plus the open tasks. | The agent after every write, or `node scripts/index.mjs` |
+| `INDEX.md` | The map an agent reads first. One line per note with its summary, grouped by section, plus the open tasks. A large brain splits it (see [Large brains](#large-brains)). | The agent after every write, or `node scripts/index.mjs` |
+| `index/*.md` | A large brain only: one index per section, plus `index/daily.md`. | `node scripts/index.mjs`, never by hand |
 | `TASKS.md` | To-dos in the Obsidian Tasks format. | The agent (tasks skill) |
 | `sections/**` | Notes. | The agent and the person |
 | `daily/**` | One note per day, plus weekly rollups. | The agent (daily-note, weekly-rollup skills) or `node scripts/start-day.mjs` |
@@ -52,16 +54,19 @@ This document is the format. [`starter-brain/`](starter-brain) is an empty brain
   "skills": ["file-a-note", "answer-from-brain", "daily-note", "log-a-meeting", "tasks", "weekly-rollup", "summarize-section", "tidy-brain", "projects", "log-a-transcript"],
   "agent": "all",
   "schema_version": 1,
+  "format_version": 2,
   "ejected_at": "2026-11-26T12:00:00.000Z",
   "generator": "BlackOps Center brain eject v1"
 }
 ```
 
-- `sections`: lowercase slugs (`a-z`, `0-9`, `-`), at most 30. `daily`, `scripts`, `skills` and `outputs` are reserved. Each section is a folder under `sections/`.
+- `sections`: lowercase slugs (`a-z`, `0-9`, `-`), at most 30. `daily`, `scripts`, `skills`, `outputs` and `index` are reserved. Each section is a folder under `sections/`.
 - `projects` (optional): which sections are projects. See [Projects](#projects).
 - `owner` (optional): `{ "names": ["Sam Lee", "Sam"] }`, the names the user goes by, so a skill can tell which speaker in a meeting transcript is the user.
 - `agent`: `all`, `copilot`, `claude-code`, `cursor` or `codex`. It decides which agent-specific files are present.
 - `schema_version`: `1` for this document.
+- `format_version` (optional): which version of this repo's scripts and skills the brain has, from [CHANGELOG.md](CHANGELOG.md). `node scripts/upgrade.mjs --apply` sets it. A brain without it counts as version 1.
+- `index_split_kb` (optional): the size, in KB, at which INDEX.md splits into section indexes. Default 32. See [Large brains](#large-brains).
 
 `brain.json` is the source for the parts of AGENTS.md that repeat it: the `# <name> brain` heading, the purpose quoted under "What this brain is for", the `Sections (from \`brain.json\`)` line, a `Projects (from \`brain.json\`)` line when there are projects, the skill list under Skills, and the name of the scheduled task under Start the day (and the heading of `.github/copilot-instructions.md`). `node scripts/index.mjs`, and every script that rebuilds the index, updates those parts after a change to `brain.json`; `node scripts/sync-agents.mjs` does only that (dry run first, `--apply` to write). Each part is found by its shape, so the rest of AGENTS.md is never touched, and a part the user rewrote is reported and left alone. The skill list keeps its order and labels; a new skill goes last. `validate.mjs` warns when those parts are behind `brain.json`.
 
@@ -229,17 +234,30 @@ Plain ES modules for Node 18 or later, no dependencies. Everything they do, an a
 | `node scripts/move-to-project.mjs <project> --from <section> [--into <subfolder>] [--tasks] [--apply]` | Move notes and to-dos into a project. Shows what it would do until `--apply`. |
 | `node scripts/transcript.mjs <file.vtt\|file.txt> [--json] [--out <file>]` | Clean a meeting transcript (Teams .vtt or .txt) into `HH:MM:SS Speaker: text` lines, words unchanged. `--json` adds duration, speakers and commitment candidates. |
 | `node scripts/start-day.mjs [YYYY-MM-DD]` | Create the day's daily note. |
-| `node scripts/index.mjs` | Rebuild INDEX.md from the notes. |
+| `node scripts/index.mjs` | Rebuild INDEX.md from the notes, and in a large brain the section indexes in `index/`. |
+| `node scripts/upgrade.mjs [--apply] [--overwrite <path>] [--show <path>] [--from <folder>]` | Bring the scripts and skills up to date with this repo and print the CHANGELOG.md steps since the brain's version. Shows what it would change until `--apply`; a file the user changed stays unless named with `--overwrite`. |
 | `node scripts/validate.mjs` | Check frontmatter, sections and links. Exits 1 on errors. |
 | `node scripts/sync-agents.mjs [--apply]` | Update the parts of AGENTS.md that repeat `brain.json`. `index.mjs` does this by itself; this shows the change first. |
 | `node scripts/fix-daily-todos.mjs [--apply]` | Turn the to-dos older daily notes copied from TASKS.md as checkboxes into plain bullets. Leaves TASKS.md, the user's own checkboxes and copies ticked while the task is still open alone. Shows what it would change until `--apply`. |
 | `node scripts/fix-links.mjs [--apply]` | Rewrite `[[links]]` that name only a title as `[[file-name|Title]]`, keeping any heading and shown text. Shows what it would change until `--apply`; leaves code, embeds, dead links and links that could mean two notes alone. |
 
+## Large brains
+
+INDEX.md is rebuilt from the notes, so it grows with them. Once the single-file INDEX.md would pass 32 KB (or `index_split_kb` in `brain.json`), `node scripts/index.mjs` splits it:
+
+- **INDEX.md** keeps what an agent needs first: the Projects table, Open Tasks, a `## Sections` table with one line per section (name, note count, last update, link to its index), the 20 newest notes (archived projects left out) and Key Themes.
+- **`index/<section>.md`**, one per section: every note in the section, the same columns the single INDEX.md had, with a `##` heading per subfolder in a project. An archived project lists its notes under a line saying it's read only. Notes filed outside a known section go in `index/_not-in-a-section.md`.
+- **`index/daily.md`**: the newest 90 daily notes (INDEX.md alone lists 30).
+
+Each index file says at the top that `node scripts/index.mjs` builds it, and links back to INDEX.md. Never edit them by hand: every run rewrites them, and removes an index file it made for a section that's gone. A file you put in `index/` yourself, without that line, is left alone. Below the limit, the script writes one INDEX.md, as before, and removes the index files it made.
+
+An agent reads INDEX.md first, then opens only the section indexes the question needs. `validate.mjs` warns when any of these files is behind the notes.
+
 ## Rules every agent follows
 
 From `AGENTS.md`, in short:
 
-1. Read `INDEX.md` first.
+1. Read `INDEX.md` first (and, in a large brain, the section indexes it links).
 2. Answer from the notes, name the notes used, and say "This brain doesn't have that yet." rather than filling a gap from memory.
 3. File what's worth keeping, adding to an existing note before making a second one.
 4. Update `INDEX.md` after every write.
@@ -250,4 +268,4 @@ From `AGENTS.md`, in short:
 
 ## Versioning
 
-A change that breaks existing brains raises `schema_version`. Adding an optional field or a new skill does not. Projects, `owner`, subfolders, `outputs/`, the where-work-lives fields and the higher section limit are all optional additions, so a brain that uses them is still `schema_version: 1`.
+A change that breaks existing brains raises `schema_version`. Adding an optional field or a new skill does not. Changes to the scripts and skills raise `format_version` instead, with a section in [CHANGELOG.md](CHANGELOG.md) that says what changed and the steps an agent takes to bring an older brain up to date; `node scripts/upgrade.mjs` does the file part. Projects, `owner`, subfolders, `outputs/`, the where-work-lives fields and the higher section limit are all optional additions, so a brain that uses them is still `schema_version: 1`.

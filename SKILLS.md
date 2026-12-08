@@ -1,6 +1,6 @@
 # Skills
 
-Ten skills ship with every brain. Each works offline, from the files alone. Say what you want in plain words; the agent picks the skill.
+Eleven skills ship with every brain. Each works offline, from the files alone. Say what you want in plain words; the agent picks the skill.
 
 | Skill | What it does | Try saying |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ Ten skills ship with every brain. Each works offline, from the files alone. Say 
 | [summarize-section](starter-brain/skills/summarize-section/SKILL.md) | A one-page brief on everything in one section. | "Summarize the decisions section." |
 | [tidy-brain](starter-brain/skills/tidy-brain/SKILL.md) | Finds broken frontmatter, misfiled notes, dead links, duplicates and a stale index, and fixes what it can. | "Tidy the brain." |
 | [projects](starter-brain/skills/projects/SKILL.md) | Starts, lists and archives projects, and moves notes and to-dos into one after showing you the move. | "Start a project called Project Alpha." |
+| [upgrade-brain](starter-brain/skills/upgrade-brain/SKILL.md) | Brings the brain's scripts and skills up to date with this repo, shows what would change first, leaves files you changed alone unless you agree, then walks the CHANGELOG.md steps since the brain's version. | "Bring this brain up to date from github.com/BlackOpsCenter/blackops-brain-format." |
 
 ## A short example
 

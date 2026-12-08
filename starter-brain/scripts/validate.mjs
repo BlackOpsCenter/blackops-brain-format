@@ -2,7 +2,7 @@
 // Check every note's frontmatter, its section and its [[links]]. Usage: node scripts/validate.mjs
 import fs from 'node:fs'
 import path from 'node:path'
-import { ROOT, SECTIONS_DIR, DAILY_DIR, MAX_SECTIONS, GENERAL, readBrain, listNotes, noteTitle, buildIndex, taskHeadings, findProject, linkTargets, resolveLink, findLinks, parseLink, dailyTaskCopies, syncAgents } from './lib.mjs'
+import { ROOT, SECTIONS_DIR, DAILY_DIR, MAX_SECTIONS, GENERAL, readBrain, listNotes, noteTitle, buildIndexes, staleIndexFiles, taskHeadings, findProject, linkTargets, resolveLink, findLinks, parseLink, dailyTaskCopies, syncAgents } from './lib.mjs'
 
 const brain = readBrain()
 const notes = listNotes()
@@ -120,9 +120,19 @@ if (brain.projects.length) {
   }
 }
 
-const indexFile = path.join(ROOT, 'INDEX.md')
-const current = fs.existsSync(indexFile) ? fs.readFileSync(indexFile, 'utf8') : ''
-if (current !== buildIndex()) warnings.push('INDEX.md is out of date: run node scripts/index.mjs')
+// INDEX.md, and once the brain is large, the section indexes in index/.
+{
+  const { files } = buildIndexes()
+  const outOfDate = [...files].filter(([rel, text]) => {
+    const full = path.join(ROOT, rel)
+    return !fs.existsSync(full) || fs.readFileSync(full, 'utf8') !== text
+  }).map(([rel]) => rel)
+  const stale = staleIndexFiles(files)
+  if (outOfDate.length || stale.length) {
+    const names = [...outOfDate, ...stale]
+    warnings.push((names.length === 1 && names[0] === 'INDEX.md' ? 'INDEX.md is' : names.slice(0, 3).join(', ') + (names.length > 3 ? ' and ' + (names.length - 3) + ' more' : '') + (names.length === 1 ? ' is' : ' are')) + ' out of date: run node scripts/index.mjs')
+  }
+}
 const agents = syncAgents({ write: false })
 if (agents.changed.length) warnings.push('AGENTS.md is out of date with brain.json (' + agents.changed.join(', ') + '): run node scripts/sync-agents.mjs --apply')
 

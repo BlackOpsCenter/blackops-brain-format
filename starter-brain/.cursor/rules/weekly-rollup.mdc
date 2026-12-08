@@ -20,7 +20,7 @@ A one-page view of the week the user can read, or copy into a status update, wit
 
 ## Procedure
 
-1. List the notes whose `updated` date falls in the week, from INDEX.md and the notes' frontmatter. Read each one.
+1. List the notes whose `updated` date falls in the week, from INDEX.md (in a large brain, its Newest notes table and the section indexes in `index/`) and the notes' frontmatter. Read each one.
 2. Read the week's daily notes and TASKS.md.
 3. Create the rollup with `node scripts/new-note.mjs` in section daily, title "Week <YYYY>-W<week number>", tags weekly, and a body with:
    - **Highlights**: three to five lines on what moved.
