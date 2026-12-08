@@ -402,8 +402,91 @@ export function isTranscriptFolder(subfolder) {
   return subfolder.split('/').includes('transcripts')
 }
 
-// The whole INDEX.md, built from the files alone, so running it twice gives the same text.
-export function buildIndex() {
+// INDEX.md grows with every note, and an agent reads it first. Once the whole file would pass this
+// size, each section's notes move to a file of their own in index/, and INDEX.md keeps the map:
+// the projects, the open tasks, one line per section and the newest notes. brain.json can set
+// "index_split_kb" to change the size for one brain.
+export const INDEX_DIR = 'index'
+export const INDEX_SPLIT_KB = 32
+// How many daily notes INDEX.md lists, and how many index/daily.md lists once the index is split.
+export const DAILY_IN_INDEX = 30
+export const DAILY_IN_DAILY_INDEX = 90
+export const NEWEST_IN_INDEX = 20
+// The line every file in index/ carries, so the script only ever removes files it wrote.
+export const INDEX_MARK = 'Built by node scripts/index.mjs from the notes. Do not edit it by hand.'
+const STRAY_INDEX = '_not-in-a-section'
+
+export function indexSplitBytes(brain = readBrain()) {
+  const kb = Number(brain.index_split_kb)
+  return Math.round((Number.isFinite(kb) && kb > 0 ? kb : INDEX_SPLIT_KB) * 1024)
+}
+
+// Where a section's own index lives once the index is split, from the brain folder.
+export function sectionIndexPath(section) {
+  return INDEX_DIR + '/' + section + '.md'
+}
+
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many)
+
+function noteTable(list) {
+  const out = ['| Title | Path | Summary |', '|-------|------|---------|']
+  for (const n of list) out.push('| ' + cell(noteTitle(n)) + ' | ' + n.path + ' | ' + cell(n.data && n.data.summary) + ' |')
+  out.push('')
+  return out
+}
+
+function latestUpdate(list) {
+  const dates = list.map((n) => String((n.data && n.data.updated) || '')).filter((d) => DATE_ONLY.test(d)).sort()
+  return dates.length ? dates[dates.length - 1] : ''
+}
+
+// The notes of one section, as INDEX.md lists them: a table, or one per subfolder in a project.
+// sub is the heading level for a project's subfolders.
+// full lists an archived project's notes too, under a read-only line (a section index has room for them).
+function sectionBody(brain, section, list, sub, full = false) {
+  const out = []
+  const p = projectFor(brain, section)
+  if (p && isArchived(p) && full && list.length) out.push('_Archived: read only. Its notes stay as they were._', '')
+  else if (p && isArchived(p)) return ['_Archived. ' + plural(list.length, 'note', 'notes') + ' in sections/' + section + '/._', '']
+  if (!list.length) return ['_No notes yet._', '']
+  if (!p) return noteTable(list)
+  const subfolders = [...new Set(list.map((n) => n.subfolder))].sort((a, b) => (a === '' ? -1 : b === '' ? 1 : a.localeCompare(b)))
+  for (const s of subfolders) {
+    const inSub = list.filter((n) => n.subfolder === s)
+    if (isTranscriptFolder(s)) {
+      out.push('_' + plural(inSub.length, 'transcript', 'transcripts') + ' in ' + s + '/._', '')
+      continue
+    }
+    if (s) out.push(sub + ' ' + s, '')
+    out.push(...noteTable(inSub))
+  }
+  return out
+}
+
+// Every section in INDEX.md order: shared sections, then projects, then notes in no known section.
+function indexSections(brain, sectionNotes) {
+  const projectSections = new Set(brain.projects.map((p) => p.section))
+  const out = []
+  for (const s of brain.sections) if (!projectSections.has(s)) out.push({ section: s, project: null, notes: sectionNotes.filter((n) => n.folder === s) })
+  for (const p of brain.projects) {
+    if (!brain.sections.includes(p.section)) continue
+    out.push({ section: p.section, project: p, notes: sectionNotes.filter((n) => n.folder === p.section) })
+  }
+  const stray = sectionNotes.filter((n) => !brain.sections.includes(n.folder))
+  if (stray.length) out.push({ section: null, project: null, notes: stray })
+  return out
+}
+
+function indexHeading(s) {
+  if (!s.section) return 'Not in a known section'
+  return s.project ? 'Project: ' + projectName(s.project) + ' (' + s.section + ')' : s.section
+}
+
+// Every index file, built from the files alone, so running it twice gives the same text:
+// { split, files } where files maps a path from the brain folder to its text. INDEX.md is always
+// there; index/<section>.md and index/daily.md only once the index is split.
+export function buildIndexes() {
   const brain = readBrain()
   const notes = listNotes()
   const sectionNotes = notes.filter((n) => n.folder !== DAILY_DIR)
@@ -411,113 +494,143 @@ export function buildIndex() {
   const daily = notes
     .filter((n) => n.folder === DAILY_DIR)
     .sort((a, b) => dailyDate(b).localeCompare(dailyDate(a)) || b.path.localeCompare(a.path))
-  const dates = notes.map((n) => (n.data && n.data.updated) || '').filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort()
-  const updated = dates.length ? dates[dates.length - 1] : String(brain.ejected_at || '').slice(0, 10)
-
-  const out = []
-  out.push('# Brain: ' + brain.name, '')
-  out.push('> ' + notes.length + (notes.length === 1 ? ' note' : ' notes') + ' in ' + brain.sections.length + (brain.sections.length === 1 ? ' section' : ' sections') + '. Updated ' + updated + '.')
-  out.push('> Purpose: ' + brain.purpose, '')
-  out.push('## How to use this brain', '')
-  out.push('Read this file first. Open the notes below that match the question and answer from them. After you add or change a note, update this file, or run: node scripts/index.mjs', '')
-
+  const updated = latestUpdate(notes) || String(brain.ejected_at || '').slice(0, 10)
+  const sections = indexSections(brain, sectionNotes)
   const tasks = listTasks(brain)
-  if (brain.projects.length) {
-    out.push('## Projects', '')
-    out.push('| Project | Section | Status | Notes | Open tasks |', '|---------|---------|--------|-------|------------|')
-    for (const p of brain.projects) {
-      const count = sectionNotes.filter((n) => n.folder === p.section).length
-      const open = tasks.filter((t) => t.project === p.section).length
-      out.push('| ' + cell(projectName(p)) + ' | ' + p.section + ' | ' + (p.status || 'active') + ' | ' + count + ' | ' + open + ' |')
-    }
-    out.push('')
-  }
 
-  out.push('## Open Tasks', '')
-  if (!brain.projects.length) {
-    out.push(...(tasks.length ? tasks.map((t) => taskBullet(t.line)) : ['None.']), '')
-  } else {
-    if (!tasks.length) out.push('None.', '')
-    for (const g of groupTasks(brain, tasks)) {
-      if (!g.tasks.length) continue
-      out.push('### ' + g.name, '', ...g.tasks.map((t) => taskBullet(t.line)), '')
-    }
-  }
-
-  out.push('## Manifest', '')
-  const projectSections = new Set(brain.projects.map((p) => p.section))
-  const table = (list) => {
-    out.push('| Title | Path | Summary |', '|-------|------|---------|')
-    for (const n of list) out.push('| ' + cell(noteTitle(n)) + ' | ' + n.path + ' | ' + cell(n.data && n.data.summary) + ' |')
-    out.push('')
-  }
-  for (const section of brain.sections) {
-    if (projectSections.has(section)) continue
-    out.push('### ' + section, '')
-    const inSection = sectionNotes.filter((n) => n.folder === section)
-    if (!inSection.length) {
-      out.push('_No notes yet._', '')
-      continue
-    }
-    table(inSection)
-  }
-  for (const p of brain.projects) {
-    if (!brain.sections.includes(p.section)) continue
-    const inProject = sectionNotes.filter((n) => n.folder === p.section)
-    out.push('### Project: ' + projectName(p) + ' (' + p.section + ')', '')
-    if (isArchived(p)) {
-      out.push('_Archived. ' + inProject.length + (inProject.length === 1 ? ' note' : ' notes') + ' in sections/' + p.section + '/._', '')
-      continue
-    }
-    if (!inProject.length) {
-      out.push('_No notes yet._', '')
-      continue
-    }
-    const subfolders = [...new Set(inProject.map((n) => n.subfolder))].sort((a, b) => (a === '' ? -1 : b === '' ? 1 : a.localeCompare(b)))
-    for (const sub of subfolders) {
-      const list = inProject.filter((n) => n.subfolder === sub)
-      if (isTranscriptFolder(sub)) {
-        out.push('_' + list.length + (list.length === 1 ? ' transcript' : ' transcripts') + ' in ' + sub + '/._', '')
-        continue
+  const head = (howTo) => {
+    const out = []
+    out.push('# Brain: ' + brain.name, '')
+    out.push('> ' + plural(notes.length, 'note', 'notes') + ' in ' + plural(brain.sections.length, 'section', 'sections') + '. Updated ' + updated + '.')
+    out.push('> Purpose: ' + brain.purpose, '')
+    out.push('## How to use this brain', '')
+    out.push(howTo, '')
+    if (brain.projects.length) {
+      out.push('## Projects', '')
+      out.push('| Project | Section | Status | Notes | Open tasks |', '|---------|---------|--------|-------|------------|')
+      for (const p of brain.projects) {
+        const count = sectionNotes.filter((n) => n.folder === p.section).length
+        const open = tasks.filter((t) => t.project === p.section).length
+        out.push('| ' + cell(projectName(p)) + ' | ' + p.section + ' | ' + (p.status || 'active') + ' | ' + count + ' | ' + open + ' |')
       }
-      if (sub) out.push('#### ' + sub, '')
-      table(list)
+      out.push('')
     }
-  }
-  const stray = sectionNotes.filter((n) => !brain.sections.includes(n.folder))
-  if (stray.length) {
-    out.push('### Not in a known section', '')
-    table(stray)
-  }
-
-  out.push('### daily', '')
-  if (!daily.length) {
-    out.push('_No daily notes yet._', '')
-  } else {
-    out.push('| Title | Path | Summary |', '|-------|------|---------|')
-    for (const n of daily.slice(0, 30)) out.push('| ' + cell(noteTitle(n)) + ' | ' + n.path + ' | ' + cell(n.data && n.data.summary) + ' |')
-    if (daily.length > 30) out.push('', '_' + (daily.length - 30) + ' older daily notes are in daily/._')
-    out.push('')
+    out.push('## Open Tasks', '')
+    if (!brain.projects.length) {
+      out.push(...(tasks.length ? tasks.map((t) => taskBullet(t.line)) : ['None.']), '')
+    } else {
+      if (!tasks.length) out.push('None.', '')
+      for (const g of groupTasks(brain, tasks)) {
+        if (!g.tasks.length) continue
+        out.push('### ' + g.name, '', ...g.tasks.map((t) => taskBullet(t.line)), '')
+      }
+    }
+    return out
   }
 
-  out.push('## Key Themes', '')
-  const counts = new Map()
-  for (const n of notes) {
-    const tags = n.data && Array.isArray(n.data.tags) ? n.data.tags : []
-    for (const t of tags) counts.set(t, (counts.get(t) || 0) + 1)
+  const themes = () => {
+    const counts = new Map()
+    for (const n of notes) {
+      const tags = n.data && Array.isArray(n.data.tags) ? n.data.tags : []
+      for (const t of tags) counts.set(t, (counts.get(t) || 0) + 1)
+    }
+    const top = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 15)
+    return ['## Key Themes', '', ...(top.length ? top.map(([t, c]) => '- ' + t + ' (' + c + ')') : ['None yet.'])]
   }
-  const top = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 15)
-  out.push(...(top.length ? top.map(([t, c]) => '- ' + t + ' (' + c + ')') : ['None yet.']))
-  return out.join('\n') + '\n'
+
+  const dailyTable = (limit) => {
+    if (!daily.length) return ['_No daily notes yet._', '']
+    const out = noteTable(daily.slice(0, limit))
+    if (daily.length > limit) {
+      out.pop()
+      out.push('', '_' + (daily.length - limit) + ' older daily notes are in daily/._', '')
+    }
+    return out
+  }
+
+  // One file, every note in it.
+  const single = head('Read this file first. Open the notes below that match the question and answer from them. After you add or change a note, update this file, or run: node scripts/index.mjs')
+  single.push('## Manifest', '')
+  for (const s of sections) single.push('### ' + indexHeading(s), '', ...sectionBody(brain, s.section, s.notes, '####'))
+  single.push('### daily', '', ...dailyTable(DAILY_IN_INDEX))
+  single.push(...themes())
+  const singleText = single.join('\n') + '\n'
+  if (Buffer.byteLength(singleText, 'utf8') <= indexSplitBytes(brain)) return { split: false, files: new Map([['INDEX.md', singleText]]) }
+
+  // Split: INDEX.md keeps the map, and each section's notes go in index/<section>.md.
+  const files = new Map()
+  const mark = (line) => ['> ' + line, '> ' + INDEX_MARK + ' Paths are from the brain folder. [INDEX.md](../INDEX.md) has the open tasks and every section.', '']
+  const rows = []
+  for (const s of sections) {
+    const file = s.section ? sectionIndexPath(s.section) : INDEX_DIR + '/' + STRAY_INDEX + '.md'
+    const where = s.section ? 'sections/' + s.section + '/' : 'folders that are not a section in brain.json'
+    const text = [
+      '# Index: ' + indexHeading(s).replace(/^Project: /, ''),
+      '',
+      ...mark('Brain: ' + brain.name + '. ' + plural(s.notes.length, 'note', 'notes') + ' in ' + where + '.' + (latestUpdate(s.notes) ? ' Updated ' + latestUpdate(s.notes) + '.' : '')),
+      ...sectionBody(brain, s.section, s.notes, '##', true),
+    ]
+    files.set(file, text.join('\n').replace(/\n+$/, '') + '\n')
+    const name = s.section ? s.section + (s.project ? ' (project' + (isArchived(s.project) ? ', archived' : '') + ')' : '') : 'not in a known section'
+    rows.push('| ' + cell(name) + ' | ' + s.notes.length + ' | ' + (latestUpdate(s.notes) || '-') + ' | [' + file + '](' + file + ') |')
+  }
+  const dailyFile = INDEX_DIR + '/daily.md'
+  files.set(dailyFile, ['# Index: daily', '', ...mark('Brain: ' + brain.name + '. ' + plural(daily.length, 'daily note', 'daily notes') + ' in daily/, newest first.'), ...dailyTable(DAILY_IN_DAILY_INDEX)].join('\n').replace(/\n+$/, '') + '\n')
+  rows.push('| daily | ' + daily.length + ' | ' + (daily.length ? dailyDate(daily[0]).slice(0, 10) || '-' : '-') + ' | [' + dailyFile + '](' + dailyFile + ') |')
+
+  const map = head(
+    'Read this file first. This brain is large, so each section lists its notes in a file of its own in `index/`. Pick the sections that match the question from the Sections table below, open their index files, then open the notes they point to and answer from them. After you add or change a note, run: node scripts/index.mjs (it rebuilds this file and the files in `index/`; do not edit them by hand).'
+  )
+  map.push('## Sections', '', '| Section | Notes | Updated | Index |', '|---------|-------|---------|-------|', ...rows, '')
+  map.push('## Newest notes', '')
+  const archived = new Set(brain.projects.filter(isArchived).map((p) => p.section))
+  const newest = sectionNotes
+    .filter((n) => !archived.has(n.folder))
+    .sort((a, b) => String((b.data && b.data.updated) || '').localeCompare(String((a.data && a.data.updated) || '')) || a.path.localeCompare(b.path))
+    .slice(0, NEWEST_IN_INDEX)
+  if (!newest.length) map.push('_No notes yet._', '')
+  else {
+    map.push('| Title | Path | Updated | Summary |', '|-------|------|---------|---------|')
+    for (const n of newest) map.push('| ' + cell(noteTitle(n)) + ' | ' + n.path + ' | ' + cell(n.data && n.data.updated) + ' | ' + cell(n.data && n.data.summary) + ' |')
+    map.push('')
+  }
+  map.push(...themes())
+  files.set('INDEX.md', map.join('\n') + '\n')
+  return { split: true, files: new Map([['INDEX.md', files.get('INDEX.md')], ...[...files].filter(([k]) => k !== 'INDEX.md')]) }
+}
+
+// INDEX.md alone, as buildIndexes() makes it.
+export function buildIndex() {
+  return buildIndexes().files.get('INDEX.md')
+}
+
+// Files in index/ that this script wrote and that the current notes no longer call for.
+export function staleIndexFiles(files = buildIndexes().files) {
+  const dir = path.join(ROOT, INDEX_DIR)
+  if (!fs.existsSync(dir)) return []
+  return fs
+    .readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isFile() && e.name.endsWith('.md'))
+    .map((e) => INDEX_DIR + '/' + e.name)
+    .filter((rel) => !files.has(rel) && fs.readFileSync(path.join(ROOT, rel), 'utf8').includes(INDEX_MARK))
+    .sort()
 }
 
 export function writeIndex() {
-  const text = buildIndex()
-  fs.writeFileSync(path.join(ROOT, 'INDEX.md'), text)
+  const { files } = buildIndexes()
+  for (const [rel, text] of files) {
+    const full = path.join(ROOT, rel)
+    fs.mkdirSync(path.dirname(full), { recursive: true })
+    if (!fs.existsSync(full) || fs.readFileSync(full, 'utf8') !== text) fs.writeFileSync(full, text)
+  }
+  // Take away the section indexes this script wrote before and no longer needs. Anything else in index/ stays.
+  for (const rel of staleIndexFiles(files)) fs.unlinkSync(path.join(ROOT, rel))
+  const dir = path.join(ROOT, INDEX_DIR)
+  if (fs.existsSync(dir) && !fs.readdirSync(dir).length) fs.rmdirSync(dir)
   // AGENTS.md repeats a few things from brain.json; keep them in step whenever the index is rebuilt.
   const agents = syncAgents()
   if (agents.changed.length) console.log('AGENTS.md updated from brain.json: ' + agents.changed.join(', ') + '.')
-  return text
+  return files.get('INDEX.md')
 }
 
 // The parts of AGENTS.md (and .github/copilot-instructions.md) that come from brain.json: the name, the
@@ -535,6 +648,7 @@ const SKILL_LABELS = {
   'summarize-section': 'Summarize a section',
   'tidy-brain': 'Tidy the brain',
   projects: 'Projects',
+  'upgrade-brain': 'Upgrade the brain',
 }
 const SKILL_PATHS = {
   all: '.github/skills/{s}/SKILL.md',

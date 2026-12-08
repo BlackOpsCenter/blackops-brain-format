@@ -1,0 +1,545 @@
+{
+  "format_version": 2,
+  "repo": "https://github.com/BlackOpsCenter/blackops-brain-format",
+  "files": [
+    {
+      "path": ".claude/skills/answer-from-brain/SKILL.md",
+      "sha256": "0396ed4677da08cc50b5813cf15d1395d05e2685e57eba699fa566b432245835",
+      "previous": [
+        "a5a379b68ec8f2ee88ddf33f39b65f9ad6716c7c6695b70ffc6556769c23135b",
+        "aee3765bd94938731c0f15d9e7b56178e4b2acd6bf0c0d55978e5dea009e0c3a",
+        "f1df2159f81882d656456e69721074759d8383bc1ef0f218598decfa0ebc9642"
+      ],
+      "skill": "answer-from-brain"
+    },
+    {
+      "path": ".claude/skills/daily-note/SKILL.md",
+      "sha256": "7162d0a396fa5a601209a0cb2094e86438c1bd9e073ba9be05716a7317d9c1ce",
+      "previous": [
+        "358f4de3f8c312cea7eb99c78e504c47090754b0067845a726b06b4a9dce1b97",
+        "37a41267102d37d1840517c676e6d59d908f488af79eff8261d29b28832bdeee",
+        "dd7b1e581b3727061f514f39e8013e0476af8b339a75846cd194b75bd75cea25"
+      ],
+      "skill": "daily-note"
+    },
+    {
+      "path": ".claude/skills/file-a-note/SKILL.md",
+      "sha256": "118c13083a0f58c70e5aff5502c6ff55f599281b3abfa1a5856fa8283d5a7363",
+      "previous": [
+        "214e6bd6a088e0bd221ce4482a1922fb0d3a7b39e5da4de94331636e4a9d0355",
+        "aa626ef67e15b49edaa1441ac320a8e89906853219fd124931794910f0c5fcbe",
+        "cbf1ba0c80497d1ea9f7a9e61c6270f3ca36e0526d78ea2edbf48acab68766e8"
+      ],
+      "skill": "file-a-note"
+    },
+    {
+      "path": ".claude/skills/log-a-meeting/SKILL.md",
+      "sha256": "9938e71f119159452f9742e1c1e8c3fb26f28b6905db2792fe81ec6d818b073f",
+      "previous": [
+        "100aece566615ddfc8838d33c9980cdd442e4aad2d5656015dbe6eaee7c6267e",
+        "a56fa226800c640ec934880f2fec1a4c8199427ca00f762571d355a83bb25653",
+        "fb4d81cbb5bfb054fb0dfe337ed3202725d8658adb259bd34c9ced39dc9b96ab"
+      ],
+      "skill": "log-a-meeting"
+    },
+    {
+      "path": ".claude/skills/log-a-transcript/SKILL.md",
+      "sha256": "571eb7f10f0ffdb525619ac2b81b5729e5ee4b232b795b12bf063e1b98bc21bd",
+      "previous": [
+        "a560e81b7101a8982665b7feeb1df1b527f9ad92691946c5b385c389c2850e46"
+      ],
+      "skill": "log-a-transcript"
+    },
+    {
+      "path": ".claude/skills/projects/SKILL.md",
+      "sha256": "1ecc690b961cdba33c6c186799f3328be901acb99296b878115a8c32bd2e6b78",
+      "previous": [
+        "982bb148e536b9442d4e14e81550094a91af4266ac42f836380b21e2295bdf18",
+        "dd57afdb28745d479c48f62892bbbe2ed5859f79451d9f07b7d9b7de01e7345c"
+      ],
+      "skill": "projects"
+    },
+    {
+      "path": ".claude/skills/summarize-section/SKILL.md",
+      "sha256": "26dd99170756c44ddd35a4997408e3748403ac34d622c1c7b485e81b10c6022a",
+      "previous": [
+        "f72bb86ebd27e78e63dd9cbd98993df6022c5c449d75873557266c5db031b297"
+      ],
+      "skill": "summarize-section"
+    },
+    {
+      "path": ".claude/skills/tasks/SKILL.md",
+      "sha256": "c572f032093edf43b1abdc50bb2683145da142fb1eaba8ec20d601c4f861921e",
+      "previous": [
+        "6e8a68225536da7d26a4062f36cd063045106ef1585075e1f96d8972bd91317a",
+        "ab688e449f2b6eb3fade83cb83b468efd94255f9e7391add78b8dda037b6fe8a"
+      ],
+      "skill": "tasks"
+    },
+    {
+      "path": ".claude/skills/tidy-brain/SKILL.md",
+      "sha256": "f49e8b4eab904ae7e47a4501735cb6d35fc5fab725a4c90ccfaa808152eeb6d5",
+      "previous": [
+        "2e007cabf5637d921efb589de0a1c838751ae10a87ca17373762b1b9e715140d",
+        "44c9f0c2ef95a8e219d70ec64390b11f1984534f91fc1caade19bf471ab24ccd",
+        "6e24947f172bbd4b8faf4ad702a5662d7c0897c085677a150dd81c0e1bc97cfd",
+        "b32a6df6aebd64b8f9e8e3e338adfb464a506110211fcae810932aa9430c2b78"
+      ],
+      "skill": "tidy-brain"
+    },
+    {
+      "path": ".claude/skills/upgrade-brain/SKILL.md",
+      "sha256": "d843e2aa825646a3b84522f2118d472080f33157a5efa71319bda84bd58e51a1",
+      "previous": [],
+      "skill": "upgrade-brain"
+    },
+    {
+      "path": ".claude/skills/weekly-rollup/SKILL.md",
+      "sha256": "a2dc814edf07f419a29fd7dbc91aa1c6c9ff410aac06ba442223445a6c77275f",
+      "previous": [
+        "a6e45826f1f3c7ce4ab8af8a672e0d9f5cdf80fd12ca0438e8f05fd81be9000c",
+        "de233e5424564111c0c9b522925be82f4e5b0da4285eeec96f38347cbd34206f"
+      ],
+      "skill": "weekly-rollup"
+    },
+    {
+      "path": ".cursor/rules/answer-from-brain.mdc",
+      "sha256": "145578bbbded26de6d880dccf79c658250a58acac887ac513d6ff315b7dbc230",
+      "previous": [
+        "013b9db87bff655dcb39cde7908fa89bd600df69d0a92e983bb9f71f0b0b0e3e",
+        "05b8c1074101082dc7eaadb1031f2bb70a05a9a26a70db0452ad560b5c205980",
+        "792a91530cf24c59cb0cf5a75cbc9d28085fc76d8a92d11d19526a0b2d787007"
+      ],
+      "skill": "answer-from-brain"
+    },
+    {
+      "path": ".cursor/rules/daily-note.mdc",
+      "sha256": "80009ddf590b400988afebb82d8d27f9d4ed6a700415b82c908c62d3a611c2e0",
+      "previous": [
+        "0ed316c49e52d8baa1ed0d886fc2e4cf4148587e3682da318d493360420e9852",
+        "d8cb26ed63608d22617d6b75d707cd219378ea9f36db8ff8b6d818b3e4e034ad",
+        "ed7c63d64f9e375e3e257621ea8ab861785409d792c434d40902421e94415740"
+      ],
+      "skill": "daily-note"
+    },
+    {
+      "path": ".cursor/rules/file-a-note.mdc",
+      "sha256": "b04a059b4e139d8c49596182ee37715c6d3e7c313eb06b7aa356b9f6d5bc131b",
+      "previous": [
+        "32662451151f67f652e61576e95a23c15d00b2504e733325593b3a96d94064b8",
+        "7085f420155429aaf415e49505704e29e9c2c64c4cd3ede9f9d2e86bf86ef33f",
+        "cc292e4f77222f5bf824fb76da8cf7629cd1108a722e0a1a3ad2e8a1d3b6ad89"
+      ],
+      "skill": "file-a-note"
+    },
+    {
+      "path": ".cursor/rules/log-a-meeting.mdc",
+      "sha256": "e858112bfd5b7b53e129fa47a5adf7020df882dadf1d49056cdd47eb3d5a0fe5",
+      "previous": [
+        "467d91d2aac0596d7e23c60ae4d16ce203a7a0b6cd86d431bedeb49702fd0a25",
+        "8a7e1cf45eceb11a039bcbb93a0a08680e8075b24d1abf0f919cf3c47fcbba01",
+        "96c3ef9a0c3f37303d5d7617d4b96e47411f4754bf8a0b564d12329a042d418a"
+      ],
+      "skill": "log-a-meeting"
+    },
+    {
+      "path": ".cursor/rules/log-a-transcript.mdc",
+      "sha256": "32068f3948aee9da81860b9e9096a6b3f61ee9fefb22d4878e77890fc9f40784",
+      "previous": [
+        "78a163cdfb59e6f60ce70729a119e64650c6f7140921c59adbae31e55960acc7"
+      ],
+      "skill": "log-a-transcript"
+    },
+    {
+      "path": ".cursor/rules/projects.mdc",
+      "sha256": "82b17e6ba55ac5f5ac41f56e9f2d98d104f68d60dcbbf905b7d342a416a4ccdb",
+      "previous": [
+        "474c2a5b6fca11cf8487a3f366582bcefa882afdaf289c05f2ce24cd6e25bfba",
+        "9f80a15a722a70453b181853ad4c359449dbf3a8ae728b27f0a1a4119f50ce5e"
+      ],
+      "skill": "projects"
+    },
+    {
+      "path": ".cursor/rules/summarize-section.mdc",
+      "sha256": "968e2b16dd088f63b1ec44696232fa1c59187e58a338eed5885f863bebd3a6e4",
+      "previous": [
+        "47c7409626cd52fb5ae63c0184b5619db7f75ebf10ee5453ad4b7ac87ee431c7"
+      ],
+      "skill": "summarize-section"
+    },
+    {
+      "path": ".cursor/rules/tasks.mdc",
+      "sha256": "e394755f064d9604c8d723bd5b61c5a2ed5981d36a43f2dc3eb03fc8cc33a218",
+      "previous": [
+        "41291577174c18633f6fb284492cbd6dacafd48fb01c9d0bba8ea72144841c63",
+        "ba87891e578f7827a3dea9a10742283906fcfb491f120fc870dbc9ef7e70f041"
+      ],
+      "skill": "tasks"
+    },
+    {
+      "path": ".cursor/rules/tidy-brain.mdc",
+      "sha256": "6031ae051ebad79012e1b6953d022091332b4fedddb3d3cb1bc4eba99d02e08d",
+      "previous": [
+        "28b88ec76fdd5a5dbcfe5117b5a268cbbc087c96c3c46fb3f6b39f949ef6eef8",
+        "84c3bdff22730962c45793c9c64acc15eb69b77dd8a3b6f133d27b469940991c",
+        "d903b9f909b63c1ba8409e30cb9cbdfc2682865fbef9104ecbc538a82a69fc73",
+        "fb83b9dc7d2d8c6941c4f4be02ed209a7d7f025bb9f7201dc6f707033fd787f6"
+      ],
+      "skill": "tidy-brain"
+    },
+    {
+      "path": ".cursor/rules/upgrade-brain.mdc",
+      "sha256": "c6c89f508e18261285061ee11d26f9d6bc3e4e7a45169493e5c86c5b2b6a8701",
+      "previous": [],
+      "skill": "upgrade-brain"
+    },
+    {
+      "path": ".cursor/rules/weekly-rollup.mdc",
+      "sha256": "cacb981cb3b55f944727e2ca985cdcc3b16494554f72a647c544428b1d1323ec",
+      "previous": [
+        "48d66f38cf639cacaf3fbb84879c857621520d677f5c1eaa8ae2b92be3a50106",
+        "670ed64e1eff31cf7f05f6d3ed35a4974dc0a8d689d906fcc38ee01a5e397681"
+      ],
+      "skill": "weekly-rollup"
+    },
+    {
+      "path": ".github/skills/answer-from-brain/SKILL.md",
+      "sha256": "0396ed4677da08cc50b5813cf15d1395d05e2685e57eba699fa566b432245835",
+      "previous": [
+        "a5a379b68ec8f2ee88ddf33f39b65f9ad6716c7c6695b70ffc6556769c23135b",
+        "aee3765bd94938731c0f15d9e7b56178e4b2acd6bf0c0d55978e5dea009e0c3a",
+        "f1df2159f81882d656456e69721074759d8383bc1ef0f218598decfa0ebc9642"
+      ],
+      "skill": "answer-from-brain"
+    },
+    {
+      "path": ".github/skills/daily-note/SKILL.md",
+      "sha256": "7162d0a396fa5a601209a0cb2094e86438c1bd9e073ba9be05716a7317d9c1ce",
+      "previous": [
+        "358f4de3f8c312cea7eb99c78e504c47090754b0067845a726b06b4a9dce1b97",
+        "37a41267102d37d1840517c676e6d59d908f488af79eff8261d29b28832bdeee",
+        "dd7b1e581b3727061f514f39e8013e0476af8b339a75846cd194b75bd75cea25"
+      ],
+      "skill": "daily-note"
+    },
+    {
+      "path": ".github/skills/file-a-note/SKILL.md",
+      "sha256": "118c13083a0f58c70e5aff5502c6ff55f599281b3abfa1a5856fa8283d5a7363",
+      "previous": [
+        "214e6bd6a088e0bd221ce4482a1922fb0d3a7b39e5da4de94331636e4a9d0355",
+        "aa626ef67e15b49edaa1441ac320a8e89906853219fd124931794910f0c5fcbe",
+        "cbf1ba0c80497d1ea9f7a9e61c6270f3ca36e0526d78ea2edbf48acab68766e8"
+      ],
+      "skill": "file-a-note"
+    },
+    {
+      "path": ".github/skills/log-a-meeting/SKILL.md",
+      "sha256": "9938e71f119159452f9742e1c1e8c3fb26f28b6905db2792fe81ec6d818b073f",
+      "previous": [
+        "100aece566615ddfc8838d33c9980cdd442e4aad2d5656015dbe6eaee7c6267e",
+        "a56fa226800c640ec934880f2fec1a4c8199427ca00f762571d355a83bb25653",
+        "fb4d81cbb5bfb054fb0dfe337ed3202725d8658adb259bd34c9ced39dc9b96ab"
+      ],
+      "skill": "log-a-meeting"
+    },
+    {
+      "path": ".github/skills/log-a-transcript/SKILL.md",
+      "sha256": "571eb7f10f0ffdb525619ac2b81b5729e5ee4b232b795b12bf063e1b98bc21bd",
+      "previous": [
+        "a560e81b7101a8982665b7feeb1df1b527f9ad92691946c5b385c389c2850e46"
+      ],
+      "skill": "log-a-transcript"
+    },
+    {
+      "path": ".github/skills/projects/SKILL.md",
+      "sha256": "1ecc690b961cdba33c6c186799f3328be901acb99296b878115a8c32bd2e6b78",
+      "previous": [
+        "982bb148e536b9442d4e14e81550094a91af4266ac42f836380b21e2295bdf18",
+        "dd57afdb28745d479c48f62892bbbe2ed5859f79451d9f07b7d9b7de01e7345c"
+      ],
+      "skill": "projects"
+    },
+    {
+      "path": ".github/skills/summarize-section/SKILL.md",
+      "sha256": "26dd99170756c44ddd35a4997408e3748403ac34d622c1c7b485e81b10c6022a",
+      "previous": [
+        "f72bb86ebd27e78e63dd9cbd98993df6022c5c449d75873557266c5db031b297"
+      ],
+      "skill": "summarize-section"
+    },
+    {
+      "path": ".github/skills/tasks/SKILL.md",
+      "sha256": "c572f032093edf43b1abdc50bb2683145da142fb1eaba8ec20d601c4f861921e",
+      "previous": [
+        "6e8a68225536da7d26a4062f36cd063045106ef1585075e1f96d8972bd91317a",
+        "ab688e449f2b6eb3fade83cb83b468efd94255f9e7391add78b8dda037b6fe8a"
+      ],
+      "skill": "tasks"
+    },
+    {
+      "path": ".github/skills/tidy-brain/SKILL.md",
+      "sha256": "f49e8b4eab904ae7e47a4501735cb6d35fc5fab725a4c90ccfaa808152eeb6d5",
+      "previous": [
+        "2e007cabf5637d921efb589de0a1c838751ae10a87ca17373762b1b9e715140d",
+        "44c9f0c2ef95a8e219d70ec64390b11f1984534f91fc1caade19bf471ab24ccd",
+        "6e24947f172bbd4b8faf4ad702a5662d7c0897c085677a150dd81c0e1bc97cfd",
+        "b32a6df6aebd64b8f9e8e3e338adfb464a506110211fcae810932aa9430c2b78"
+      ],
+      "skill": "tidy-brain"
+    },
+    {
+      "path": ".github/skills/upgrade-brain/SKILL.md",
+      "sha256": "d843e2aa825646a3b84522f2118d472080f33157a5efa71319bda84bd58e51a1",
+      "previous": [],
+      "skill": "upgrade-brain"
+    },
+    {
+      "path": ".github/skills/weekly-rollup/SKILL.md",
+      "sha256": "a2dc814edf07f419a29fd7dbc91aa1c6c9ff410aac06ba442223445a6c77275f",
+      "previous": [
+        "a6e45826f1f3c7ce4ab8af8a672e0d9f5cdf80fd12ca0438e8f05fd81be9000c",
+        "de233e5424564111c0c9b522925be82f4e5b0da4285eeec96f38347cbd34206f"
+      ],
+      "skill": "weekly-rollup"
+    },
+    {
+      "path": "scripts/fix-daily-todos.mjs",
+      "sha256": "a1fb625fdd5939098c08bc695768b4d27de92fa8c3ffe3bfe42229a8ca913362",
+      "previous": []
+    },
+    {
+      "path": "scripts/fix-links.mjs",
+      "sha256": "1f9993090746ff7247b7d5648c213bd7d56e178c66eefc6f5c34200ada8edeba",
+      "previous": []
+    },
+    {
+      "path": "scripts/index.mjs",
+      "sha256": "3474ea7f782269500ad758742275d2f005541a075dbd466c98f5a0ee6b24f762",
+      "previous": [
+        "3ea682c954c5fcc7e7893a9c20eaff748c9d8b81c55d08c4621af68a2a0a9555"
+      ]
+    },
+    {
+      "path": "scripts/lib.mjs",
+      "sha256": "4e28358037cb8eb9e06db735c335faab5f6a39c18410930bd3c968bff1392225",
+      "previous": [
+        "432e92499c1db2f825a5de29fbfcdb131a7db1caee65605625d4b338ffd98e6b",
+        "6d7a1700abe856ae9bb646df3fa50bd5c228debcca80e573396eed948b0e1d37",
+        "7352eda3ca8b07b4ede1031051c20636fd59b9db9d3b8d4587d3797e1dc9bcd3",
+        "7355f505c13be449f00177bfe4ef0954ef3a98da5c28b0f7cf808ac6357d8e8c",
+        "7f9f3b57fa97644d2544a41419a1c1cb7109d2b62ed6b6c1a96a41620155a2ea",
+        "8e920c6599e5a6584f6445cb7f9109f16a4ffb33982fea812acf3a2251ed026c"
+      ]
+    },
+    {
+      "path": "scripts/move-to-project.mjs",
+      "sha256": "1132b5b561e0438e5ab6cb2c1e81a8c76e278e5aa04ef2a41a95e6077a9f0bd0",
+      "previous": []
+    },
+    {
+      "path": "scripts/new-note.mjs",
+      "sha256": "fde9ae297d5db04aa71fab13adb551e702b7455e90b277a8467497bb28adbee9",
+      "previous": [
+        "bb28ddaf5d09bd9892ae4651f0d3488e18531ec2cf64f9f1207810b63809b685"
+      ]
+    },
+    {
+      "path": "scripts/new-project.mjs",
+      "sha256": "221a7b1d5387763342185c559a4c538143d58d4c9be59d8e329719bf9565050c",
+      "previous": [
+        "bf2013fffb498c3849022c5000ce5d5bc25ef5ed11aa88e0a20f79731716db3f"
+      ]
+    },
+    {
+      "path": "scripts/search.mjs",
+      "sha256": "441169947c11b2a3f8ddeaa3b93c80798a17c132776ccdb70d31254bba06b1f4",
+      "previous": [
+        "0775be31b638c49ccf0ed90c8a96b67628c05388daa7d4e6098e792e0e7c0c76"
+      ]
+    },
+    {
+      "path": "scripts/start-day.mjs",
+      "sha256": "e9b4eaabd12a2bd442dc6617c738fd7ea3237a3af40b9c6fabd3689bacb00737",
+      "previous": [
+        "064da06491c834b0dea7cc68c360621a5387722956d9fdbe5f4fb54747f74147",
+        "1f60e90593e4c9027e9a4c012a1a732b7ff37577fb3fc5180d3a64fbae31c11f",
+        "a71c95c4b00af59f3a60386ecd946ea0a680107fefc41562d8063cae41049bde"
+      ]
+    },
+    {
+      "path": "scripts/sync-agents.mjs",
+      "sha256": "1571fd5bbefceb411af0e381d13d938d7eb6e70a8b0ecda256da876afc1c2b70",
+      "previous": []
+    },
+    {
+      "path": "scripts/transcript.mjs",
+      "sha256": "cce8e5f67d184fd32afc6433e1db8b77d73c23c74c461692d327debcb5b75c19",
+      "previous": [],
+      "optional": true
+    },
+    {
+      "path": "scripts/upgrade.mjs",
+      "sha256": "74f20e97cc4efd0ae9611fd459518c2e12230e2a4e2d65a1532ef5d07adb1045",
+      "previous": []
+    },
+    {
+      "path": "scripts/validate.mjs",
+      "sha256": "371f7dd1a1ba7a9d006a6f2374cf6ea69dc7e9d3bd6d51a9cd8d26c007183a63",
+      "previous": [
+        "4aeefc713c9862d2961ccf2f952dbd6af0604d6c5f3876d4f69816f69e98941d",
+        "4b06bf06e4e55a5d09818a391beb3f58161dba65cf11ff8561dcd402f1fa5881",
+        "5eb6d1d279e6fd98d4dd75bb79402571d56edef499b03406ccce47245c02fb80",
+        "8d2f4ad843cb7a27a8ad9391002f2440d8a79fbae86e91aacb7ca3734d98452e",
+        "9f863c698da05b760a6aa613a8d7683ef427a4877bc3cea6c996c7606bdd253b",
+        "a4d382dbced55bc65abe96e32d738f8f6a9b3b199d67605e8ea83cae8a8d3f54"
+      ]
+    },
+    {
+      "path": "skills/answer-from-brain/SKILL.md",
+      "sha256": "0396ed4677da08cc50b5813cf15d1395d05e2685e57eba699fa566b432245835",
+      "previous": [
+        "a5a379b68ec8f2ee88ddf33f39b65f9ad6716c7c6695b70ffc6556769c23135b",
+        "aee3765bd94938731c0f15d9e7b56178e4b2acd6bf0c0d55978e5dea009e0c3a",
+        "f1df2159f81882d656456e69721074759d8383bc1ef0f218598decfa0ebc9642"
+      ],
+      "skill": "answer-from-brain"
+    },
+    {
+      "path": "skills/daily-note/SKILL.md",
+      "sha256": "7162d0a396fa5a601209a0cb2094e86438c1bd9e073ba9be05716a7317d9c1ce",
+      "previous": [
+        "358f4de3f8c312cea7eb99c78e504c47090754b0067845a726b06b4a9dce1b97",
+        "37a41267102d37d1840517c676e6d59d908f488af79eff8261d29b28832bdeee",
+        "dd7b1e581b3727061f514f39e8013e0476af8b339a75846cd194b75bd75cea25"
+      ],
+      "skill": "daily-note"
+    },
+    {
+      "path": "skills/file-a-note/SKILL.md",
+      "sha256": "118c13083a0f58c70e5aff5502c6ff55f599281b3abfa1a5856fa8283d5a7363",
+      "previous": [
+        "214e6bd6a088e0bd221ce4482a1922fb0d3a7b39e5da4de94331636e4a9d0355",
+        "aa626ef67e15b49edaa1441ac320a8e89906853219fd124931794910f0c5fcbe",
+        "cbf1ba0c80497d1ea9f7a9e61c6270f3ca36e0526d78ea2edbf48acab68766e8"
+      ],
+      "skill": "file-a-note"
+    },
+    {
+      "path": "skills/log-a-meeting/SKILL.md",
+      "sha256": "9938e71f119159452f9742e1c1e8c3fb26f28b6905db2792fe81ec6d818b073f",
+      "previous": [
+        "100aece566615ddfc8838d33c9980cdd442e4aad2d5656015dbe6eaee7c6267e",
+        "a56fa226800c640ec934880f2fec1a4c8199427ca00f762571d355a83bb25653",
+        "fb4d81cbb5bfb054fb0dfe337ed3202725d8658adb259bd34c9ced39dc9b96ab"
+      ],
+      "skill": "log-a-meeting"
+    },
+    {
+      "path": "skills/log-a-transcript/SKILL.md",
+      "sha256": "571eb7f10f0ffdb525619ac2b81b5729e5ee4b232b795b12bf063e1b98bc21bd",
+      "previous": [
+        "a560e81b7101a8982665b7feeb1df1b527f9ad92691946c5b385c389c2850e46"
+      ],
+      "skill": "log-a-transcript"
+    },
+    {
+      "path": "skills/projects/SKILL.md",
+      "sha256": "1ecc690b961cdba33c6c186799f3328be901acb99296b878115a8c32bd2e6b78",
+      "previous": [
+        "982bb148e536b9442d4e14e81550094a91af4266ac42f836380b21e2295bdf18",
+        "dd57afdb28745d479c48f62892bbbe2ed5859f79451d9f07b7d9b7de01e7345c"
+      ],
+      "skill": "projects"
+    },
+    {
+      "path": "skills/summarize-section/SKILL.md",
+      "sha256": "26dd99170756c44ddd35a4997408e3748403ac34d622c1c7b485e81b10c6022a",
+      "previous": [
+        "f72bb86ebd27e78e63dd9cbd98993df6022c5c449d75873557266c5db031b297"
+      ],
+      "skill": "summarize-section"
+    },
+    {
+      "path": "skills/tasks/SKILL.md",
+      "sha256": "c572f032093edf43b1abdc50bb2683145da142fb1eaba8ec20d601c4f861921e",
+      "previous": [
+        "6e8a68225536da7d26a4062f36cd063045106ef1585075e1f96d8972bd91317a",
+        "ab688e449f2b6eb3fade83cb83b468efd94255f9e7391add78b8dda037b6fe8a"
+      ],
+      "skill": "tasks"
+    },
+    {
+      "path": "skills/tidy-brain/SKILL.md",
+      "sha256": "f49e8b4eab904ae7e47a4501735cb6d35fc5fab725a4c90ccfaa808152eeb6d5",
+      "previous": [
+        "2e007cabf5637d921efb589de0a1c838751ae10a87ca17373762b1b9e715140d",
+        "44c9f0c2ef95a8e219d70ec64390b11f1984534f91fc1caade19bf471ab24ccd",
+        "6e24947f172bbd4b8faf4ad702a5662d7c0897c085677a150dd81c0e1bc97cfd",
+        "b32a6df6aebd64b8f9e8e3e338adfb464a506110211fcae810932aa9430c2b78"
+      ],
+      "skill": "tidy-brain"
+    },
+    {
+      "path": "skills/upgrade-brain/SKILL.md",
+      "sha256": "d843e2aa825646a3b84522f2118d472080f33157a5efa71319bda84bd58e51a1",
+      "previous": [],
+      "skill": "upgrade-brain"
+    },
+    {
+      "path": "skills/weekly-rollup/SKILL.md",
+      "sha256": "a2dc814edf07f419a29fd7dbc91aa1c6c9ff410aac06ba442223445a6c77275f",
+      "previous": [
+        "a6e45826f1f3c7ce4ab8af8a672e0d9f5cdf80fd12ca0438e8f05fd81be9000c",
+        "de233e5424564111c0c9b522925be82f4e5b0da4285eeec96f38347cbd34206f"
+      ],
+      "skill": "weekly-rollup"
+    }
+  ],
+  "skills": [
+    {
+      "slug": "answer-from-brain",
+      "since": 1
+    },
+    {
+      "slug": "daily-note",
+      "since": 1
+    },
+    {
+      "slug": "file-a-note",
+      "since": 1
+    },
+    {
+      "slug": "log-a-meeting",
+      "since": 1
+    },
+    {
+      "slug": "log-a-transcript",
+      "since": 1,
+      "optional": true
+    },
+    {
+      "slug": "projects",
+      "since": 1
+    },
+    {
+      "slug": "summarize-section",
+      "since": 1
+    },
+    {
+      "slug": "tasks",
+      "since": 1
+    },
+    {
+      "slug": "tidy-brain",
+      "since": 1
+    },
+    {
+      "slug": "upgrade-brain",
+      "since": 2
+    },
+    {
+      "slug": "weekly-rollup",
+      "since": 1
+    }
+  ]
+}

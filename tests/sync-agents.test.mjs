@@ -32,7 +32,7 @@ test('validate warns when AGENTS.md is behind brain.json, and sync-agents brings
   assert.doesNotMatch(text, /Weekly rollup/)
   // The file's order is kept (Log a transcript after Log a meeting); a new skill goes last.
   assert.match(text, /- \*\*Log a meeting\*\*: `\.github\/skills\/log-a-meeting\/SKILL\.md`\n- \*\*Log a transcript\*\*/)
-  assert.match(text, /- \*\*Projects\*\*: `\.github\/skills\/projects\/SKILL\.md`\n- \*\*Send invoices\*\*: `\.github\/skills\/send-invoices\/SKILL\.md`\n/)
+  assert.match(text, /- \*\*Projects\*\*: `\.github\/skills\/projects\/SKILL\.md`\n- \*\*Upgrade the brain\*\*: `\.github\/skills\/upgrade-brain\/SKILL\.md`\n- \*\*Send invoices\*\*: `\.github\/skills\/send-invoices\/SKILL\.md`\n/)
   assert.match(text, /\/TN "Acme brain start day"/)
   assert.match(read(dir, '.github/copilot-instructions.md'), /^# Acme brain\n/)
   // Nothing else moved: the rules are as they were.

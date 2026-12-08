@@ -25,13 +25,13 @@ Keep everything the user learns in one place an agent can find again. Every note
 
 ## Procedure
 
-1. Read brain.json for the sections and INDEX.md for what is already filed.
+1. Read brain.json for the sections and INDEX.md for what is already filed (in a large brain, the section's own index in `index/`).
 2. Look for a note that already covers this with `node scripts/search.mjs` and the main words. If one does, add to it instead of making a second note: append a dated paragraph and set `updated` to today.
 3. Otherwise pick the one section that fits best. When none fits, use the first section (usually inbox).
    In a brain with projects (`projects` in brain.json), first work out which project it belongs to, as AGENTS.md says under Projects, and ask when it could be more than one. A project's note goes in the project's section, in the subfolder that fits (`--folder decisions`, `--folder reference`, or none). Something used across projects goes in a shared section.
 4. Create the note with `node scripts/new-note.mjs`, giving the section (and `--folder` for a subfolder), a short specific title, a one-line --summary, 1 to 5 lowercase --tags and the --body. It writes the frontmatter and updates INDEX.md for you.
 5. Keep the user's facts as they gave them: names, numbers, dates and quotes exactly. Link related notes with `[[file-name|Note title]]`: the note's file name without `.md`, then its title. Obsidian finds a note by its file name, so a link to the title alone opens a blank note there. When two notes share a file name, use the path instead: `[[sections/project-alpha/meetings/weekly-sync|Weekly sync]]`.
-6. If you edited a note by hand, run `node scripts/index.mjs` (or update INDEX.md yourself).
+6. If you edited a note by hand, run `node scripts/index.mjs` (or update INDEX.md yourself; once the brain has an `index/` folder, always run the script).
 7. Tell the user in one line where it went: the section (or project) and the title.
 
 ## Output contract
