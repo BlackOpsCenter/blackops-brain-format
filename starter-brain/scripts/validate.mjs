@@ -33,6 +33,13 @@ if (raw.owner !== undefined) {
   if (!ok) errors.push('brain.json: owner must look like { "names": ["Your name"] }')
 }
 
+// Update checks: { "check": true|false, "every_days": 7, ... } (see Format updates in AGENTS.md).
+if (raw.updates !== undefined) {
+  const u = raw.updates
+  if (!u || typeof u !== 'object' || Array.isArray(u) || typeof u.check !== 'boolean') errors.push('brain.json: updates must look like { "check": true, "every_days": 7 }')
+  else if (u.every_days !== undefined && !(Number.isInteger(u.every_days) && u.every_days >= 1)) errors.push('brain.json: updates.every_days must be a whole number of days, 1 or more')
+}
+
 // TASKS.md headings name a project or General.
 for (const h of taskHeadings()) {
   if (h.toLowerCase() === GENERAL.toLowerCase() || findProject(brain, h)) continue

@@ -56,7 +56,7 @@ test('--apply adds the new skill, sets format_version and leaves a file the user
   const r = run(dir, 'upgrade.mjs', [...FROM, '--apply'])
   assert.equal(r.code, 0, r.out)
   assert.match(r.out, /Changed here, so left alone[^\n]*\n {2}\.claude\/skills\/tasks\/SKILL\.md/)
-  assert.equal(brainJson(dir).format_version, 2)
+  assert.equal(brainJson(dir).format_version, 3)
   assert.ok(brainJson(dir).skills.includes('upgrade-brain'))
   for (const p of ['skills/upgrade-brain/SKILL.md', '.claude/skills/upgrade-brain/SKILL.md', '.github/skills/upgrade-brain/SKILL.md', '.cursor/rules/upgrade-brain.mdc']) assert.ok(exists(dir, p), p)
   assert.match(read(dir, '.claude/skills/tasks/SKILL.md'), /My own rule\./)

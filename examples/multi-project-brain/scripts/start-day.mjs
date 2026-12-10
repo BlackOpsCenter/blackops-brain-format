@@ -6,6 +6,7 @@
 // then one block per active project (and per archived project that still has open tasks).
 import fs from 'node:fs'
 import path from 'node:path'
+import { spawnSync } from 'node:child_process'
 import { ROOT, DAILY_DIR, GENERAL, today, formatNote, listNotes, linkTargets, linkTo, readBrain, listTasks, taskBullet, groupTasks, byDue, projectFor, projectName, isArchived, writeIndex } from './lib.mjs'
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/
@@ -55,8 +56,24 @@ const changedLines = (list) => [
   ...(list.length > 20 ? ['- and ' + (list.length - 20) + ' more in INDEX.md'] : []),
 ]
 
+// When the user said yes to update checks and one is due, ask upgrade.mjs (it reads only the format's
+// version number) and put one line at the top of the note when a new version is out. Never upgrades.
+function updateLine() {
+  const raw = JSON.parse(fs.readFileSync(path.join(ROOT, 'brain.json'), 'utf8'))
+  const script = path.join(ROOT, 'scripts', 'upgrade.mjs')
+  if (!raw.updates || raw.updates.check !== true || !fs.existsSync(script)) return []
+  const r = spawnSync(process.execPath, [script, '--check', '--json'], { cwd: ROOT, encoding: 'utf8', timeout: 20000 })
+  try {
+    const result = JSON.parse(String(r.stdout || '').trim().split(/\r?\n/).pop())
+    if (result.status !== 'new') return []
+    return ['> Brain format version ' + result.latest + ' is out (this brain is on ' + result.version + '). Say "upgrade the brain" to see what would change.', '']
+  } catch {
+    return []
+  }
+}
+
 const tasks = listTasks(brain)
-const top = ['## Focus', '', '- ', '', '## Agenda', '', "Paste today's meetings here, one line each: time, meeting.", '']
+const top = [...updateLine(), '## Focus', '', '- ', '', '## Agenda', '', "Paste today's meetings here, one line each: time, meeting.", '']
 let body
 
 if (!brain.projects.length) {
