@@ -31,6 +31,7 @@ Each entry has the same parts: **What changed** (what the user and their agent w
 ### Files
 
 - `scripts/search.mjs`: rewritten, stands alone.
+- `scripts/upgrade.mjs`: runs in a brain reached through a symlinked folder (it printed nothing there before).
 - The answer-from-brain skill: phrases, `--json`, and search before section indexes.
 - The upgrade-brain skill: runs a search after an upgrade to check the scripts.
 

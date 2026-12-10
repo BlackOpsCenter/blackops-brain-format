@@ -409,5 +409,15 @@ function main() {
   if (results.length > shown.length) console.log('(' + (results.length - shown.length) + ' more; add --limit ' + results.length + ' to see them)')
 }
 
+// True when node runs this file, not when a test imports it. Node resolves symlinks for the file it runs,
+// so compare real paths: a brain under a symlinked folder (macOS /var, a synced drive) still runs.
+function isMain() {
+  try {
+    return fs.realpathSync(path.resolve(process.argv[1])) === fs.realpathSync(fileURLToPath(import.meta.url))
+  } catch {
+    return false
+  }
+}
+
 // Run only when called as a script, so tests can import the ranking.
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main()
+if (process.argv[1] && isMain()) main()

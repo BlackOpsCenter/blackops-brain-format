@@ -114,3 +114,13 @@ test('nothing to look for is a usage error, and no match says how many notes it 
   assert.equal(none.code, 0)
   assert.match(none.out, /No notes match: zebra \(searched 4 notes\)/)
 })
+
+test('search and upgrade run from a brain reached through a symlinked folder', { skip: process.platform === 'win32' }, () => {
+  const dir = brainWithNotes()
+  const link = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'search-link-')), 'brain')
+  fs.symlinkSync(dir, link)
+  const r = spawnSync(process.execPath, [path.join(link, 'scripts', 'search.mjs'), 'queue'], { encoding: 'utf8' })
+  assert.match(r.stdout, /runbook\.md/)
+  const u = spawnSync(process.execPath, [path.join(link, 'scripts', 'upgrade.mjs'), '--from', REPO], { encoding: 'utf8' })
+  assert.match(u.stdout, /This brain is on format version/)
+})
