@@ -339,6 +339,16 @@ async function main() {
   }
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// True when node runs this file, not when a test imports it. Node resolves symlinks for the file it runs,
+// so compare real paths: a brain under a symlinked folder (macOS /var, a synced drive) still runs.
+function isMain() {
+  try {
+    return fs.realpathSync(path.resolve(process.argv[1])) === fs.realpathSync(fileURLToPath(import.meta.url))
+  } catch {
+    return false
+  }
+}
+
+if (process.argv[1] && isMain()) {
   main().catch((e) => fail('Upgrade stopped: ' + e.message))
 }

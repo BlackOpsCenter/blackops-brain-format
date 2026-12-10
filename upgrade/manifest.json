@@ -364,10 +364,11 @@
     },
     {
       "path": "scripts/search.mjs",
-      "sha256": "49747ce01c477673ad6af9ea562120fe145c03a77c22b9daabf1067d4308fcca",
+      "sha256": "a222ba88922ae51d9ff8bd1a1056c11d9a8307c9aa46dfeeeb8890a26a1ada47",
       "previous": [
         "0775be31b638c49ccf0ed90c8a96b67628c05388daa7d4e6098e792e0e7c0c76",
-        "441169947c11b2a3f8ddeaa3b93c80798a17c132776ccdb70d31254bba06b1f4"
+        "441169947c11b2a3f8ddeaa3b93c80798a17c132776ccdb70d31254bba06b1f4",
+        "49747ce01c477673ad6af9ea562120fe145c03a77c22b9daabf1067d4308fcca"
       ]
     },
     {
@@ -393,8 +394,9 @@
     },
     {
       "path": "scripts/upgrade.mjs",
-      "sha256": "24c59326726604035cbc82397e098d6920fe3e8eaa205149ad128a6395f8e101",
+      "sha256": "9310ca2664d41923c6d72b62995d0991355878d1fd62bf1f211940f023078230",
       "previous": [
+        "24c59326726604035cbc82397e098d6920fe3e8eaa205149ad128a6395f8e101",
         "74f20e97cc4efd0ae9611fd459518c2e12230e2a4e2d65a1532ef5d07adb1045"
       ]
     },
