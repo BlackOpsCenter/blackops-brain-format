@@ -100,6 +100,10 @@ If your brain predates projects, it keeps working as it is. To move one area of 
 5. Move the to-dos: `node scripts/move-to-project.mjs project-alpha --tasks --apply`. With more than one project, add `--match <words>` to pick which to-dos go.
 6. Run `node scripts/validate.mjs`. An emptied section can stay, or come out of `brain.json` with its folder.
 
+### Hear about new versions
+
+A brain can check for new versions of this format by itself, once you say yes. The first time your agent opens a brain, it asks once: "Should I check once a week for new versions of the brain format?" Say yes and it looks every 7 days (reading only the format's version number from this repo), tells you what changed when there's something new, and offers the upgrade. It never upgrades without your yes, and "not now" keeps it quiet until the next version. Change your mind any time with `node scripts/upgrade.mjs --updates on` or `--updates off`.
+
 ## Eject a brain from BlackOps Center
 
 [BlackOps Center](https://blackopscenter.com) builds a brain in this format for you, shaped for your agent. Free on every plan.
@@ -108,13 +112,14 @@ If your brain predates projects, it keeps working as it is. To move one area of 
 2. Under **Start from**, pick a new, empty brain or one of your brains with its notes.
 3. Give it a name and say what it's for.
 4. Pick your agent (Copilot, Claude Code, Cursor, Codex, or any agent) and the sections and skills you want.
-5. Choose **Download**. You get a zip of the folder. Unzip it and open it in your agent.
+5. Leave **Check weekly for brain format updates** ticked if you want the brain's agent to tell you about new versions of this format (see [Hear about new versions](#hear-about-new-versions)).
+6. Choose **Download**. You get a zip of the folder. Unzip it and open it in your agent.
 
 A new brain starts empty: nothing from your account goes in it. That's the same thing as `starter-brain/` here, with your own name, sections and skills.
 
 An existing brain comes out with its notes and open tasks. Each note goes in the section its own frontmatter names, or the first section, and keeps its BlackOps id as `blackops_id`. The folder passes `node scripts/validate.mjs` as it comes.
 
-**What Eject builds, and what it doesn't.** Eject builds the folder layout, `brain.json`, AGENTS.md, TASKS.md, INDEX.md, the scripts (`new-project.mjs` and `move-to-project.mjs` included) and the skills, the projects skill included. `starter-brain/` here can still be newer, because changes land here first. To bring an ejected brain up to date, copy `scripts/` and `skills/` over from `starter-brain/` (see [Upgrade](#upgrade-a-brain-you-already-have)).
+**What Eject builds, and what it doesn't.** Eject builds the folder layout, `brain.json`, AGENTS.md, TASKS.md, INDEX.md, the scripts (`new-project.mjs` and `move-to-project.mjs` included) and the skills, the projects skill included. It records the format version in `brain.json` and carries `scripts/upgrade.mjs` and the upgrade-brain skill, so `starter-brain/` here can be newer only until you upgrade: tell the agent "bring this brain up to date from github.com/BlackOpsCenter/blackops-brain-format" (see [Upgrade](#upgrade-a-brain-you-already-have)).
 
 An ejected brain has no transcript tools: Eject leaves out `scripts/transcript.mjs` and the log-a-transcript skill on purpose, because meeting transcripts carry other people's names and words and are handled only in your local folder, never in BlackOps (see [Meeting transcripts](#meeting-transcripts)). If you want them, copy both from `starter-brain/` in this repo.
 

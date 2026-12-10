@@ -18,6 +18,32 @@ If the computer can't reach GitHub, download this repo as a zip, unzip it, and a
 
 Each entry has the same parts: **What changed** (what the user and their agent will notice), **Files** (what `upgrade.mjs` updates), **Steps** (what to do after `--apply`) and **Check** (how to know it worked).
 
+## Version 3 (2026-12-10)
+
+### What changed
+
+- **Weekly update checks, on your yes.** The brain asks once whether to check every week for new versions of this format. With your yes, the agent runs `node scripts/upgrade.mjs --check` once per session; every 7 days it reads only the format's version number from GitHub, and when a new version is out it tells you what changed and offers the upgrade. Nothing upgrades without your yes, and "not now" keeps that version quiet. Your choice lives in `brain.json` under `updates`.
+- **A heads-up in the daily note.** On a check day, `node scripts/start-day.mjs` puts one line at the top of the daily note when a new version is out.
+- BlackOps Eject asks at download, with a checkbox, and now builds brains on the current format version, with `scripts/upgrade.mjs` and the upgrade-brain skill.
+
+### Files
+
+- `scripts/upgrade.mjs`: `--check`, `--updates on|off`, `--every <days>`, `--skip`, and `BRAIN_FORMAT_FROM` for a downloaded copy of the repo.
+- `scripts/start-day.mjs`: the daily-note line.
+- `scripts/validate.mjs`: checks the shape of `updates` in brain.json.
+- The upgrade-brain skill: turning checks on and off, skipping a version, and asking about checks after an upgrade.
+
+### Steps
+
+1. With the user's yes, add the **Format updates** part to AGENTS.md, after Rules and before Notes. Show them the lines first. Copy it from `starter-brain/AGENTS.md` in this repo (https://github.com/BlackOpsCenter/blackops-brain-format/blob/main/starter-brain/AGENTS.md). Also add its line about `--check` under Scripts. If the brain has `.github/copilot-instructions.md`, add the starter brain's rule 8 to its short list.
+2. If `brain.json` has no `updates`, ask the user once: "Should I check once a week for new versions of the brain format? I only look, and nothing changes without your yes." Run `node scripts/upgrade.mjs --updates on` or `--updates off` with their answer.
+3. Run `node scripts/validate.mjs`.
+
+### Check
+
+- `format_version` in brain.json is 3, and brain.json has `updates` with `check` set to true or false.
+- With checks on, `node scripts/upgrade.mjs --check --now` says the brain is on the newest version.
+
 ## Version 2 (2026-12-08)
 
 ### What changed

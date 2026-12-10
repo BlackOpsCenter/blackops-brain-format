@@ -8,8 +8,19 @@
 //        node scripts/upgrade.mjs --apply --overwrite <path>[,<path>]  also replace files you changed
 //        node scripts/upgrade.mjs --apply --overwrite-all              replace every file you changed
 //        --from <folder>   read the format from a downloaded copy of the repo instead of GitHub
+//                          (or set BRAIN_FORMAT_FROM to that folder)
 //
-// It only touches scripts/, the skill files and brain.json's "format_version" and "skills". Notes,
+// Update checks (only when the user said yes to them; see "Format updates" in AGENTS.md):
+//        node scripts/upgrade.mjs --check           when they're on and due, read only the format's version
+//                                                   number and say whether a newer one is out; writes only
+//                                                   the check date to brain.json, never upgrades anything
+//        node scripts/upgrade.mjs --check --now     check even if it isn't due yet
+//        node scripts/upgrade.mjs --check --json    the same, as one line of JSON (start-day.mjs reads it)
+//        node scripts/upgrade.mjs --updates on      record the user's yes (weekly; add --every <days> to change it)
+//        node scripts/upgrade.mjs --updates off     record the user's no
+//        node scripts/upgrade.mjs --skip            the user said not now: don't raise the newest version again
+//
+// It only touches scripts/, the skill files and brain.json's "format_version", "skills" and "updates". Notes,
 // TASKS.md, AGENTS.md and everything else you wrote stay as they are. A script or skill you changed
 // yourself is listed and left alone unless you name it with --overwrite. A skill you left out of the
 // brain stays out. Afterwards it rebuilds INDEX.md.
@@ -35,7 +46,7 @@ const SKILL_PLACES = [
 const AGENT_PLACES = { all: ['github'], copilot: ['github'], 'claude-code': ['claude'], cursor: ['cursor'], codex: ['skills'] }
 
 function args(argv) {
-  const out = { apply: false, overwrite: new Set(), overwriteAll: false, from: null, show: null }
+  const out = { apply: false, overwrite: new Set(), overwriteAll: false, from: process.env.BRAIN_FORMAT_FROM || null, show: null, check: false, now: false, json: false, updates: null, every: null, skip: false }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     if (a === '--apply') out.apply = true
@@ -43,6 +54,17 @@ function args(argv) {
     else if (a === '--overwrite') for (const p of String(argv[++i] || '').split(',')) p.trim() && out.overwrite.add(p.trim())
     else if (a === '--from') out.from = argv[++i]
     else if (a === '--show') out.show = argv[++i]
+    else if (a === '--check') out.check = true
+    else if (a === '--now') out.now = true
+    else if (a === '--json') out.json = true
+    else if (a === '--skip') out.skip = true
+    else if (a === '--updates') {
+      out.updates = String(argv[++i] || '').toLowerCase()
+      if (out.updates !== 'on' && out.updates !== 'off') fail('Use --updates on or --updates off.')
+    } else if (a === '--every') {
+      out.every = Number(argv[++i])
+      if (!Number.isInteger(out.every) || out.every < 1) fail('--every takes a whole number of days, 1 or more.')
+    }
     else fail('Unknown option ' + a + '. See the top of scripts/upgrade.mjs.')
   }
   return out
@@ -92,6 +114,134 @@ export function changesSince(changelog, version) {
   return out.join('\n').trim()
 }
 
+// --- Update checks -------------------------------------------------------------------------------
+// brain.json "updates": { "check": true|false, "every_days": 7, "last_checked": "YYYY-MM-DD",
+//                         "latest_seen": <n>, "skipped_version": <n> }. No "updates" means nobody asked yet.
+export const EVERY_DAYS = 7
+
+export function localDate(d = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0')
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate())
+}
+
+function addDays(day, n) {
+  const d = new Date(day + 'T12:00:00Z')
+  d.setUTCDate(d.getUTCDate() + n)
+  return d.toISOString().slice(0, 10)
+}
+
+export function everyDays(updates) {
+  const n = Number(updates && updates.every_days)
+  return Number.isInteger(n) && n >= 1 ? n : EVERY_DAYS
+}
+
+// The day the next check is due, or null when checks are off or nobody asked yet.
+export function nextCheck(updates) {
+  if (!updates || updates.check !== true) return null
+  const last = /^\d{4}-\d{2}-\d{2}$/.test(String(updates.last_checked || '')) ? updates.last_checked : null
+  return last ? addDays(last, everyDays(updates)) : '0000-00-00'
+}
+
+export function isDue(updates, day) {
+  const next = nextCheck(updates)
+  return next !== null && day >= next
+}
+
+// What a check found: 'new' (tell the user), 'skipped' (newer, but they said not now), or 'current'.
+export function checkStatus(brain, latest) {
+  const version = Number(brain.format_version) || 1
+  if (!(latest > version)) return 'current'
+  const skipped = Number(brain.updates && brain.updates.skipped_version) || 0
+  return latest <= skipped ? 'skipped' : 'new'
+}
+
+// The bold lead of each "What changed" bullet in the entries newer than a version, for a short summary.
+export function headlines(changelog, version) {
+  const out = []
+  let inWhat = false
+  for (const line of changesSince(changelog, version).split(/\r?\n/)) {
+    if (/^## Version /.test(line)) inWhat = false
+    else if (/^### /.test(line)) inWhat = /^### What changed/.test(line)
+    else if (inWhat) {
+      const m = /^- \*\*(.+?)\*\*/.exec(line)
+      if (m) out.push(m[1].replace(/[.:]$/, ''))
+    }
+  }
+  return out
+}
+
+function writeBrainJson(file, brain) {
+  fs.writeFileSync(file, JSON.stringify(brain, null, 2) + '\n')
+}
+
+async function updateCommands(opts, raw, brainFile) {
+  const updates = raw.updates && typeof raw.updates === 'object' ? { ...raw.updates } : null
+
+  if (opts.updates) {
+    const next = { ...(updates || {}), check: opts.updates === 'on', every_days: opts.every || everyDays(updates) }
+    writeBrainJson(brainFile, { ...raw, updates: next })
+    if (next.check) console.log('Update checks are on: every ' + next.every_days + ' day(s), an agent looks for a new version of the brain format and asks before changing anything.')
+    else console.log('Update checks are off. Nobody will ask again; run node scripts/upgrade.mjs --updates on to turn them on.')
+    return
+  }
+
+  const version = Number(raw.format_version) || 1
+  const say = (result, text) => (opts.json ? console.log(JSON.stringify(result)) : console.log(text))
+
+  if (opts.skip) {
+    let latest = Number(updates && updates.latest_seen) || 0
+    if (!(latest > version)) {
+      try {
+        latest = JSON.parse(await (await source(opts.from)).get('upgrade/manifest.json')).format_version
+      } catch (e) {
+        fail('Could not read the format version: ' + e.message)
+      }
+    }
+    if (!(latest > version)) return console.log('This brain is already on the newest format version (' + version + '). Nothing to skip.')
+    writeBrainJson(brainFile, { ...raw, updates: { ...(updates || {}), latest_seen: latest, skipped_version: latest } })
+    return console.log('Skipped format version ' + latest + '. The weekly check stays quiet until a newer version is out; the upgrade-brain skill can still upgrade any time.')
+  }
+
+  // --check
+  if (!updates || typeof updates.check !== 'boolean') {
+    return say(
+      { status: 'not-asked', version },
+      'Nobody has asked the user about update checks for this brain yet. Ask once whether to check every week for new versions of the brain format, then run node scripts/upgrade.mjs --updates on or --updates off.'
+    )
+  }
+  if (!updates.check) return say({ status: 'off', version }, 'Update checks are off for this brain.')
+  const day = localDate()
+  if (!opts.now && !isDue(updates, day)) {
+    return say({ status: 'not-due', version, next_check: nextCheck(updates) }, 'Checked on ' + updates.last_checked + '. The next check is due on ' + nextCheck(updates) + '.')
+  }
+
+  let latest, changelog
+  try {
+    const src = await source(opts.from)
+    latest = JSON.parse(await src.get('upgrade/manifest.json')).format_version
+    if (latest > version) changelog = await src.get('CHANGELOG.md')
+  } catch (e) {
+    // Offline or GitHub unreachable: record nothing, so the next session tries again.
+    return say({ status: 'unreachable', version, error: e.message }, 'Could not reach the brain format (' + e.message + '). Nothing was recorded; the next check tries again.')
+  }
+  writeBrainJson(brainFile, { ...raw, updates: { ...updates, last_checked: day, latest_seen: latest } })
+  const status = checkStatus(raw, latest)
+  if (status === 'current') return say({ status, version, latest }, 'This brain is on the newest format version (' + version + '). Next check on ' + addDays(day, everyDays(updates)) + '.')
+  if (status === 'skipped') return say({ status, version, latest }, 'Format version ' + latest + ' is out, and the user chose to skip it. Say nothing about it.')
+  const changes = headlines(changelog || '', version)
+  say(
+    { status, version, latest, changes },
+    'Brain format version ' +
+      latest +
+      ' is out. This brain is on version ' +
+      version +
+      '.' +
+      (changes.length ? '\nWhat changed:\n' + changes.map((c) => '- ' + c).join('\n') : '') +
+      '\n\nTell the user in a line or two and offer the upgrade (the upgrade-brain skill). Nothing changes without their yes.' +
+      '\nIf they say not now: node scripts/upgrade.mjs --skip'
+  )
+}
+
 // What to do with each file: { add, update, current, changed, skipped }.
 export function plan(manifest, brain, has, localHash, opts = {}) {
   const version = Number(brain.format_version) || 1
@@ -130,6 +280,7 @@ async function main() {
   const brainFile = path.join(ROOT, 'brain.json')
   if (!fs.existsSync(brainFile)) fail('No brain.json here. Run this from inside a brain folder.')
   const raw = JSON.parse(fs.readFileSync(brainFile, 'utf8'))
+  if (opts.check || opts.updates || opts.skip) return updateCommands(opts, raw, brainFile)
   const src = await source(opts.from)
   let manifest, changelog
   try {

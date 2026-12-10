@@ -1,5 +1,5 @@
 {
-  "format_version": 2,
+  "format_version": 3,
   "repo": "https://github.com/BlackOpsCenter/blackops-brain-format",
   "files": [
     {
@@ -89,8 +89,10 @@
     },
     {
       "path": ".claude/skills/upgrade-brain/SKILL.md",
-      "sha256": "d843e2aa825646a3b84522f2118d472080f33157a5efa71319bda84bd58e51a1",
-      "previous": [],
+      "sha256": "e188c6ca6a9bb69161d76709bd4427c816bbc695ef077cce87c9e38ceaae04a5",
+      "previous": [
+        "d843e2aa825646a3b84522f2118d472080f33157a5efa71319bda84bd58e51a1"
+      ],
       "skill": "upgrade-brain"
     },
     {
@@ -189,8 +191,10 @@
     },
     {
       "path": ".cursor/rules/upgrade-brain.mdc",
-      "sha256": "c6c89f508e18261285061ee11d26f9d6bc3e4e7a45169493e5c86c5b2b6a8701",
-      "previous": [],
+      "sha256": "97ea0d1a635e3eaf03b4afbf5425cb395b6fb201783e346f149fb3078dd51d5c",
+      "previous": [
+        "c6c89f508e18261285061ee11d26f9d6bc3e4e7a45169493e5c86c5b2b6a8701"
+      ],
       "skill": "upgrade-brain"
     },
     {
@@ -289,8 +293,10 @@
     },
     {
       "path": ".github/skills/upgrade-brain/SKILL.md",
-      "sha256": "d843e2aa825646a3b84522f2118d472080f33157a5efa71319bda84bd58e51a1",
-      "previous": [],
+      "sha256": "e188c6ca6a9bb69161d76709bd4427c816bbc695ef077cce87c9e38ceaae04a5",
+      "previous": [
+        "d843e2aa825646a3b84522f2118d472080f33157a5efa71319bda84bd58e51a1"
+      ],
       "skill": "upgrade-brain"
     },
     {
@@ -359,11 +365,12 @@
     },
     {
       "path": "scripts/start-day.mjs",
-      "sha256": "e9b4eaabd12a2bd442dc6617c738fd7ea3237a3af40b9c6fabd3689bacb00737",
+      "sha256": "ca9b5d8a4a2ffd5e6e40abc654390bbd013072c8baec9636d6694c6f0dc2690f",
       "previous": [
         "064da06491c834b0dea7cc68c360621a5387722956d9fdbe5f4fb54747f74147",
         "1f60e90593e4c9027e9a4c012a1a732b7ff37577fb3fc5180d3a64fbae31c11f",
-        "a71c95c4b00af59f3a60386ecd946ea0a680107fefc41562d8063cae41049bde"
+        "a71c95c4b00af59f3a60386ecd946ea0a680107fefc41562d8063cae41049bde",
+        "e9b4eaabd12a2bd442dc6617c738fd7ea3237a3af40b9c6fabd3689bacb00737"
       ]
     },
     {
@@ -379,13 +386,16 @@
     },
     {
       "path": "scripts/upgrade.mjs",
-      "sha256": "74f20e97cc4efd0ae9611fd459518c2e12230e2a4e2d65a1532ef5d07adb1045",
-      "previous": []
+      "sha256": "24c59326726604035cbc82397e098d6920fe3e8eaa205149ad128a6395f8e101",
+      "previous": [
+        "74f20e97cc4efd0ae9611fd459518c2e12230e2a4e2d65a1532ef5d07adb1045"
+      ]
     },
     {
       "path": "scripts/validate.mjs",
-      "sha256": "371f7dd1a1ba7a9d006a6f2374cf6ea69dc7e9d3bd6d51a9cd8d26c007183a63",
+      "sha256": "e7c618008990dc2bc146723eb4b3951df12452037ca1561c4a4988965bf97de5",
       "previous": [
+        "371f7dd1a1ba7a9d006a6f2374cf6ea69dc7e9d3bd6d51a9cd8d26c007183a63",
         "4aeefc713c9862d2961ccf2f952dbd6af0604d6c5f3876d4f69816f69e98941d",
         "4b06bf06e4e55a5d09818a391beb3f58161dba65cf11ff8561dcd402f1fa5881",
         "5eb6d1d279e6fd98d4dd75bb79402571d56edef499b03406ccce47245c02fb80",
@@ -481,8 +491,10 @@
     },
     {
       "path": "skills/upgrade-brain/SKILL.md",
-      "sha256": "d843e2aa825646a3b84522f2118d472080f33157a5efa71319bda84bd58e51a1",
-      "previous": [],
+      "sha256": "e188c6ca6a9bb69161d76709bd4427c816bbc695ef077cce87c9e38ceaae04a5",
+      "previous": [
+        "d843e2aa825646a3b84522f2118d472080f33157a5efa71319bda84bd58e51a1"
+      ],
       "skill": "upgrade-brain"
     },
     {
