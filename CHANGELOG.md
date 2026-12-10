@@ -18,6 +18,33 @@ If the computer can't reach GitHub, download this repo as a zip, unzip it, and a
 
 Each entry has the same parts: **What changed** (what the user and their agent will notice), **Files** (what `upgrade.mjs` updates), **Steps** (what to do after `--apply`) and **Check** (how to know it worked).
 
+## Version 4 (2026-12-10)
+
+### What changed
+
+- **A real search.** `node scripts/search.mjs` now ranks notes the way a search engine does: a word in the title counts most, then tags, summary, headings and body, and notes that hold every word come first. It reads every note, so it finds things in a large brain whose INDEX.md is split into section indexes. The section indexes stay for browsing.
+- **Search words.** `"exact phrase"`, `word*` for the start of a word, and `-word` to leave notes out. "Meetings" finds "meeting".
+- **Filters and agent output.** `--section`, `--tag`, `--since YYYY-MM-DD`, `--no-daily` and `--limit` join `--project`. `--json` gives each hit's path, title, line number and snippet.
+- **Runs anywhere.** The script imports nothing, so it also works copied on its own, on any folder of Markdown: `node search.mjs deploy --dir ~/vault`.
+- The old `node scripts/search.mjs <words> [--project <project>]` still works the same way.
+
+### Files
+
+- `scripts/search.mjs`: rewritten, stands alone.
+- The answer-from-brain skill: phrases, `--json`, and search before section indexes.
+- The upgrade-brain skill: runs a search after an upgrade to check the scripts.
+
+### Steps
+
+1. With the user's yes, replace the `search.mjs` line under Scripts in AGENTS.md with the starter brain's line (https://github.com/BlackOpsCenter/blackops-brain-format/blob/main/starter-brain/AGENTS.md). Show them the line first.
+2. Run `node scripts/search.mjs` with a word from a recent note and check that the note comes back.
+3. Run `node scripts/validate.mjs`.
+
+### Check
+
+- `format_version` in brain.json is 4.
+- `node scripts/search.mjs --help` lists `--json` and `--since`.
+
 ## Version 3 (2026-12-10)
 
 ### What changed

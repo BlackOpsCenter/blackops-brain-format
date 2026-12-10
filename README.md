@@ -45,6 +45,16 @@ Download a Teams meeting's transcript as a `.vtt` (the meeting's Recap, then Tra
 
 **Transcripts are local only, on purpose.** A transcript is other people's names and their exact words. This format keeps them in your folder, on your machine, and nowhere else. That's why the transcript script and the log-a-transcript skill live here and not in BlackOps Center: BlackOps has no transcript feature, so meeting transcripts with people's names on them never reach a server. The meeting note it writes (decisions, your to-dos, Waiting on lines) is yours to keep or bring back; the transcript itself stays put, and the send-to-blackops skill skips it.
 
+## Search a brain
+
+```bash
+node scripts/search.mjs vendor pricing
+node scripts/search.mjs "queue worker" --section reference
+node scripts/search.mjs kickoff --since 2026-12-01 --json
+```
+
+It ranks every note by where the words appear (title first, then tags, summary, headings and body), works offline with nothing to install, and covers the whole brain however large it grows. Quote a phrase, end a word with `*` to match its start, or put `-` before a word to leave notes out. `--json` gives agents each hit's path, line and snippet. The script stands alone, so you can also copy it anywhere and point it at a plain folder of Markdown, such as an Obsidian vault: `node search.mjs deploy --dir ~/vault`. See [Search in SPEC.md](SPEC.md#search).
+
 ## Upgrade a brain you already have
 
 Open the brain in your agent and say:

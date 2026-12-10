@@ -109,7 +109,7 @@ This brain can't see a calendar by itself. Two ways to get the day's meetings in
 
 Optional helpers, plain Node 18+ with nothing to install. Everything works without them by reading and editing the files.
 
-- `node scripts/search.mjs <words> [--project <project>]`: find notes, in one project with `--project`.
+- `node scripts/search.mjs <words> [--project <project>] [--section <section>] [--tag <tag>] [--since YYYY-MM-DD] [--json]`: find notes across every section and daily note, best match first (title, tags, summary, headings, then body). `"exact phrase"`, `word*` and `-word` work; `--json` gives each hit's path, title, line and snippet. Use it before reading section indexes in a large brain.
 - `node scripts/new-note.mjs <section> "<title>" --folder <subfolder> --summary "..." --tags a,b --body "..."`: create a note (in a subfolder with `--folder`) and update the index.
 - `node scripts/new-project.mjs <section> "<Project name>"`: start a project.
 - `node scripts/move-to-project.mjs <project> --from <section> [--tasks] [--apply]`: move notes and to-dos into a project. Shows the move until `--apply`.
