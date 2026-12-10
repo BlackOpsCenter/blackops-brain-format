@@ -29,7 +29,7 @@ Keep this brain's scripts and skills current with the open brain format at https
 4. Tell the user in a few lines what will change: the number of files, any new skills, the files you'd replace, and the steps from the changelog. Go on only on their yes.
 5. Run `node scripts/upgrade.mjs --apply`, adding `--overwrite <path>,<path>` for the changed files the user agreed to replace. It writes the files, sets `format_version` in brain.json and rebuilds INDEX.md.
 6. Do the steps in each changelog entry it printed, in order. A step that shows changes first (`fix-links`, `fix-daily-todos`, `sync-agents`) is run without `--apply`, shown to the user, and run with `--apply` on their yes. A step that edits AGENTS.md shows the user the lines before and after first.
-7. Run `node scripts/validate.mjs` and tell the user the brain is on the new version, in one or two lines.
+7. Run `node scripts/validate.mjs`, then `node scripts/search.mjs` with a word from a recent note to see that the scripts run, and tell the user the brain is on the new version, in one or two lines.
 8. If `brain.json` has no `updates`, ask once whether to check every week for new versions of the format, and record the answer with `node scripts/upgrade.mjs --updates on` or `--updates off`.
 
 ## Output contract

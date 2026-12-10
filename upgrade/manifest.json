@@ -1,11 +1,12 @@
 {
-  "format_version": 3,
+  "format_version": 4,
   "repo": "https://github.com/BlackOpsCenter/blackops-brain-format",
   "files": [
     {
       "path": ".claude/skills/answer-from-brain/SKILL.md",
-      "sha256": "0396ed4677da08cc50b5813cf15d1395d05e2685e57eba699fa566b432245835",
+      "sha256": "bc959c052ba387ef373e06f9a8583f793a6fe65bf30ee181c531f5634be5ac34",
       "previous": [
+        "0396ed4677da08cc50b5813cf15d1395d05e2685e57eba699fa566b432245835",
         "a5a379b68ec8f2ee88ddf33f39b65f9ad6716c7c6695b70ffc6556769c23135b",
         "aee3765bd94938731c0f15d9e7b56178e4b2acd6bf0c0d55978e5dea009e0c3a",
         "f1df2159f81882d656456e69721074759d8383bc1ef0f218598decfa0ebc9642"
@@ -89,9 +90,10 @@
     },
     {
       "path": ".claude/skills/upgrade-brain/SKILL.md",
-      "sha256": "e188c6ca6a9bb69161d76709bd4427c816bbc695ef077cce87c9e38ceaae04a5",
+      "sha256": "4db83e35e0452d22b9fa5a74d7dc76e84630ebc6f6a8941e30e3d72ef388c74e",
       "previous": [
-        "d843e2aa825646a3b84522f2118d472080f33157a5efa71319bda84bd58e51a1"
+        "d843e2aa825646a3b84522f2118d472080f33157a5efa71319bda84bd58e51a1",
+        "e188c6ca6a9bb69161d76709bd4427c816bbc695ef077cce87c9e38ceaae04a5"
       ],
       "skill": "upgrade-brain"
     },
@@ -106,10 +108,11 @@
     },
     {
       "path": ".cursor/rules/answer-from-brain.mdc",
-      "sha256": "145578bbbded26de6d880dccf79c658250a58acac887ac513d6ff315b7dbc230",
+      "sha256": "b52dbea4aa397d7e97ba5241ee0dbe90e6053d352642039a098ec670834e860c",
       "previous": [
         "013b9db87bff655dcb39cde7908fa89bd600df69d0a92e983bb9f71f0b0b0e3e",
         "05b8c1074101082dc7eaadb1031f2bb70a05a9a26a70db0452ad560b5c205980",
+        "145578bbbded26de6d880dccf79c658250a58acac887ac513d6ff315b7dbc230",
         "792a91530cf24c59cb0cf5a75cbc9d28085fc76d8a92d11d19526a0b2d787007"
       ],
       "skill": "answer-from-brain"
@@ -191,8 +194,9 @@
     },
     {
       "path": ".cursor/rules/upgrade-brain.mdc",
-      "sha256": "97ea0d1a635e3eaf03b4afbf5425cb395b6fb201783e346f149fb3078dd51d5c",
+      "sha256": "a0854083583cc0c2c1cec75383d66f190fa2b5bdd74b629ac0513f863de83ec8",
       "previous": [
+        "97ea0d1a635e3eaf03b4afbf5425cb395b6fb201783e346f149fb3078dd51d5c",
         "c6c89f508e18261285061ee11d26f9d6bc3e4e7a45169493e5c86c5b2b6a8701"
       ],
       "skill": "upgrade-brain"
@@ -208,8 +212,9 @@
     },
     {
       "path": ".github/skills/answer-from-brain/SKILL.md",
-      "sha256": "0396ed4677da08cc50b5813cf15d1395d05e2685e57eba699fa566b432245835",
+      "sha256": "bc959c052ba387ef373e06f9a8583f793a6fe65bf30ee181c531f5634be5ac34",
       "previous": [
+        "0396ed4677da08cc50b5813cf15d1395d05e2685e57eba699fa566b432245835",
         "a5a379b68ec8f2ee88ddf33f39b65f9ad6716c7c6695b70ffc6556769c23135b",
         "aee3765bd94938731c0f15d9e7b56178e4b2acd6bf0c0d55978e5dea009e0c3a",
         "f1df2159f81882d656456e69721074759d8383bc1ef0f218598decfa0ebc9642"
@@ -293,9 +298,10 @@
     },
     {
       "path": ".github/skills/upgrade-brain/SKILL.md",
-      "sha256": "e188c6ca6a9bb69161d76709bd4427c816bbc695ef077cce87c9e38ceaae04a5",
+      "sha256": "4db83e35e0452d22b9fa5a74d7dc76e84630ebc6f6a8941e30e3d72ef388c74e",
       "previous": [
-        "d843e2aa825646a3b84522f2118d472080f33157a5efa71319bda84bd58e51a1"
+        "d843e2aa825646a3b84522f2118d472080f33157a5efa71319bda84bd58e51a1",
+        "e188c6ca6a9bb69161d76709bd4427c816bbc695ef077cce87c9e38ceaae04a5"
       ],
       "skill": "upgrade-brain"
     },
@@ -358,9 +364,10 @@
     },
     {
       "path": "scripts/search.mjs",
-      "sha256": "441169947c11b2a3f8ddeaa3b93c80798a17c132776ccdb70d31254bba06b1f4",
+      "sha256": "49747ce01c477673ad6af9ea562120fe145c03a77c22b9daabf1067d4308fcca",
       "previous": [
-        "0775be31b638c49ccf0ed90c8a96b67628c05388daa7d4e6098e792e0e7c0c76"
+        "0775be31b638c49ccf0ed90c8a96b67628c05388daa7d4e6098e792e0e7c0c76",
+        "441169947c11b2a3f8ddeaa3b93c80798a17c132776ccdb70d31254bba06b1f4"
       ]
     },
     {
@@ -406,8 +413,9 @@
     },
     {
       "path": "skills/answer-from-brain/SKILL.md",
-      "sha256": "0396ed4677da08cc50b5813cf15d1395d05e2685e57eba699fa566b432245835",
+      "sha256": "bc959c052ba387ef373e06f9a8583f793a6fe65bf30ee181c531f5634be5ac34",
       "previous": [
+        "0396ed4677da08cc50b5813cf15d1395d05e2685e57eba699fa566b432245835",
         "a5a379b68ec8f2ee88ddf33f39b65f9ad6716c7c6695b70ffc6556769c23135b",
         "aee3765bd94938731c0f15d9e7b56178e4b2acd6bf0c0d55978e5dea009e0c3a",
         "f1df2159f81882d656456e69721074759d8383bc1ef0f218598decfa0ebc9642"
@@ -491,9 +499,10 @@
     },
     {
       "path": "skills/upgrade-brain/SKILL.md",
-      "sha256": "e188c6ca6a9bb69161d76709bd4427c816bbc695ef077cce87c9e38ceaae04a5",
+      "sha256": "4db83e35e0452d22b9fa5a74d7dc76e84630ebc6f6a8941e30e3d72ef388c74e",
       "previous": [
-        "d843e2aa825646a3b84522f2118d472080f33157a5efa71319bda84bd58e51a1"
+        "d843e2aa825646a3b84522f2118d472080f33157a5efa71319bda84bd58e51a1",
+        "e188c6ca6a9bb69161d76709bd4427c816bbc695ef077cce87c9e38ceaae04a5"
       ],
       "skill": "upgrade-brain"
     },

@@ -230,7 +230,7 @@ Plain ES modules for Node 18 or later, no dependencies. Everything they do, an a
 
 | Command | Does |
 | --- | --- |
-| `node scripts/search.mjs <words> [--project <project>]` | Find notes, in one project with `--project`. |
+| `node scripts/search.mjs <words> [--project <p>] [--section <s>] [--tag <t>] [--since YYYY-MM-DD] [--no-daily] [--limit <n>] [--json] [--dir <folder>]` | Find notes, ranked (see [Search](#search)). Stands alone: it imports nothing, so it also runs on any plain folder of Markdown with `--dir`. |
 | `node scripts/new-note.mjs <section> "<title>" --folder <subfolder> --summary "..." --tags a,b --body "..."` | Create a note (in a subfolder with `--folder`) and update the index. |
 | `node scripts/new-project.mjs <section> "<Project name>" [--repo <url>] [--branch <name>] [--pr <url>]` | Start a project, optionally with where its work lives. |
 | `node scripts/move-to-project.mjs <project> --from <section> [--into <subfolder>] [--tasks] [--apply]` | Move notes and to-dos into a project. Shows what it would do until `--apply`. |
@@ -255,6 +255,17 @@ INDEX.md is rebuilt from the notes, so it grows with them. Once the single-file 
 Each index file says at the top that `node scripts/index.mjs` builds it, and links back to INDEX.md. Never edit them by hand: every run rewrites them, and removes an index file it made for a section that's gone. A file you put in `index/` yourself, without that line, is left alone. Below the limit, the script writes one INDEX.md, as before, and removes the index files it made.
 
 An agent reads INDEX.md first, then opens only the section indexes the question needs. `validate.mjs` warns when any of these files is behind the notes.
+
+## Search
+
+`node scripts/search.mjs` finds notes without an index, a server or a connection. It reads every note in `sections/` and `daily/` (in any other folder, every `.md` file under it, leaving out dot folders such as `.obsidian` and `node_modules`), so it covers a large brain whose index is split.
+
+- **Ranking.** BM25 over the note's fields together: a word in the title counts 6, in the tags 4, in the summary 3, in a heading 2 and in the body 1, and a long body counts each word for less. Notes that hold more of the query's words always come first; a note whose title holds every word gets a lift; ties go to the newer note. Words are lowercased, lose accents and get a light stem, so "meetings" finds "meeting".
+- **Query.** Plain words rank. `"exact phrase"` must appear. `word*` matches the start of a word. `-word` leaves out notes that hold it. A date or a hyphenated word (`2026-12-01`, `follow-up`) counts as a phrase.
+- **Filters.** `--project` (its section or name), `--section` (repeatable; `daily` for daily notes), `--tag` (repeatable, every tag needed), `--since YYYY-MM-DD` (the note's `updated`, `date` or `created`, else a date in its file name), `--no-daily`, `--limit <n>` (10 by default).
+- **Output.** One line per note, `path | title | score N`, with `, 2 of 3 words` when it holds only some, then the best line as `L<n>: text`, numbered as in the file. `--json` gives `{ query, project, searched, total, results: [{ path, title, section, project, summary, tags, date, score, matched, of, line, snippet }] }` for agents.
+
+The section indexes stay for browsing a section; search is for finding.
 
 ## Update checks
 
