@@ -1,32 +1,35 @@
 {
-  "format_version": 4,
+  "format_version": 5,
   "repo": "https://github.com/BlackOpsCenter/blackops-brain-format",
   "files": [
     {
       "path": ".claude/skills/answer-from-brain/SKILL.md",
-      "sha256": "bc959c052ba387ef373e06f9a8583f793a6fe65bf30ee181c531f5634be5ac34",
+      "sha256": "19041ad87372dcc1eda736b831ce6489dbdc5486745bedb5f5977ebdc72e04bc",
       "previous": [
         "0396ed4677da08cc50b5813cf15d1395d05e2685e57eba699fa566b432245835",
         "a5a379b68ec8f2ee88ddf33f39b65f9ad6716c7c6695b70ffc6556769c23135b",
         "aee3765bd94938731c0f15d9e7b56178e4b2acd6bf0c0d55978e5dea009e0c3a",
+        "bc959c052ba387ef373e06f9a8583f793a6fe65bf30ee181c531f5634be5ac34",
         "f1df2159f81882d656456e69721074759d8383bc1ef0f218598decfa0ebc9642"
       ],
       "skill": "answer-from-brain"
     },
     {
       "path": ".claude/skills/daily-note/SKILL.md",
-      "sha256": "7162d0a396fa5a601209a0cb2094e86438c1bd9e073ba9be05716a7317d9c1ce",
+      "sha256": "5ebf9227963d1888e70a13977da1c45537a449eb56a02f98c94c48bc655edce6",
       "previous": [
         "358f4de3f8c312cea7eb99c78e504c47090754b0067845a726b06b4a9dce1b97",
         "37a41267102d37d1840517c676e6d59d908f488af79eff8261d29b28832bdeee",
+        "7162d0a396fa5a601209a0cb2094e86438c1bd9e073ba9be05716a7317d9c1ce",
         "dd7b1e581b3727061f514f39e8013e0476af8b339a75846cd194b75bd75cea25"
       ],
       "skill": "daily-note"
     },
     {
       "path": ".claude/skills/file-a-note/SKILL.md",
-      "sha256": "118c13083a0f58c70e5aff5502c6ff55f599281b3abfa1a5856fa8283d5a7363",
+      "sha256": "d85d7f589329e87154da04665eee8f308a16542d9a4d29005e146084413a70e8",
       "previous": [
+        "118c13083a0f58c70e5aff5502c6ff55f599281b3abfa1a5856fa8283d5a7363",
         "214e6bd6a088e0bd221ce4482a1922fb0d3a7b39e5da4de94331636e4a9d0355",
         "aa626ef67e15b49edaa1441ac320a8e89906853219fd124931794910f0c5fcbe",
         "cbf1ba0c80497d1ea9f7a9e61c6270f3ca36e0526d78ea2edbf48acab68766e8"
@@ -34,10 +37,17 @@
       "skill": "file-a-note"
     },
     {
+      "path": ".claude/skills/log-a-decision/SKILL.md",
+      "sha256": "1bc6973538cc8bf85bb8f2cddff8cb84a6bbc9d0bd3125745542326b11601e65",
+      "previous": [],
+      "skill": "log-a-decision"
+    },
+    {
       "path": ".claude/skills/log-a-meeting/SKILL.md",
-      "sha256": "9938e71f119159452f9742e1c1e8c3fb26f28b6905db2792fe81ec6d818b073f",
+      "sha256": "a7e5154d9e9670925c715e31e48c04ec08b3ce2c9a8fe0367a53d4f825b07aff",
       "previous": [
         "100aece566615ddfc8838d33c9980cdd442e4aad2d5656015dbe6eaee7c6267e",
+        "9938e71f119159452f9742e1c1e8c3fb26f28b6905db2792fe81ec6d818b073f",
         "a56fa226800c640ec934880f2fec1a4c8199427ca00f762571d355a83bb25653",
         "fb4d81cbb5bfb054fb0dfe337ed3202725d8658adb259bd34c9ced39dc9b96ab"
       ],
@@ -79,12 +89,13 @@
     },
     {
       "path": ".claude/skills/tidy-brain/SKILL.md",
-      "sha256": "f49e8b4eab904ae7e47a4501735cb6d35fc5fab725a4c90ccfaa808152eeb6d5",
+      "sha256": "0309dee4758d928210be37450ad14cb1eefa6dadd6266b1f8a7b4d69d30a6158",
       "previous": [
         "2e007cabf5637d921efb589de0a1c838751ae10a87ca17373762b1b9e715140d",
         "44c9f0c2ef95a8e219d70ec64390b11f1984534f91fc1caade19bf471ab24ccd",
         "6e24947f172bbd4b8faf4ad702a5662d7c0897c085677a150dd81c0e1bc97cfd",
-        "b32a6df6aebd64b8f9e8e3e338adfb464a506110211fcae810932aa9430c2b78"
+        "b32a6df6aebd64b8f9e8e3e338adfb464a506110211fcae810932aa9430c2b78",
+        "f49e8b4eab904ae7e47a4501735cb6d35fc5fab725a4c90ccfaa808152eeb6d5"
       ],
       "skill": "tidy-brain"
     },
@@ -99,8 +110,9 @@
     },
     {
       "path": ".claude/skills/weekly-rollup/SKILL.md",
-      "sha256": "a2dc814edf07f419a29fd7dbc91aa1c6c9ff410aac06ba442223445a6c77275f",
+      "sha256": "5fd68f86a94b63c09ebaa7549f24611137553ec435bbbfaceca48b00e7342524",
       "previous": [
+        "a2dc814edf07f419a29fd7dbc91aa1c6c9ff410aac06ba442223445a6c77275f",
         "a6e45826f1f3c7ce4ab8af8a672e0d9f5cdf80fd12ca0438e8f05fd81be9000c",
         "de233e5424564111c0c9b522925be82f4e5b0da4285eeec96f38347cbd34206f"
       ],
@@ -108,20 +120,22 @@
     },
     {
       "path": ".cursor/rules/answer-from-brain.mdc",
-      "sha256": "b52dbea4aa397d7e97ba5241ee0dbe90e6053d352642039a098ec670834e860c",
+      "sha256": "2f489c7b283b21090cc323c13862a41f3204cb978d13c53744fb915cf4cf6ce6",
       "previous": [
         "013b9db87bff655dcb39cde7908fa89bd600df69d0a92e983bb9f71f0b0b0e3e",
         "05b8c1074101082dc7eaadb1031f2bb70a05a9a26a70db0452ad560b5c205980",
         "145578bbbded26de6d880dccf79c658250a58acac887ac513d6ff315b7dbc230",
-        "792a91530cf24c59cb0cf5a75cbc9d28085fc76d8a92d11d19526a0b2d787007"
+        "792a91530cf24c59cb0cf5a75cbc9d28085fc76d8a92d11d19526a0b2d787007",
+        "b52dbea4aa397d7e97ba5241ee0dbe90e6053d352642039a098ec670834e860c"
       ],
       "skill": "answer-from-brain"
     },
     {
       "path": ".cursor/rules/daily-note.mdc",
-      "sha256": "80009ddf590b400988afebb82d8d27f9d4ed6a700415b82c908c62d3a611c2e0",
+      "sha256": "549aa28dc335edd8a94fb98557c03b114b5247e6e2d94e9e639fce5aef5b7391",
       "previous": [
         "0ed316c49e52d8baa1ed0d886fc2e4cf4148587e3682da318d493360420e9852",
+        "80009ddf590b400988afebb82d8d27f9d4ed6a700415b82c908c62d3a611c2e0",
         "d8cb26ed63608d22617d6b75d707cd219378ea9f36db8ff8b6d818b3e4e034ad",
         "ed7c63d64f9e375e3e257621ea8ab861785409d792c434d40902421e94415740"
       ],
@@ -129,21 +143,29 @@
     },
     {
       "path": ".cursor/rules/file-a-note.mdc",
-      "sha256": "b04a059b4e139d8c49596182ee37715c6d3e7c313eb06b7aa356b9f6d5bc131b",
+      "sha256": "4be773c576c209d6817281f7b75a117831d7c5d1235dfafa6f787a090659d055",
       "previous": [
         "32662451151f67f652e61576e95a23c15d00b2504e733325593b3a96d94064b8",
         "7085f420155429aaf415e49505704e29e9c2c64c4cd3ede9f9d2e86bf86ef33f",
+        "b04a059b4e139d8c49596182ee37715c6d3e7c313eb06b7aa356b9f6d5bc131b",
         "cc292e4f77222f5bf824fb76da8cf7629cd1108a722e0a1a3ad2e8a1d3b6ad89"
       ],
       "skill": "file-a-note"
     },
     {
+      "path": ".cursor/rules/log-a-decision.mdc",
+      "sha256": "b36ba39699be044ce7ffbba6b77ff9d33f058b733159c16189cd326076e48810",
+      "previous": [],
+      "skill": "log-a-decision"
+    },
+    {
       "path": ".cursor/rules/log-a-meeting.mdc",
-      "sha256": "e858112bfd5b7b53e129fa47a5adf7020df882dadf1d49056cdd47eb3d5a0fe5",
+      "sha256": "c69aef8c97c711a9f7e836dbf403dbde18fde10b802076890a0316fa83850286",
       "previous": [
         "467d91d2aac0596d7e23c60ae4d16ce203a7a0b6cd86d431bedeb49702fd0a25",
         "8a7e1cf45eceb11a039bcbb93a0a08680e8075b24d1abf0f919cf3c47fcbba01",
-        "96c3ef9a0c3f37303d5d7617d4b96e47411f4754bf8a0b564d12329a042d418a"
+        "96c3ef9a0c3f37303d5d7617d4b96e47411f4754bf8a0b564d12329a042d418a",
+        "e858112bfd5b7b53e129fa47a5adf7020df882dadf1d49056cdd47eb3d5a0fe5"
       ],
       "skill": "log-a-meeting"
     },
@@ -183,9 +205,10 @@
     },
     {
       "path": ".cursor/rules/tidy-brain.mdc",
-      "sha256": "6031ae051ebad79012e1b6953d022091332b4fedddb3d3cb1bc4eba99d02e08d",
+      "sha256": "9f08d6c88e2ebb8189952b1a8fbe5c5b3a47e52bba53660dbb2d218789eaf457",
       "previous": [
         "28b88ec76fdd5a5dbcfe5117b5a268cbbc087c96c3c46fb3f6b39f949ef6eef8",
+        "6031ae051ebad79012e1b6953d022091332b4fedddb3d3cb1bc4eba99d02e08d",
         "84c3bdff22730962c45793c9c64acc15eb69b77dd8a3b6f133d27b469940991c",
         "d903b9f909b63c1ba8409e30cb9cbdfc2682865fbef9104ecbc538a82a69fc73",
         "fb83b9dc7d2d8c6941c4f4be02ed209a7d7f025bb9f7201dc6f707033fd787f6"
@@ -203,38 +226,42 @@
     },
     {
       "path": ".cursor/rules/weekly-rollup.mdc",
-      "sha256": "cacb981cb3b55f944727e2ca985cdcc3b16494554f72a647c544428b1d1323ec",
+      "sha256": "6e45bbee14cdeeb4edfb3645ef18e78e81f97bffb86ac0fe28e45a585c4d5a64",
       "previous": [
         "48d66f38cf639cacaf3fbb84879c857621520d677f5c1eaa8ae2b92be3a50106",
-        "670ed64e1eff31cf7f05f6d3ed35a4974dc0a8d689d906fcc38ee01a5e397681"
+        "670ed64e1eff31cf7f05f6d3ed35a4974dc0a8d689d906fcc38ee01a5e397681",
+        "cacb981cb3b55f944727e2ca985cdcc3b16494554f72a647c544428b1d1323ec"
       ],
       "skill": "weekly-rollup"
     },
     {
       "path": ".github/skills/answer-from-brain/SKILL.md",
-      "sha256": "bc959c052ba387ef373e06f9a8583f793a6fe65bf30ee181c531f5634be5ac34",
+      "sha256": "19041ad87372dcc1eda736b831ce6489dbdc5486745bedb5f5977ebdc72e04bc",
       "previous": [
         "0396ed4677da08cc50b5813cf15d1395d05e2685e57eba699fa566b432245835",
         "a5a379b68ec8f2ee88ddf33f39b65f9ad6716c7c6695b70ffc6556769c23135b",
         "aee3765bd94938731c0f15d9e7b56178e4b2acd6bf0c0d55978e5dea009e0c3a",
+        "bc959c052ba387ef373e06f9a8583f793a6fe65bf30ee181c531f5634be5ac34",
         "f1df2159f81882d656456e69721074759d8383bc1ef0f218598decfa0ebc9642"
       ],
       "skill": "answer-from-brain"
     },
     {
       "path": ".github/skills/daily-note/SKILL.md",
-      "sha256": "7162d0a396fa5a601209a0cb2094e86438c1bd9e073ba9be05716a7317d9c1ce",
+      "sha256": "5ebf9227963d1888e70a13977da1c45537a449eb56a02f98c94c48bc655edce6",
       "previous": [
         "358f4de3f8c312cea7eb99c78e504c47090754b0067845a726b06b4a9dce1b97",
         "37a41267102d37d1840517c676e6d59d908f488af79eff8261d29b28832bdeee",
+        "7162d0a396fa5a601209a0cb2094e86438c1bd9e073ba9be05716a7317d9c1ce",
         "dd7b1e581b3727061f514f39e8013e0476af8b339a75846cd194b75bd75cea25"
       ],
       "skill": "daily-note"
     },
     {
       "path": ".github/skills/file-a-note/SKILL.md",
-      "sha256": "118c13083a0f58c70e5aff5502c6ff55f599281b3abfa1a5856fa8283d5a7363",
+      "sha256": "d85d7f589329e87154da04665eee8f308a16542d9a4d29005e146084413a70e8",
       "previous": [
+        "118c13083a0f58c70e5aff5502c6ff55f599281b3abfa1a5856fa8283d5a7363",
         "214e6bd6a088e0bd221ce4482a1922fb0d3a7b39e5da4de94331636e4a9d0355",
         "aa626ef67e15b49edaa1441ac320a8e89906853219fd124931794910f0c5fcbe",
         "cbf1ba0c80497d1ea9f7a9e61c6270f3ca36e0526d78ea2edbf48acab68766e8"
@@ -242,10 +269,17 @@
       "skill": "file-a-note"
     },
     {
+      "path": ".github/skills/log-a-decision/SKILL.md",
+      "sha256": "1bc6973538cc8bf85bb8f2cddff8cb84a6bbc9d0bd3125745542326b11601e65",
+      "previous": [],
+      "skill": "log-a-decision"
+    },
+    {
       "path": ".github/skills/log-a-meeting/SKILL.md",
-      "sha256": "9938e71f119159452f9742e1c1e8c3fb26f28b6905db2792fe81ec6d818b073f",
+      "sha256": "a7e5154d9e9670925c715e31e48c04ec08b3ce2c9a8fe0367a53d4f825b07aff",
       "previous": [
         "100aece566615ddfc8838d33c9980cdd442e4aad2d5656015dbe6eaee7c6267e",
+        "9938e71f119159452f9742e1c1e8c3fb26f28b6905db2792fe81ec6d818b073f",
         "a56fa226800c640ec934880f2fec1a4c8199427ca00f762571d355a83bb25653",
         "fb4d81cbb5bfb054fb0dfe337ed3202725d8658adb259bd34c9ced39dc9b96ab"
       ],
@@ -287,12 +321,13 @@
     },
     {
       "path": ".github/skills/tidy-brain/SKILL.md",
-      "sha256": "f49e8b4eab904ae7e47a4501735cb6d35fc5fab725a4c90ccfaa808152eeb6d5",
+      "sha256": "0309dee4758d928210be37450ad14cb1eefa6dadd6266b1f8a7b4d69d30a6158",
       "previous": [
         "2e007cabf5637d921efb589de0a1c838751ae10a87ca17373762b1b9e715140d",
         "44c9f0c2ef95a8e219d70ec64390b11f1984534f91fc1caade19bf471ab24ccd",
         "6e24947f172bbd4b8faf4ad702a5662d7c0897c085677a150dd81c0e1bc97cfd",
-        "b32a6df6aebd64b8f9e8e3e338adfb464a506110211fcae810932aa9430c2b78"
+        "b32a6df6aebd64b8f9e8e3e338adfb464a506110211fcae810932aa9430c2b78",
+        "f49e8b4eab904ae7e47a4501735cb6d35fc5fab725a4c90ccfaa808152eeb6d5"
       ],
       "skill": "tidy-brain"
     },
@@ -307,12 +342,18 @@
     },
     {
       "path": ".github/skills/weekly-rollup/SKILL.md",
-      "sha256": "a2dc814edf07f419a29fd7dbc91aa1c6c9ff410aac06ba442223445a6c77275f",
+      "sha256": "5fd68f86a94b63c09ebaa7549f24611137553ec435bbbfaceca48b00e7342524",
       "previous": [
+        "a2dc814edf07f419a29fd7dbc91aa1c6c9ff410aac06ba442223445a6c77275f",
         "a6e45826f1f3c7ce4ab8af8a672e0d9f5cdf80fd12ca0438e8f05fd81be9000c",
         "de233e5424564111c0c9b522925be82f4e5b0da4285eeec96f38347cbd34206f"
       ],
       "skill": "weekly-rollup"
+    },
+    {
+      "path": "scripts/decision.mjs",
+      "sha256": "0a70cce8a46e748deb6825b97629655c583a0064f2f8471b27af015b86dbf370",
+      "previous": []
     },
     {
       "path": "scripts/fix-daily-todos.mjs",
@@ -402,7 +443,7 @@
     },
     {
       "path": "scripts/validate.mjs",
-      "sha256": "e7c618008990dc2bc146723eb4b3951df12452037ca1561c4a4988965bf97de5",
+      "sha256": "fdc1adccc4efaf709baeb1e98ffb04283493a2487e71ea0441ff5af4646e5553",
       "previous": [
         "371f7dd1a1ba7a9d006a6f2374cf6ea69dc7e9d3bd6d51a9cd8d26c007183a63",
         "4aeefc713c9862d2961ccf2f952dbd6af0604d6c5f3876d4f69816f69e98941d",
@@ -410,34 +451,38 @@
         "5eb6d1d279e6fd98d4dd75bb79402571d56edef499b03406ccce47245c02fb80",
         "8d2f4ad843cb7a27a8ad9391002f2440d8a79fbae86e91aacb7ca3734d98452e",
         "9f863c698da05b760a6aa613a8d7683ef427a4877bc3cea6c996c7606bdd253b",
-        "a4d382dbced55bc65abe96e32d738f8f6a9b3b199d67605e8ea83cae8a8d3f54"
+        "a4d382dbced55bc65abe96e32d738f8f6a9b3b199d67605e8ea83cae8a8d3f54",
+        "e7c618008990dc2bc146723eb4b3951df12452037ca1561c4a4988965bf97de5"
       ]
     },
     {
       "path": "skills/answer-from-brain/SKILL.md",
-      "sha256": "bc959c052ba387ef373e06f9a8583f793a6fe65bf30ee181c531f5634be5ac34",
+      "sha256": "19041ad87372dcc1eda736b831ce6489dbdc5486745bedb5f5977ebdc72e04bc",
       "previous": [
         "0396ed4677da08cc50b5813cf15d1395d05e2685e57eba699fa566b432245835",
         "a5a379b68ec8f2ee88ddf33f39b65f9ad6716c7c6695b70ffc6556769c23135b",
         "aee3765bd94938731c0f15d9e7b56178e4b2acd6bf0c0d55978e5dea009e0c3a",
+        "bc959c052ba387ef373e06f9a8583f793a6fe65bf30ee181c531f5634be5ac34",
         "f1df2159f81882d656456e69721074759d8383bc1ef0f218598decfa0ebc9642"
       ],
       "skill": "answer-from-brain"
     },
     {
       "path": "skills/daily-note/SKILL.md",
-      "sha256": "7162d0a396fa5a601209a0cb2094e86438c1bd9e073ba9be05716a7317d9c1ce",
+      "sha256": "5ebf9227963d1888e70a13977da1c45537a449eb56a02f98c94c48bc655edce6",
       "previous": [
         "358f4de3f8c312cea7eb99c78e504c47090754b0067845a726b06b4a9dce1b97",
         "37a41267102d37d1840517c676e6d59d908f488af79eff8261d29b28832bdeee",
+        "7162d0a396fa5a601209a0cb2094e86438c1bd9e073ba9be05716a7317d9c1ce",
         "dd7b1e581b3727061f514f39e8013e0476af8b339a75846cd194b75bd75cea25"
       ],
       "skill": "daily-note"
     },
     {
       "path": "skills/file-a-note/SKILL.md",
-      "sha256": "118c13083a0f58c70e5aff5502c6ff55f599281b3abfa1a5856fa8283d5a7363",
+      "sha256": "d85d7f589329e87154da04665eee8f308a16542d9a4d29005e146084413a70e8",
       "previous": [
+        "118c13083a0f58c70e5aff5502c6ff55f599281b3abfa1a5856fa8283d5a7363",
         "214e6bd6a088e0bd221ce4482a1922fb0d3a7b39e5da4de94331636e4a9d0355",
         "aa626ef67e15b49edaa1441ac320a8e89906853219fd124931794910f0c5fcbe",
         "cbf1ba0c80497d1ea9f7a9e61c6270f3ca36e0526d78ea2edbf48acab68766e8"
@@ -445,10 +490,17 @@
       "skill": "file-a-note"
     },
     {
+      "path": "skills/log-a-decision/SKILL.md",
+      "sha256": "1bc6973538cc8bf85bb8f2cddff8cb84a6bbc9d0bd3125745542326b11601e65",
+      "previous": [],
+      "skill": "log-a-decision"
+    },
+    {
       "path": "skills/log-a-meeting/SKILL.md",
-      "sha256": "9938e71f119159452f9742e1c1e8c3fb26f28b6905db2792fe81ec6d818b073f",
+      "sha256": "a7e5154d9e9670925c715e31e48c04ec08b3ce2c9a8fe0367a53d4f825b07aff",
       "previous": [
         "100aece566615ddfc8838d33c9980cdd442e4aad2d5656015dbe6eaee7c6267e",
+        "9938e71f119159452f9742e1c1e8c3fb26f28b6905db2792fe81ec6d818b073f",
         "a56fa226800c640ec934880f2fec1a4c8199427ca00f762571d355a83bb25653",
         "fb4d81cbb5bfb054fb0dfe337ed3202725d8658adb259bd34c9ced39dc9b96ab"
       ],
@@ -490,12 +542,13 @@
     },
     {
       "path": "skills/tidy-brain/SKILL.md",
-      "sha256": "f49e8b4eab904ae7e47a4501735cb6d35fc5fab725a4c90ccfaa808152eeb6d5",
+      "sha256": "0309dee4758d928210be37450ad14cb1eefa6dadd6266b1f8a7b4d69d30a6158",
       "previous": [
         "2e007cabf5637d921efb589de0a1c838751ae10a87ca17373762b1b9e715140d",
         "44c9f0c2ef95a8e219d70ec64390b11f1984534f91fc1caade19bf471ab24ccd",
         "6e24947f172bbd4b8faf4ad702a5662d7c0897c085677a150dd81c0e1bc97cfd",
-        "b32a6df6aebd64b8f9e8e3e338adfb464a506110211fcae810932aa9430c2b78"
+        "b32a6df6aebd64b8f9e8e3e338adfb464a506110211fcae810932aa9430c2b78",
+        "f49e8b4eab904ae7e47a4501735cb6d35fc5fab725a4c90ccfaa808152eeb6d5"
       ],
       "skill": "tidy-brain"
     },
@@ -510,8 +563,9 @@
     },
     {
       "path": "skills/weekly-rollup/SKILL.md",
-      "sha256": "a2dc814edf07f419a29fd7dbc91aa1c6c9ff410aac06ba442223445a6c77275f",
+      "sha256": "5fd68f86a94b63c09ebaa7549f24611137553ec435bbbfaceca48b00e7342524",
       "previous": [
+        "a2dc814edf07f419a29fd7dbc91aa1c6c9ff410aac06ba442223445a6c77275f",
         "a6e45826f1f3c7ce4ab8af8a672e0d9f5cdf80fd12ca0438e8f05fd81be9000c",
         "de233e5424564111c0c9b522925be82f4e5b0da4285eeec96f38347cbd34206f"
       ],
@@ -530,6 +584,10 @@
     {
       "slug": "file-a-note",
       "since": 1
+    },
+    {
+      "slug": "log-a-decision",
+      "since": 5
     },
     {
       "slug": "log-a-meeting",

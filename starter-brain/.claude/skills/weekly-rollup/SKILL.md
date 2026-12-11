@@ -2,7 +2,7 @@
 name: "weekly-rollup"
 description: "Write a weekly rollup of this brain: what was filed or changed in the last 7 days, decisions made, tasks opened and closed, and what is still open. Use when the user asks for the week, a weekly summary, or a status update."
 metadata:
-  version: "1"
+  version: "2"
 ---
 
 # weekly-rollup
@@ -25,7 +25,7 @@ A one-page view of the week the user can read, or copy into a status update, wit
 2. Read the week's daily notes and TASKS.md.
 3. Create the rollup with `node scripts/new-note.mjs` in section daily, title "Week <YYYY>-W<week number>", tags weekly, and a body with:
    - **Highlights**: three to five lines on what moved.
-   - **Decisions**: each decision with a [[link]] to its note.
+   - **Decisions**: each decision logged or changed this week (notes tagged `decision` whose `decided` date is in the week), with its current answer and a [[link]] to its note. When it replaced an earlier answer, say what it replaced.
    - **Tasks**: opened and closed this week, then what is still open.
    - **Changed notes**: a [[link]] for each.
 4. In a brain with projects, split Highlights, Decisions and Tasks by project, General first, then each project that moved this week. Leave out archived projects that didn't change.
