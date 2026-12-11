@@ -110,6 +110,26 @@ if (brain.projects.length) {
   }
 }
 
+// Decisions: one note per subject in a section, so the current answer is never in doubt.
+{
+  const bySection = new Map()
+  for (const n of notes) {
+    if (!n.data || n.folder === DAILY_DIR || !Array.isArray(n.data.tags) || !n.data.tags.includes('decision')) continue
+    if (n.data.decided !== undefined && !DATE.test(String(n.data.decided))) errors.push(n.path + ': decided must be a date like 2026-01-31')
+    const topic = String(n.data.topic || noteTitle(n)).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+    const key = n.folder + '\u0000' + topic
+    if (!bySection.has(key)) bySection.set(key, [])
+    bySection.get(key).push(n)
+  }
+  for (const list of bySection.values()) {
+    if (list.length < 2) continue
+    warnings.push(
+      'decision "' + String(list[0].data.topic || noteTitle(list[0])) + '" has ' + list.length + ' notes in ' + list[0].folder + ' (' + list.map((n) => n.path).join(', ') +
+        '): they may give different answers. Merge them into one, with the older answers under History'
+    )
+  }
+}
+
 // Daily notes that copy TASKS.md lines as checkboxes: task tools count those tasks twice.
 {
   const copies = dailyTaskCopies(notes)

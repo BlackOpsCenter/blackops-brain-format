@@ -31,6 +31,7 @@
     "answer-from-brain",
     "daily-note",
     "log-a-meeting",
+    "log-a-decision",
     "tasks",
     "weekly-rollup",
     "summarize-section",
@@ -41,5 +42,5 @@
   ],
   "agent": "all",
   "schema_version": 1,
-  "format_version": 4
+  "format_version": 5
 }

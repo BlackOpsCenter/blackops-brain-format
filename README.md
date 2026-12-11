@@ -45,6 +45,18 @@ Download a Teams meeting's transcript as a `.vtt` (the meeting's Recap, then Tra
 
 **Transcripts are local only, on purpose.** A transcript is other people's names and their exact words. This format keeps them in your folder, on your machine, and nowhere else. That's why the transcript script and the log-a-transcript skill live here and not in BlackOps Center: BlackOps has no transcript feature, so meeting transcripts with people's names on them never reach a server. The meeting note it writes (decisions, your to-dos, Waiting on lines) is yours to keep or bring back; the transcript itself stays put, and the send-to-blackops skill skips it.
 
+## Decisions
+
+When you answer a question your agent asked, pick between options, or change your mind, the agent logs it with the log-a-decision skill: one note per subject, with your answer in your own words, the question, why, who asked and when. Change it later and the new answer goes on top while the old one moves to a History list with its date, so nothing you decided is lost and no agent works from an answer you've replaced.
+
+```bash
+node scripts/decision.mjs "Hosting" --question "Where should the API run?" --answer "Shared cluster for now" --asked-by claude
+node scripts/decision.mjs "Hosting" --answer "Dedicated cluster" --reason "Traffic tripled"
+node scripts/decision.mjs --list
+```
+
+Agents check `--list` before asking you something that may already be settled. See [Decisions in SPEC.md](SPEC.md#decisions).
+
 ## Search a brain
 
 ```bash

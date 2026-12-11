@@ -13,6 +13,7 @@
     "answer-from-brain",
     "daily-note",
     "log-a-meeting",
+    "log-a-decision",
     "tasks",
     "weekly-rollup",
     "summarize-section",
@@ -23,7 +24,7 @@
   ],
   "agent": "all",
   "schema_version": 1,
-  "format_version": 4,
+  "format_version": 5,
   "ejected_at": "2026-11-26T12:00:00.000Z",
   "generator": "BlackOps Center brain eject v1"
 }

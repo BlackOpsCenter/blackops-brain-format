@@ -18,6 +18,33 @@ If the computer can't reach GitHub, download this repo as a zip, unzip it, and a
 
 Each entry has the same parts: **What changed** (what the user and their agent will notice), **Files** (what `upgrade.mjs` updates), **Steps** (what to do after `--apply`) and **Check** (how to know it worked).
 
+## Version 5 (2026-12-11)
+
+### What changed
+
+- **Decisions you can trust.** When you answer a question your agent asked, pick between options or change your mind, the agent logs it with the new log-a-decision skill: one note per subject, with your answer in your own words, the question, why, who asked and when. A new answer goes on top and the old one moves to a History list with its date; nothing is deleted.
+- **Ask once.** Agents check `node scripts/decision.mjs --list` before asking something that may already be decided, and answer-from-brain gives the current answer, never one from History.
+- **Conflicts show up.** `node scripts/validate.mjs` warns when two decision notes in one section share a topic, and tidy-brain merges them on your yes.
+- Decision notes made before this version keep working: the title is the topic and the summary the answer. The first update keeps their text under Earlier notes.
+
+### Files
+
+- `scripts/decision.mjs`: new. Logs a decision in its subject's note, or lists the current answers with `--list`.
+- `scripts/validate.mjs`: the duplicate-decision warning, and `decided` must be a date.
+- The log-a-decision skill: new.
+- The answer-from-brain, tidy-brain, weekly-rollup, daily-note, log-a-meeting and file-a-note skills: decisions go through log-a-decision, and answers and rollups use the current answer.
+
+### Steps
+
+1. Run `node scripts/sync-agents.mjs --apply` so the skill list in AGENTS.md includes log-a-decision.
+2. With the user's yes, add rule 9 and the decision note shape (the paragraph and example under Notes) and the `decision.mjs` line under Scripts from the starter brain's AGENTS.md (https://github.com/BlackOpsCenter/blackops-brain-format/blob/main/starter-brain/AGENTS.md) to this brain's AGENTS.md. Show them the lines first. Number the rule after their last one if they added rules of their own.
+3. Run `node scripts/validate.mjs`. If it warns that a decision has more than one note, offer to merge them with the tidy-brain skill.
+
+### Check
+
+- `format_version` in brain.json is 5.
+- `node scripts/decision.mjs --list` prints this brain's decisions (or says there are none).
+
 ## Version 4 (2026-12-10)
 
 ### What changed
