@@ -1,8 +1,10 @@
 #!/usr/bin/env node
-// Check every note's frontmatter, its section and its [[links]]. Usage: node scripts/validate.mjs
+// Check every note's frontmatter, its section and its [[links]], then run this brain's own checks in
+// scripts/checks/. Usage: node scripts/validate.mjs
 import fs from 'node:fs'
 import path from 'node:path'
 import { ROOT, SECTIONS_DIR, DAILY_DIR, MAX_SECTIONS, GENERAL, readBrain, listNotes, noteTitle, buildIndexes, staleIndexFiles, taskHeadings, findProject, linkTargets, resolveLink, findLinks, parseLink, dailyTaskCopies, syncAgents } from './lib.mjs'
+import { runChecks } from './run-checks.mjs'
 
 const brain = readBrain()
 const notes = listNotes()
@@ -65,6 +67,7 @@ for (const n of notes) {
     if (!DATE.test(String(n.data[key] || ''))) errors.push(n.path + ': ' + key + ' must be a date like 2026-01-31')
   }
   if (n.data.tags !== undefined && !Array.isArray(n.data.tags)) errors.push(n.path + ': tags must be a list like [a, b]')
+  if (n.data.kept !== undefined && !DATE.test(String(n.data.kept))) errors.push(n.path + ': kept must be a date like 2026-01-31')
   if (!n.data.summary) warnings.push(n.path + ': no summary (the index shows it)')
   const links = findLinks(n.body)
   // key_notes (where work lives, on a project's overview note) are links too.
@@ -130,6 +133,21 @@ if (brain.projects.length) {
   }
 }
 
+// Lessons: one note per subject in a section, and never the same subject as a decision there.
+{
+  const tagged = (n, tag) => n.data && n.folder !== DAILY_DIR && Array.isArray(n.data.tags) && n.data.tags.includes(tag)
+  const keyOf = (n) => n.folder + '\u0000' + String(n.data.topic || noteTitle(n)).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+  const lessons = new Map()
+  for (const n of notes.filter((x) => tagged(x, 'lesson'))) lessons.set(keyOf(n), [...(lessons.get(keyOf(n)) || []), n])
+  for (const list of lessons.values()) {
+    if (list.length > 1) warnings.push('lesson "' + String(list[0].data.topic || noteTitle(list[0])) + '" has ' + list.length + ' notes in ' + list[0].folder + ' (' + list.map((n) => n.path).join(', ') + '): merge them into one, with every time it came up')
+  }
+  for (const n of notes.filter((x) => tagged(x, 'decision'))) {
+    const same = (lessons.get(keyOf(n)) || []).filter((x) => x !== n)
+    if (same.length || tagged(n, 'lesson')) warnings.push(n.path + ': "' + String(n.data.topic || noteTitle(n)) + '" is filed as a decision and as a lesson' + (same.length ? ' (' + same.map((x) => x.path).join(', ') + ')' : '') + ': keep it in one place')
+  }
+}
+
 // Daily notes that copy TASKS.md lines as checkboxes: task tools count those tasks twice.
 {
   const copies = dailyTaskCopies(notes)
@@ -162,6 +180,13 @@ if (brain.projects.length) {
 }
 const agents = syncAgents({ write: false })
 if (agents.changed.length) warnings.push('AGENTS.md is out of date with brain.json (' + agents.changed.join(', ') + '): run node scripts/sync-agents.mjs --apply')
+
+// This brain's own checks, in scripts/checks/.
+{
+  const own = await runChecks()
+  errors.push(...own.errors)
+  warnings.push(...own.warnings)
+}
 
 for (const e of errors) console.log('ERROR ' + e)
 for (const w of warnings) console.log('WARN  ' + w)

@@ -22,8 +22,9 @@
 //
 // It only touches scripts/, the skill files and brain.json's "format_version", "skills" and "updates". Notes,
 // TASKS.md, AGENTS.md and everything else you wrote stay as they are. A script or skill you changed
-// yourself is listed and left alone unless you name it with --overwrite. A skill you left out of the
-// brain stays out. Afterwards it rebuilds INDEX.md.
+// yourself is listed and left alone unless you name it with --overwrite. The lines under "Lessons from this
+// brain" in a skill (scripts/lesson.mjs --to-skill writes them) don't count as a change, and stay when the
+// skill is updated. A skill you left out of the brain stays out. Afterwards it rebuilds INDEX.md.
 //
 // This file stands alone (it imports nothing from lib.mjs), so an older brain can download just this
 // file into scripts/ and run it.
@@ -37,7 +38,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const REPO = 'https://github.com/BlackOpsCenter/blackops-brain-format'
 const RAW = 'https://raw.githubusercontent.com/BlackOpsCenter/blackops-brain-format/main/'
 // Where each agent keeps skills. A brain gets a copy only in the places it already uses.
-const SKILL_PLACES = [
+export const SKILL_PLACES = [
   { kind: 'skills', path: (s) => 'skills/' + s + '/SKILL.md' },
   { kind: 'claude', path: (s) => '.claude/skills/' + s + '/SKILL.md' },
   { kind: 'github', path: (s) => '.github/skills/' + s + '/SKILL.md' },
@@ -78,6 +79,15 @@ function fail(message) {
 // The same file on Windows and Mac: line endings don't count as a change.
 export function hash(text) {
   return crypto.createHash('sha256').update(String(text).replace(/\r\n/g, '\n')).digest('hex')
+}
+
+// A skill can end with the lessons this brain taught it. They are the brain's own: splitLessons gives the
+// format's part (base) and the brain's part (lessons, from its heading to the end, or '' when there is none).
+export const LESSONS_HEADING = '## Lessons from this brain'
+export function splitLessons(text) {
+  const t = String(text).replace(/\r\n/g, '\n')
+  const i = t.indexOf('\n' + LESSONS_HEADING + '\n')
+  return i < 0 ? { base: t, lessons: '' } : { base: t.slice(0, i), lessons: t.slice(i + 1) }
 }
 
 async function source(from) {
@@ -298,7 +308,7 @@ async function main() {
   }
 
   const has = (rel) => fs.existsSync(path.join(ROOT, rel))
-  const localHash = (rel) => hash(fs.readFileSync(path.join(ROOT, rel), 'utf8'))
+  const localHash = (rel) => hash(splitLessons(fs.readFileSync(path.join(ROOT, rel), 'utf8')).base)
   const p = plan(manifest, raw, has, localHash, opts)
   const target = manifest.format_version
 
@@ -318,19 +328,23 @@ async function main() {
     return
   }
 
+  const kept = []
   for (const rel of [...p.add, ...p.update]) {
     const f = manifest.files.find((x) => x.path === rel)
     const text = await src.get('starter-brain/' + rel)
     if (hash(text) !== f.sha256) fail('Stopped: the copy of ' + rel + ' from ' + src.where + ' does not match the format manifest. Nothing more was written; run again in a minute.')
     const full = path.join(ROOT, rel)
+    const lessons = f.skill && fs.existsSync(full) ? splitLessons(fs.readFileSync(full, 'utf8')).lessons : ''
+    if (lessons) kept.push(rel)
     fs.mkdirSync(path.dirname(full), { recursive: true })
-    fs.writeFileSync(full, text)
+    fs.writeFileSync(full, lessons ? text + '\n' + lessons : text)
   }
   const skills = Array.isArray(raw.skills) ? [...raw.skills, ...p.newSkills.filter((s) => !raw.skills.includes(s))] : raw.skills
   const next = { ...raw, skills, format_version: Math.max(target, p.version) }
   if (!Array.isArray(raw.skills)) delete next.skills
   fs.writeFileSync(brainFile, JSON.stringify(next, null, 2) + '\n')
   console.log('\nWrote ' + (p.add.length + p.update.length) + ' file(s). brain.json is on format version ' + next.format_version + '.')
+  if (kept.length) console.log('Kept the lessons from this brain in ' + kept.join(', ') + '.')
   if (p.changed.length) console.log(p.changed.length + ' file(s) you changed were left alone (listed above).')
   if (has('scripts/index.mjs')) {
     const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'index.mjs')], { cwd: ROOT, encoding: 'utf8' })

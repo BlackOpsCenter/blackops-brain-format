@@ -12,7 +12,7 @@ It runs on files alone. No server, no account, no connection. Open it in GitHub 
 - **[SPEC.md](SPEC.md)**: the format. Folder layout, frontmatter, file roles.
 - **[starter-brain/](starter-brain)**: an empty brain, ready to copy.
 - **[examples/multi-project-brain/](examples/multi-project-brain)**: a brain holding two projects, to see how projects are laid out.
-- **[SKILLS.md](SKILLS.md)**: the eleven skills that ship with it, with examples.
+- **[SKILLS.md](SKILLS.md)**: the thirteen skills that ship with it, with examples.
 - **[CHANGELOG.md](CHANGELOG.md)**: what changed in each format version, written for agents. To upgrade a brain, tell its agent: "bring this brain up to date from github.com/BlackOpsCenter/blackops-brain-format".
 - **[bring-back/](bring-back/send-to-blackops/SKILL.md)**: a skill that moves a brain into BlackOps Center.
 
@@ -56,6 +56,30 @@ node scripts/decision.mjs --list
 ```
 
 Agents check `--list` before asking you something that may already be settled. See [Decisions in SPEC.md](SPEC.md#decisions).
+
+## Lessons
+
+Correct your agent once and the lesson stays. The learn-from-corrections skill saves it as one note per subject, with a dated line for each time it came up, and every agent that opens the brain reads the open lessons first.
+
+```bash
+node scripts/lesson.mjs "Other people's to-dos" --lesson "Only my own to-dos go in TASKS.md" --wrong "Put Jane's load estimate in TASKS.md" --skill log-a-meeting
+node scripts/lesson.mjs --list
+```
+
+When the same lesson comes back, the agent offers to put it where nobody has to remember it: a small check in `scripts/checks/` that runs after each write, or a line at the end of the skill that does the work. You see it first, and it only happens on your yes. Both belong to your brain, so an upgrade leaves them in place. See [Lessons in SPEC.md](SPEC.md#lessons).
+
+## Prune old notes
+
+Say "tidy the brain" or "what's out of date in here?". After fixing links and frontmatter, the tidy-brain skill lists the notes that look out of date, contradict a newer note or are no longer useful, each with its proof:
+
+> 1. **Deploy steps** says to run `deploy.sh`, but **New deploy pipeline** (2026-12-20) says that script is gone. I'd update it.
+> 2. **Offsite ideas** holds only two lines that are also in **Offsite plan**. I'd delete it.
+>
+> Which should I do?
+
+It changes only the ones you name. A note is never listed just for being old, and meeting notes, transcripts, daily notes and older answers to a decision stay as they are.
+
+The ideas behind lessons and pruning come from [Brainmaxxing](https://github.com/poteto/brainmaxxing) by Lauren Tan.
 
 ## Search a brain
 

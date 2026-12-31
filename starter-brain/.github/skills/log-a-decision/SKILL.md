@@ -2,7 +2,7 @@
 name: "log-a-decision"
 description: "Log a decision the user makes, in their own words, in one note per subject: the current answer on top and the older answers under History. Use when the user answers a clarifying question you asked, picks between options, or changes an earlier decision, and it changes what gets built or done or is likely to come up again."
 metadata:
-  version: "1"
+  version: "2"
 ---
 
 # log-a-decision
@@ -17,7 +17,7 @@ Keep a record of what the user decided, so no agent asks the same question twice
 - The user picked between options you offered.
 - The user changes or reverses something they decided before.
 - Another skill (log-a-meeting, daily-note) finds a decision to file.
-- Do NOT log small choices that only matter for the task in hand (a file name, the wording of one sentence) or anything you decided yourself. Do NOT log a question the user has not answered yet: ask it in the chat.
+- Do NOT log small choices that only matter for the task in hand (a file name, the wording of one sentence) or anything you decided yourself. Do NOT log a correction of how you did the work ("don't put other people's to-dos in my list"): that's a lesson, for learn-from-corrections, and one thing is never filed as both. Do NOT log a question the user has not answered yet: ask it in the chat.
 
 ## Inputs
 

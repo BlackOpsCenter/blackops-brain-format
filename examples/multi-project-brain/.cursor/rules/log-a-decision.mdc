@@ -16,7 +16,7 @@ Keep a record of what the user decided, so no agent asks the same question twice
 - The user picked between options you offered.
 - The user changes or reverses something they decided before.
 - Another skill (log-a-meeting, daily-note) finds a decision to file.
-- Do NOT log small choices that only matter for the task in hand (a file name, the wording of one sentence) or anything you decided yourself. Do NOT log a question the user has not answered yet: ask it in the chat.
+- Do NOT log small choices that only matter for the task in hand (a file name, the wording of one sentence) or anything you decided yourself. Do NOT log a correction of how you did the work ("don't put other people's to-dos in my list"): that's a lesson, for learn-from-corrections, and one thing is never filed as both. Do NOT log a question the user has not answered yet: ask it in the chat.
 
 ## Inputs
 
