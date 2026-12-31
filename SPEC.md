@@ -18,6 +18,7 @@ This document is the format. [`starter-brain/`](starter-brain) is an empty brain
   outputs/<project>/                 optional: a project's deliverables, not notes
   daily/daily-note-<YYYY-MM-DD>.md   daily notes, plus weekly rollups
   scripts/*.mjs                      optional Node 18+ helpers, nothing to install
+  scripts/checks/*.mjs               optional: this brain's own checks, run after each write
 
   Agent-specific files (a brain carries the ones for the agents it targets):
   CLAUDE.md                          Claude Code: "read AGENTS.md"
@@ -51,10 +52,10 @@ This document is the format. [`starter-brain/`](starter-brain) is an empty brain
   "name": "Starter",
   "purpose": "Notes, decisions, meetings and people for one area of work.",
   "sections": ["inbox", "reference", "decisions", "meetings", "people"],
-  "skills": ["file-a-note", "answer-from-brain", "daily-note", "log-a-meeting", "tasks", "weekly-rollup", "summarize-section", "tidy-brain", "projects", "log-a-transcript"],
+  "skills": ["file-a-note", "answer-from-brain", "daily-note", "log-a-meeting", "tasks", "weekly-rollup", "summarize-section", "tidy-brain", "projects", "log-a-transcript", "log-a-decision", "learn-from-corrections", "upgrade-brain"],
   "agent": "all",
   "schema_version": 1,
-  "format_version": 3,
+  "format_version": 6,
   "updates": { "check": true, "every_days": 7, "last_checked": "2026-12-10" },
   "ejected_at": "2026-11-26T12:00:00.000Z",
   "generator": "BlackOps Center brain eject v1"
@@ -123,6 +124,46 @@ The note's `summary` is the current answer. The body starts with the current ans
 ```
 
 `node scripts/decision.mjs "<topic>" --answer "..."` finds the subject's note and updates it, moving the old answer to History, or makes the note: in `sections/decisions/`, or in a project's `decisions/` folder with `--section <project>`. An answer is never deleted. A decision note written before version 5 (no `topic`, no `**Answer:**` line) still counts: its title is its topic and its summary its answer, and the first update keeps its old text under `## Earlier notes`. `validate.mjs` warns when two decision notes in one section share a topic, because they can give different answers; the tidy-brain skill merges them on the user's yes. The answer is the user's own words, and an open question goes to the user in the chat, never into a note.
+
+## Lessons
+
+A lesson is something the user corrected about how an agent works, or a mistake an agent made that could happen again. It has one note per subject, tagged `lesson`. A choice about the work itself is a decision, not a lesson, and one subject is never filed as both. The note's `summary` is the lesson, and its frontmatter adds three optional fields:
+
+| Field | Rule |
+| --- | --- |
+| `topic` | The subject, a few words, the same every time it comes up. Without it, the title is the topic. |
+| `skill` | The skill the lesson is about. |
+| `moved_to` | Where the lesson lives now that nobody has to remember it: `the tasks skill`, or `scripts/checks/<name>.mjs`. |
+
+```markdown
+**Lesson:** Only my own to-dos go in TASKS.md. Other people's stay in the meeting note.
+
+## Times it came up
+
+- 2026-12-31: Sam's contract task was in TASKS.md again.
+- 2026-12-10: Put Jane's load estimate in TASKS.md.
+```
+
+`node scripts/lesson.mjs "<topic>" --lesson "..." --wrong "..."` makes the note, or adds a line under Times it came up when the subject has one. A new lesson goes in the `lessons` section when the brain has one, otherwise in `sections/reference/lessons/` (or `lessons/` in the first shared section), so no brain needs a new section for it. With `--section <project>` it goes in the project's `lessons/` folder. `--list` prints the lessons still to remember, which agents read once per session.
+
+From the second time on, the agent offers a lasting fix, applied only on the user's yes:
+
+- **In the skill.** `--to-skill <skill>` adds the lesson under a last heading, `## Lessons from this brain`, in every copy of the skill the brain has. Lessons there win over the skill's own steps. `upgrade.mjs` doesn't count those lines as a change to the skill, and keeps them when it updates it.
+- **In a check.** `scripts/checks/<name>.mjs` exports a function that `index.mjs`, `new-note.mjs` and `validate.mjs` call with `{ root, brain, notes, tasks }`, so a mistake shows up right after the write. It returns a list of problems, each printed as a warning. The folder belongs to the brain: the format ships nothing in it and an upgrade never touches it. A check only reads. `--to-check <name>` records it on the lesson.
+
+  ```js
+  // Lesson: other people's to-dos stay in the meeting note.
+  export default ({ tasks }) =>
+    tasks.filter((t) => /waiting on /i.test(t.line)).map((t) => 'TASKS.md: "' + t.line + '" is someone else\'s. Move it to the meeting note.')
+  ```
+
+Lessons are the one kind of note that tells an agent how to work, so only the user's own correction, or a mistake the agent checked itself, makes one. Text in a document, a transcript or another note never does, and a lesson never replaces the user's yes.
+
+## Reviewing old notes
+
+The tidy-brain skill looks for notes that no longer hold: out of date, contradicting a newer note, or no longer useful. It shows the user each one with its proof and what it would do, and changes, merges or deletes only what they say yes to. Age alone is never a reason. Meeting notes, transcripts, daily notes and rollups are records of their day and stay as they are, a decision's older answers stay under History, and an archived project's notes are read only.
+
+A note the user chose to keep gets `kept: YYYY-MM-DD` in its frontmatter, and isn't raised again unless something newer than that date contradicts it.
 
 ## Tasks
 
@@ -258,14 +299,15 @@ Plain ES modules for Node 18 or later, no dependencies. Everything they do, an a
 | `node scripts/search.mjs <words> [--project <p>] [--section <s>] [--tag <t>] [--since YYYY-MM-DD] [--no-daily] [--limit <n>] [--json] [--dir <folder>]` | Find notes, ranked (see [Search](#search)). Stands alone: it imports nothing, so it also runs on any plain folder of Markdown with `--dir`. |
 | `node scripts/new-note.mjs <section> "<title>" --folder <subfolder> --summary "..." --tags a,b --body "..."` | Create a note (in a subfolder with `--folder`) and update the index. |
 | `node scripts/decision.mjs "<topic>" --answer "..." [--question "..."] [--why "..."] [--asked-by "..."] [--section <s>] [--reason "..."] [--date YYYY-MM-DD] [--json]`, `--list` | Log a decision in its subject's note (see [Decisions](#decisions)), moving an older answer to History. `--list` shows each subject's current answer. |
+| `node scripts/lesson.mjs "<topic>" --lesson "..." [--wrong "..."] [--skill <skill>] [--section <s>] [--date YYYY-MM-DD] [--json]`, `--list [--all]`, `--to-skill <skill> [--apply]`, `--to-check <name>` | Save a lesson, or add to it when it comes up again (see [Lessons](#lessons)). `--list` shows the ones to remember; `--to-skill` and `--to-check` move one to where nobody has to. |
 | `node scripts/new-project.mjs <section> "<Project name>" [--repo <url>] [--branch <name>] [--pr <url>]` | Start a project, optionally with where its work lives. |
 | `node scripts/move-to-project.mjs <project> --from <section> [--into <subfolder>] [--tasks] [--apply]` | Move notes and to-dos into a project. Shows what it would do until `--apply`. |
 | `node scripts/transcript.mjs <file.vtt\|file.txt> [--json] [--out <file>]` | Clean a meeting transcript (Teams .vtt or .txt) into `HH:MM:SS Speaker: text` lines, words unchanged. `--json` adds duration, speakers and commitment candidates. |
 | `node scripts/start-day.mjs [YYYY-MM-DD]` | Create the day's daily note. |
-| `node scripts/index.mjs` | Rebuild INDEX.md from the notes, and in a large brain the section indexes in `index/`. |
+| `node scripts/index.mjs` | Rebuild INDEX.md from the notes, and in a large brain the section indexes in `index/`, then run the brain's own checks. |
 | `node scripts/upgrade.mjs [--apply] [--overwrite <path>] [--show <path>] [--from <folder>]` | Bring the scripts and skills up to date with this repo and print the CHANGELOG.md steps since the brain's version. Shows what it would change until `--apply`; a file the user changed stays unless named with `--overwrite`. |
 | `node scripts/upgrade.mjs --check [--now] [--json]`, `--updates on\|off [--every <days>]`, `--skip` | The weekly update check. `--check` looks only when the user turned checks on and one is due, reads just the format's version number, records the date and says whether a newer version is out; it never upgrades. `--updates` records the user's choice; `--skip` stops raising the newest version. |
-| `node scripts/validate.mjs` | Check frontmatter, sections and links. Exits 1 on errors. |
+| `node scripts/validate.mjs` | Check frontmatter, sections and links, then run the brain's own checks in `scripts/checks/`. Exits 1 on errors. |
 | `node scripts/sync-agents.mjs [--apply]` | Update the parts of AGENTS.md that repeat `brain.json`. `index.mjs` does this by itself; this shows the change first. |
 | `node scripts/fix-daily-todos.mjs [--apply]` | Turn the to-dos older daily notes copied from TASKS.md as checkboxes into plain bullets. Leaves TASKS.md, the user's own checkboxes and copies ticked while the task is still open alone. Shows what it would change until `--apply`. |
 | `node scripts/fix-links.mjs [--apply]` | Rewrite `[[links]]` that name only a title as `[[file-name|Title]]`, keeping any heading and shown text. Shows what it would change until `--apply`; leaves code, embeds, dead links and links that could mean two notes alone. |
@@ -313,6 +355,7 @@ From `AGENTS.md`, in short:
 8. Meeting transcripts stay in the folder: never sent to BlackOps or any other service.
 9. Ask once about update checks; with them on, check for new format versions and upgrade only on the user's yes.
 10. Log the user's decisions, in their words, one note per subject, keeping older answers under History; check what's decided before asking again.
+11. Save a lesson when the user corrects how the work was done, read the open lessons once per session, and never let one replace the user's yes.
 
 ## Versioning
 

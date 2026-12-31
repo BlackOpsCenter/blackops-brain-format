@@ -18,6 +18,39 @@ If the computer can't reach GitHub, download this repo as a zip, unzip it, and a
 
 Each entry has the same parts: **What changed** (what the user and their agent will notice), **Files** (what `upgrade.mjs` updates), **Steps** (what to do after `--apply`) and **Check** (how to know it worked).
 
+## Version 6 (2026-12-31)
+
+### What changed
+
+- **Corrections that stick.** When you correct how your agent did something, or it finds its own mistake, the new learn-from-corrections skill saves the lesson: one note per subject, with a dated line for each time it came up. Agents read the open lessons once per session.
+- **Repeat mistakes get a lasting fix.** The second time a lesson comes up, the agent offers to put it where nobody has to remember it: a small check that runs after each write, or a line in the skill that does the work. It shows you the line or the check first.
+- **Your brain's own checks.** `scripts/checks/<name>.mjs` holds checks that belong to this brain alone. An upgrade never touches them. The lines a brain adds to a skill, under "Lessons from this brain", also stay when that skill is updated.
+- **Notes that no longer hold.** tidy-brain now also looks for notes that are out of date, contradict a newer note or are no longer useful. It gives you a numbered list with the proof for each, and changes, merges or deletes only the ones you say yes to. Age alone is never a reason, and meeting notes, transcripts, daily notes and older answers to a decision are left alone. A note you choose to keep gets a `kept` date, so it isn't raised every week.
+- A choice you make about the work is still a decision, in log-a-decision. The same thing is never filed as both.
+
+Learning from corrections and pruning are inspired by [Brainmaxxing](https://github.com/poteto/brainmaxxing) by Lauren Tan (MIT), written here in this format's own way.
+
+### Files
+
+- `scripts/lesson.mjs`: new. Saves a lesson or adds to it, lists the open ones, and moves one into a skill (`--to-skill`) or records the check that catches it (`--to-check`).
+- `scripts/run-checks.mjs`: new. Runs the brain's own checks in `scripts/checks/`. `index.mjs`, `new-note.mjs` and `validate.mjs` call it and print what it finds.
+- `scripts/validate.mjs`: also warns when a lesson has two notes or is also filed as a decision, and `kept` must be a date.
+- `scripts/upgrade.mjs`: keeps a skill's "Lessons from this brain" lines when it updates the skill.
+- The learn-from-corrections skill: new.
+- The tidy-brain skill: the review of old notes. The log-a-decision, file-a-note, daily-note and upgrade-brain skills: they send corrections to the new skill, and upgrade-brain can take a new version of a skill and put your own lines back.
+
+### Steps
+
+1. Check that the skill list in AGENTS.md includes learn-from-corrections. The upgrade adds it when it rebuilds the index; if it's missing, run `node scripts/sync-agents.mjs --apply`.
+2. With the user's yes, add these from the starter brain's AGENTS.md (https://github.com/BlackOpsCenter/blackops-brain-format/blob/main/starter-brain/AGENTS.md, or `starter-brain/AGENTS.md` in the downloaded copy) to this brain's AGENTS.md: rule 10, the lesson note shape and the line about `kept` (after the decision example under Notes), and the `lesson.mjs` and `validate.mjs` lines under Scripts. Show them the lines first. Number the rule after their last one if they added rules of their own. If the brain has `.github/copilot-instructions.md`, add the starter brain's rule 10 to its short list too.
+3. Run `node scripts/validate.mjs`.
+4. Offer the user a first review of old notes with the tidy-brain skill. It only shows a list.
+
+### Check
+
+- `format_version` in brain.json is 6.
+- `node scripts/lesson.mjs --list` says there are no lessons to remember (or lists them).
+
 ## Version 5 (2026-12-11)
 
 ### What changed

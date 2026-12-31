@@ -2,7 +2,7 @@
 name: "file-a-note"
 description: "File something new into this brain: pick the right section, write a note with valid frontmatter, and update INDEX.md. Use whenever the user shares a fact, decision, meeting, person or document worth keeping, or says file this, save this, note that."
 metadata:
-  version: "2"
+  version: "3"
 ---
 
 # file-a-note
@@ -16,7 +16,7 @@ Keep everything the user learns in one place an agent can find again. Every note
 - The user says file this, save this, remember this, note that, add this to the brain.
 - The user pastes meeting notes, an email, a decision or a document and wants it kept.
 - Another skill (daily note, weekly rollup) has something to file.
-- Do NOT use to answer a question (use answer-from-brain), for a to-do (use tasks) or for a decision the user made (use log-a-decision, which keeps one note per subject with its history).
+- Do NOT use to answer a question (use answer-from-brain), for a to-do (use tasks) for a decision the user made (use log-a-decision, which keeps one note per subject with its history), or for a correction of how you work (use learn-from-corrections).
 
 ## Inputs
 

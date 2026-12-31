@@ -5,6 +5,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { ROOT, SECTIONS_DIR, DAILY_DIR, readBrain, slugify, today, formatNote, writeIndex } from './lib.mjs'
+import { printChecks } from './run-checks.mjs'
 
 const args = process.argv.slice(2)
 const flags = {}
@@ -56,3 +57,4 @@ const data = { title, section, tags, created: date, updated: date, summary: flag
 fs.writeFileSync(file, formatNote(data, flags.body ? flags.body + '\n' : ''))
 writeIndex()
 console.log('Created ' + rel + ' and updated INDEX.md.')
+await printChecks()
